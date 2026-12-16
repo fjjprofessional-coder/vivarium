@@ -4,7 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vivarium Atelier — Natürliche Vivariumgestaltung, Schweiz</title>
+<meta name="description" content="Vivarium Atelier baut bioaktive Terrarien und Vivarien in Handarbeit, mit lebenden Pflanzen und Aufräumtrupp. Kronengeckos aus eigener Nachzucht in Riehen. Für Basel, Baselland und die ganze Schweiz.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vivarium Atelier">
+<meta property="og:locale" content="de_CH">
+<meta property="og:url" content="https://www.vivariumatelier.ch/">
+<meta property="og:title" content="Vivarium Atelier: natürliche Vivariumgestaltung, Schweiz">
+<meta property="og:description" content="Bioaktive Terrarien und Vivarien in Handarbeit, Kronengeckos aus eigener Nachzucht und ein Preisrechner für dein Vivarium.">
+<meta property="og:image" content="https://www.vivariumatelier.ch/images/hero-background.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="./images/logo-gecko.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Vivarium Atelier",
+  "url": "https://www.vivariumatelier.ch/",
+  "image": "https://www.vivariumatelier.ch/images/hero-background.jpg",
+  "logo": "https://www.vivariumatelier.ch/images/logovivarium.png",
+  "email": "contact@vivariumatelier.ch",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Riehen",
+    "postalCode": "4125",
+    "addressRegion": "BS",
+    "addressCountry": "CH"
+  },
+  "areaServed": ["Basel", "Baselland", "Schweiz"],
+  "sameAs": ["https://instagram.com/vivariumatelier.ch"],
+  "priceRange": "CHF 1'050 bis 1'800"
+}
+</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
   :root {
@@ -746,6 +776,297 @@
   @media (max-width: 768px) {
     .legal-modal-box { padding: 36px 28px; }
   }
+
+  /* ════════════════════ SHARED ADDITIONS ════════════════════ */
+  [hidden] { display: none !important; }
+  .field-input:disabled { opacity: 0.45; cursor: not-allowed; }
+  section[id], form[id] { scroll-margin-top: 76px; }
+  .section-intro {
+    font-size: 14px; font-weight: 300;
+    color: var(--text-secondary); line-height: 1.82;
+    max-width: 640px; margin: -32px 0 48px;
+  }
+  .section-intro em { font-style: italic; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--leaf-green); outline-offset: 2px;
+  }
+  .btn-primary:disabled, .btn-primary[aria-disabled="true"] {
+    background: transparent; color: var(--text-secondary);
+    box-shadow: none; transform: none; cursor: not-allowed;
+    outline: 1px solid var(--border-mid); outline-offset: -1px;
+  }
+  .btn-sm { padding: 10px 18px; }
+  .link-btn {
+    background: none; border: none; padding: 0; cursor: pointer;
+    font: inherit; color: var(--bright-green);
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .link-btn:hover { color: var(--white); }
+  @media (max-width: 1240px) { .nav-links { gap: 26px; } }
+  /* Six nav links no longer fit on small tablets: use the mobile menu below 1000 px */
+  @media (max-width: 1000px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+  }
+
+  /* ════════════════════ GECKOS ════════════════════ */
+  .gecko-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px; margin-bottom: 48px;
+  }
+  .gecko-card {
+    background: var(--black);
+    border: 1px solid var(--border); border-radius: 3px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color 0.3s;
+  }
+  .gecko-card:hover { border-color: var(--border-mid); }
+  .gecko-media {
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+    background: radial-gradient(ellipse 70% 70% at 50% 60%, rgba(44,74,46,0.35) 0%, transparent 70%), var(--off-black);
+  }
+  .gecko-media img {
+    width: 100%; height: 100%; display: block;
+    object-fit: cover; object-position: center;
+    filter: saturate(0.92);
+    transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .gecko-card:hover .gecko-media img { transform: scale(1.04); }
+  .gecko-ph {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .gecko-ph svg { width: 46px; height: 46px; color: var(--leaf-green); opacity: 0.7; }
+  .gecko-media.is-missing img { display: none; }
+  .gecko-media.is-missing .gecko-ph { display: flex; }
+  .gecko-badge {
+    position: absolute; top: 12px; left: 12px; z-index: 1;
+    font-size: 9px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--white); background: rgba(10,10,8,0.85);
+    border: 1px solid var(--border-mid); border-radius: 2px;
+    padding: 5px 10px;
+  }
+  .gecko-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .gecko-id {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 400;
+    color: var(--white); letter-spacing: -0.01em; line-height: 1.2;
+  }
+  .gecko-kind {
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--bright-green); margin: 7px 0 16px;
+  }
+  .gecko-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .gecko-facts li {
+    font-size: 11px; color: var(--text-primary);
+    border: 1px solid var(--border-mid); border-radius: 2px;
+    padding: 3px 8px; line-height: 1.5;
+  }
+  .gecko-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.72; margin-bottom: 12px; }
+  .gecko-parents {
+    font-family: var(--font-display);
+    font-size: 12px; font-style: italic;
+    color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;
+  }
+  .gecko-foot {
+    margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .gecko-price {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 300; color: var(--white); white-space: nowrap;
+  }
+  .gecko-empty {
+    border: 1px dashed var(--border-mid); border-radius: 3px;
+    padding: 36px 32px; margin-bottom: 48px;
+    font-size: 14px; color: var(--text-secondary); text-align: center;
+  }
+  .gecko-empty a { color: var(--bright-green); }
+  .gecko-info {
+    border: 1px solid var(--border); border-radius: 3px;
+    background: var(--black); padding: 40px 44px;
+  }
+  .gecko-info-title {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 26px;
+  }
+  .gecko-info-list {
+    list-style: none; counter-reset: info;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px 56px;
+  }
+  .gecko-info-list li {
+    counter-increment: info; position: relative; padding-left: 34px;
+    font-size: 13px; color: var(--text-secondary); line-height: 1.72;
+  }
+  .gecko-info-list li::before {
+    content: counter(info, decimal-leading-zero);
+    position: absolute; left: 0; top: 1px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--leaf-green);
+  }
+  .gecko-info-list a { color: var(--bright-green); }
+  .gecko-info-list a:hover { color: var(--white); }
+  @media (max-width: 900px) { .gecko-info-list { grid-template-columns: 1fr; } }
+  @media (max-width: 768px) { .gecko-info { padding: 28px 22px; } }
+
+  /* ════════════════════ PRICE CALCULATOR ════════════════════ */
+  .calc { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
+  .calc-fields { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+  .calc-fieldset { border: none; padding: 0; margin: 0; min-width: 0; }
+  .calc-legend {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 14px; padding: 0;
+  }
+  .calc-legend .opt { font-weight: 300; letter-spacing: 0.04em; text-transform: none; color: var(--text-secondary); }
+  .calc-hint { font-size: 12px; color: var(--text-secondary); margin: -6px 0 14px; }
+  .calc-opts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .calc-opt {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 15px 16px; cursor: pointer;
+    background: var(--off-black);
+    border: 1px solid var(--border-mid); border-radius: 3px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .calc-opt:hover { border-color: rgba(255,255,255,0.26); }
+  .calc-opt:has(input:checked) { border-color: var(--leaf-green); background: rgba(74,122,58,0.09); }
+  .calc-opt:has(input:disabled) { cursor: not-allowed; opacity: 0.55; }
+  .calc-opt input, .form-check input {
+    accent-color: var(--leaf-green);
+    width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; cursor: inherit;
+  }
+  .calc-opt-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .calc-opt-title { font-size: 14px; font-weight: 400; color: var(--white); line-height: 1.35; }
+  .calc-opt-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+  .calc-opt-price { font-size: 12px; color: var(--bright-green); }
+  .calc-badge {
+    display: inline-block; margin-top: 6px;
+    font-size: 9px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--bright-green); line-height: 1.5;
+  }
+  .calc-inline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .calc-inline label { font-size: 13px; color: var(--text-secondary); }
+  .calc-inline .field-input { width: auto; }
+  .calc-inline input.field-input { width: 110px; }
+  .calc-summary {
+    background: var(--off-black);
+    border: 1px solid var(--border-mid); border-radius: 3px;
+    padding: 32px 28px;
+  }
+  .calc-summary-label {
+    display: block; margin-bottom: 14px;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--bright-green);
+  }
+  .calc-lines { list-style: none; margin-bottom: 14px; }
+  .calc-lines li {
+    display: flex; justify-content: space-between; gap: 16px;
+    font-size: 13px; color: var(--text-secondary); line-height: 1.5;
+    padding: 9px 0; border-bottom: 1px solid var(--border);
+  }
+  .calc-lines li span:last-child { color: var(--text-primary); white-space: nowrap; }
+  .calc-sum {
+    display: flex; justify-content: space-between; gap: 16px;
+    font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 24px;
+  }
+  .calc-total-label {
+    display: block; margin-bottom: 6px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary);
+  }
+  .calc-total-value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 34px); font-weight: 300;
+    color: var(--white); letter-spacing: -0.02em; line-height: 1.15;
+  }
+  .calc-note { font-size: 12px; color: var(--text-secondary); line-height: 1.7; margin: 20px 0 24px; }
+  .calc-summary .btn-primary { display: block; width: 100%; text-align: center; line-height: 1.5; }
+  @media (min-width: 720px) {
+    .calc { grid-template-columns: minmax(0, 1.55fr) minmax(270px, 1fr); gap: 44px; }
+    .calc-summary { position: sticky; top: 92px; }
+  }
+
+  /* ════════════════════ QUOTE FORM ════════════════════ */
+  .quote-wrap { max-width: 780px; margin: 72px auto 0; text-align: left; }
+  .quote-form {
+    position: relative;
+    background: rgba(10,10,8,0.55);
+    border: 1px solid var(--border-mid); border-radius: 4px;
+    padding: 44px 44px 40px;
+  }
+  .quote-form-title {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 300; color: var(--white);
+    letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 8px;
+  }
+  .quote-form-sub { font-size: 13px; color: rgba(240,237,229,0.72); line-height: 1.7; margin-bottom: 30px; }
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .form-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .form-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--off-white);
+  }
+  .form-label .req { color: var(--bright-green); }
+  .form-label .opt { font-weight: 300; letter-spacing: 0.02em; text-transform: none; color: rgba(240,237,229,0.62); }
+  .field-input {
+    width: 100%;
+    font-family: var(--font-ui); font-size: 16px; font-weight: 300; line-height: 1.4;
+    color: var(--text-primary);
+    background: rgba(0,0,0,0.42);
+    border: 1px solid var(--border-mid); border-radius: 2px;
+    padding: 11px 13px;
+    transition: border-color 0.2s;
+  }
+  .field-input:focus { border-color: var(--leaf-green); }
+  .field-input::placeholder { color: rgba(240,237,229,0.4); }
+  textarea.field-input { resize: vertical; min-height: 120px; line-height: 1.6; }
+  textarea.field-input[readonly] {
+    min-height: 96px; font-size: 14px;
+    color: var(--text-secondary); background: rgba(0,0,0,0.22); border-style: dashed;
+  }
+  select.field-input {
+    appearance: none; -webkit-appearance: none; padding-right: 38px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239A9690' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+  }
+  select.field-input option { background: #0a0a08; color: #F0EDE5; }
+  input[type="file"].field-input { font-size: 13px; padding: 9px 10px; cursor: pointer; }
+  input[type="file"].field-input::file-selector-button {
+    font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-primary); background: transparent;
+    border: 1px solid var(--border-mid); border-radius: 2px;
+    padding: 7px 12px; margin-right: 12px; cursor: pointer;
+  }
+  .form-help { font-size: 12px; color: rgba(240,237,229,0.62); line-height: 1.5; }
+  .form-help-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .form-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--off-white); line-height: 1.5; cursor: pointer; }
+  .form-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
+  .form-error { font-size: 13px; color: #E8A87C; }
+  .form-thanks { text-align: center; padding: 28px 8px; }
+  .form-thanks-title {
+    font-family: var(--font-display);
+    font-size: 30px; font-weight: 300; color: var(--white); margin-bottom: 12px;
+  }
+  .form-thanks-title em { font-style: italic; color: var(--bright-green); }
+  .form-thanks p { font-size: 14px; color: rgba(240,237,229,0.72); line-height: 1.7; }
+  .form-alt { margin-top: 22px; font-size: 13px; color: rgba(240,237,229,0.65); text-align: center; }
+  .form-alt a { color: var(--off-white); }
+  .form-alt a:hover { color: var(--white); }
+  .hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  @media (min-width: 720px) {
+    .form-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-field.full { grid-column: 1 / -1; }
+  }
+  @media (max-width: 768px) {
+    .quote-wrap { margin-top: 56px; }
+    .quote-form { padding: 30px 20px 28px; }
+    .calc-summary { padding: 26px 20px; }
+  }
 </style>
 </head>
 <body>
@@ -799,6 +1120,8 @@
 <div class="mobile-nav" id="mobileNav">
   <a href="#dienstleistungen" data-i18n="nav-services" onclick="closeMobileNav()">Dienstleistungen</a>
   <a href="#portfolio" data-i18n="nav-portfolio" onclick="closeMobileNav()">Portfolio</a>
+  <a href="#geckos" data-i18n="nav-geckos" onclick="closeMobileNav()">Geckos</a>
+  <a href="#preisrechner" data-i18n="nav-prices" onclick="closeMobileNav()">Preise</a>
   <a href="#kontakt" data-i18n="nav-contact" onclick="closeMobileNav()">Kontakt</a>
   <a href="mailto:contact@vivariumatelier.ch" onclick="closeMobileNav()" class="small">contact@vivariumatelier.ch</a>
   <div class="lang-toggle">
@@ -816,14 +1139,16 @@
   <div class="nav-links">
     <a href="#dienstleistungen" class="nav-link" data-i18n="nav-services">Dienstleistungen</a>
     <a href="#portfolio" class="nav-link" data-i18n="nav-portfolio">Portfolio</a>
+    <a href="#geckos" class="nav-link" data-i18n="nav-geckos">Geckos</a>
     <a href="#prozess" class="nav-link" data-i18n="nav-process">Prozess</a>
+    <a href="#preisrechner" class="nav-link" data-i18n="nav-prices">Preise</a>
     <a href="#kontakt" class="nav-link" data-i18n="nav-contact">Kontakt</a>
     <div class="lang-toggle">
       <button class="lang-btn" data-lang="de" onclick="setLanguage('de')">DE</button>
       <span class="lang-sep">/</span>
       <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
     </div>
-    <a href="mailto:contact@vivariumatelier.ch" class="nav-cta" data-i18n="nav-cta">Anfrage stellen</a>
+    <a href="#anfrage" class="nav-cta" data-i18n="nav-cta">Anfrage stellen</a>
   </div>
   <button class="nav-hamburger" id="hamburger" aria-label="Menü" onclick="toggleMobileNav()">
     <span></span><span></span><span></span>
@@ -848,7 +1173,8 @@
     </p>
     <div class="hero-actions">
       <a href="#portfolio" class="btn-primary" data-i18n="hero-btn-primary">Portfolio ansehen</a>
-      <a href="#kontakt" class="btn-ghost" data-i18n="hero-btn-ghost">Anfrage stellen</a>
+      <a href="#preisrechner" class="btn-ghost" data-i18n="hero-btn-price">Preis berechnen</a>
+      <a href="#anfrage" class="btn-ghost" data-i18n="hero-btn-ghost">Anfrage stellen</a>
     </div>
   </div>
 
@@ -1022,6 +1348,30 @@
 </section>
 
 
+<!-- ═══════════════════════════════ GECKOS ═══════════════════════════════ -->
+<!-- Cards are rendered from the GECKOS array in the script at the bottom of this file. -->
+<section class="section section-alt" id="geckos">
+  <span class="section-label" data-i18n="geckos-label">Eigene Nachzucht</span>
+  <h2 class="section-title" data-i18n-html="geckos-title">Geckos suchen ein <em>Zuhause</em></h2>
+  <p class="section-intro" data-i18n-html="geckos-intro">Unsere Kronengeckos (<em>Correlophus ciliatus</em>) stammen aus eigener Hobbyzucht in Riehen. Sie fressen selbständig Kronengecko-Brei und Insekten und werden nur persönlich übergeben.</p>
+
+  <div class="gecko-grid" id="geckoGrid"></div>
+  <p class="gecko-empty" id="geckoEmpty" data-i18n-html="geckos-empty" hidden>Zurzeit keine Jungtiere verfügbar. Folge uns auf <a href="https://instagram.com/vivariumatelier.ch" target="_blank" rel="noopener">Instagram</a> für neue Nachzuchten.</p>
+
+  <div class="gecko-info">
+    <h3 class="gecko-info-title" data-i18n="geckos-info-title">Vor dem Kauf</h3>
+    <ol class="gecko-info-list" role="list">
+      <li data-i18n-html="geckos-info-1">Kronengeckos werden 15 bis 20 Jahre alt.</li>
+      <li data-i18n-html="geckos-info-2">Gehege: Richtwert für die Schweiz 6&nbsp;×&nbsp;6&nbsp;×&nbsp;8 Kopf-Rumpf-Längen (L&nbsp;×&nbsp;B&nbsp;×&nbsp;H), für ein ausgewachsenes Tier etwa 60&nbsp;×&nbsp;60&nbsp;×&nbsp;80&nbsp;cm. Jungtiere können kleiner starten.</li>
+      <li data-i18n-html="geckos-info-3">Tagsüber 22 bis 26&nbsp;°C, nachts 18 bis 22&nbsp;°C, nach dem Sprühen 60 bis 80&nbsp;% Luftfeuchtigkeit.</li>
+      <li data-i18n-html="geckos-info-4">Männchen nie zusammen halten.</li>
+      <li data-i18n-html="geckos-info-5">Übergabe nur persönlich in Riehen BS, kein Versand. Mit Pflegeblatt und Futterprobe.</li>
+      <li data-i18n-html="geckos-info-6">Auf Wunsch mit fertig eingerichtetem, bioaktivem Terrarium, siehe <a href="#preisrechner">Preisrechner</a>.</li>
+    </ol>
+  </div>
+</section>
+
+
 <!-- ═══════════════════════════════ NATURE STRIP ═══════════════════════════════ -->
 <div class="nature-strip">
   <img src="./images/nature-strip.jpg" alt="" aria-hidden="true" loading="lazy">
@@ -1068,6 +1418,30 @@
 </section>
 
 
+<!-- ═══════════════════════════════ PRICE CALCULATOR ═══════════════════════════════ -->
+<!-- Options and prices come from the PRICING object in the script at the bottom of this file. -->
+<section class="section" id="preisrechner">
+  <span class="section-label" data-i18n="calc-label">Preisrechner</span>
+  <h2 class="section-title" data-i18n-html="calc-title">Was kostet <em>dein Vivarium?</em></h2>
+
+  <form class="calc" id="calcForm" novalidate>
+    <div class="calc-fields" id="calcFields"></div>
+
+    <aside class="calc-summary" aria-labelledby="calcSummaryLabel">
+      <span class="calc-summary-label" id="calcSummaryLabel" data-i18n="calc-summary-label">Deine Auswahl</span>
+      <ul class="calc-lines" id="calcLines"></ul>
+      <div class="calc-sum"><span data-i18n="calc-sum">Summe</span><span id="calcSum"></span></div>
+      <div id="calcTotal" aria-live="polite" aria-atomic="true">
+        <span class="calc-total-label" data-i18n="calc-total-label">Richtpreis</span>
+        <span class="calc-total-value" id="calcRange"></span>
+      </div>
+      <p class="calc-note" data-i18n="calc-note">Richtpreis inkl. Terrarium (Exo Terra oder gleichwertig), Rückwand, bioaktivem Bodengrund, Aufräumtrupp, 5 Pflanzen, Ästen, Verstecken sowie LED- und UVB-Beleuchtung. Die definitive Offerte folgt nach einer kostenlosen Beratung.</p>
+      <button type="button" class="btn-primary" id="calcQuoteBtn" data-i18n="calc-btn">Offerte mit dieser Auswahl anfragen</button>
+    </aside>
+  </form>
+</section>
+
+
 <!-- ═══════════════════════════════ CTA ═══════════════════════════════ -->
 <section class="cta-section" id="kontakt">
   <div class="cta-inner">
@@ -1080,10 +1454,90 @@
       Bereit für einen natürlichen Lebensraum, der Ihre Tiere begeistert? Kontaktieren Sie uns für ein unverbindliches Erstgespräch.
     </p>
     <div class="cta-actions">
-      <a href="mailto:contact@vivariumatelier.ch" class="btn-primary" data-i18n="cta-btn-primary">Projekt anfragen</a>
+      <a href="#anfrage" class="btn-primary" data-i18n="cta-btn-primary">Projekt anfragen</a>
       <a href="https://instagram.com/vivariumatelier.ch" target="_blank" rel="noopener" class="btn-ghost" data-i18n="cta-btn-ghost">Instagram</a>
     </div>
     <a href="mailto:contact@vivariumatelier.ch" class="cta-email">contact@vivariumatelier.ch</a>
+
+    <div class="quote-wrap">
+      <form class="quote-form" id="anfrage" name="anfrage" method="POST" action="/" enctype="multipart/form-data"
+            data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="quoteTitle">
+        <input type="hidden" name="form-name" value="anfrage">
+        <input type="hidden" name="subject" id="qSubject" value="Anfrage vivariumatelier.ch">
+        <p class="hp-field" aria-hidden="true">
+          <label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+        </p>
+
+        <div id="quoteFields">
+          <h3 class="quote-form-title" id="quoteTitle" data-i18n="form-title">Anfrage senden</h3>
+          <p class="quote-form-sub" data-i18n="form-sub">Erzähl uns von deinem Projekt. Die Beratung ist kostenlos und unverbindlich.</p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="qName"><span data-i18n="form-name">Name</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="field-input" type="text" id="qName" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="qEmail"><span data-i18n="form-email">E-Mail</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="field-input" type="email" id="qEmail" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="qPhone"><span data-i18n="form-phone">Telefon</span> <span class="opt" data-i18n="form-optional">(optional)</span></label>
+              <input class="field-input" type="tel" id="qPhone" name="telefon" autocomplete="tel">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="qPlace"><span data-i18n="form-place">PLZ / Ort</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="field-input" type="text" id="qPlace" name="plz-ort" required>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="qTopic" data-i18n="form-topic">Anliegen</label>
+              <select class="field-input" id="qTopic" name="anliegen">
+                <option value="Vivarium" data-i18n="form-topic-vivarium">Vivarium</option>
+                <option value="Gecko" data-i18n="form-topic-gecko">Gecko</option>
+                <option value="Rückwand" data-i18n="form-topic-background">Rückwand</option>
+                <option value="Pflege &amp; Wartung" data-i18n="form-topic-care">Pflege &amp; Wartung</option>
+                <option value="Anderes" data-i18n="form-topic-other">Anderes</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="qConfig" data-i18n="form-config">Konfiguration</label>
+              <textarea class="field-input" id="qConfig" name="konfiguration" rows="4" readonly aria-describedby="qConfigHelp"></textarea>
+              <div class="form-help-row">
+                <span class="form-help" id="qConfigHelp" data-i18n="form-config-help">Wird automatisch ausgefüllt, wenn du den Preisrechner oder eine Gecko-Anfrage nutzt.</span>
+                <button type="button" class="link-btn form-help" id="qConfigClear" data-i18n="form-config-clear" hidden>Konfiguration entfernen</button>
+              </div>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="qMessage" data-i18n="form-message">Nachricht</label>
+              <textarea class="field-input" id="qMessage" name="nachricht" rows="5"></textarea>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="qPhoto"><span data-i18n="form-photo">Foto</span> <span class="opt" data-i18n="form-optional">(optional)</span></label>
+              <input class="field-input" type="file" id="qPhoto" name="foto" accept="image/*" aria-describedby="qPhotoHelp">
+              <span class="form-help" id="qPhotoHelp" data-i18n="form-photo-help">Zum Beispiel vom Standort oder deinem bisherigen Terrarium. Bilddatei, max. 8 MB.</span>
+            </div>
+            <div class="form-field full">
+              <label class="form-check">
+                <input type="checkbox" id="qPrivacy" name="datenschutz" value="gelesen" required>
+                <span><span data-i18n-html="form-privacy">Ich habe die <button type="button" class="link-btn" data-open-legal="datenschutz">Datenschutzerklärung</button> gelesen.</span> <span class="req" aria-hidden="true">*</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="qSubmit" data-i18n="form-submit">Anfrage senden</button>
+            <span class="form-help" data-i18n="form-required-note">* Pflichtfeld</span>
+          </div>
+          <p class="form-error" id="qError" role="alert" hidden></p>
+        </div>
+
+        <div class="form-thanks" id="quoteThanks" tabindex="-1" hidden>
+          <p class="form-thanks-title" data-i18n-html="form-thanks-title">Danke, <em>deine Anfrage ist angekommen.</em></p>
+          <p data-i18n="form-thanks-body">Wir melden uns so bald wie möglich bei dir.</p>
+        </div>
+      </form>
+      <p class="form-alt"><span data-i18n="form-alt">Lieber per E-Mail?</span> <a href="mailto:contact@vivariumatelier.ch">contact@vivariumatelier.ch</a></p>
+    </div>
   </div>
 </section>
 
@@ -1102,7 +1556,9 @@
       <ul class="footer-links">
         <li><a href="#dienstleistungen" data-i18n="footer-nav-services">Dienstleistungen</a></li>
         <li><a href="#portfolio" data-i18n="footer-nav-portfolio">Portfolio</a></li>
+        <li><a href="#geckos" data-i18n="nav-geckos">Geckos</a></li>
         <li><a href="#prozess" data-i18n="footer-nav-process">Prozess</a></li>
+        <li><a href="#preisrechner" data-i18n="nav-prices">Preise</a></li>
         <li><a href="#kontakt" data-i18n="footer-nav-contact">Kontakt</a></li>
       </ul>
     </div>
@@ -1128,7 +1584,7 @@
   </div>
 
   <div class="footer-bottom">
-    <span class="footer-copy" data-i18n="footer-copy">© 2025 Vivarium Atelier · Alle Rechte vorbehalten</span>
+    <span class="footer-copy">© <span id="footerYear">2025</span> <span data-i18n="footer-copy">Vivarium Atelier · Alle Rechte vorbehalten</span></span>
     <a href="https://instagram.com/vivariumatelier.ch" target="_blank" rel="noopener" class="footer-social">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
         <rect x="2" y="2" width="20" height="20" rx="5"/>
@@ -1153,6 +1609,53 @@
 
 <script>
   let currentLang = localStorage.getItem('lang') || 'de';
+
+  /* ════════════════════════════════════════════════════════════════
+     GECKOS FOR SALE: edit animals, prices and status here only.
+     sex:    'unsexed' | 'male' | 'female'
+     status: 'available' | 'reserved' (badge, enquiry disabled) | 'sold' (hidden)
+     hatched: 'YYYY-MM'; the age on the card is calculated from it.
+     ageMonths is only used if hatched is missing.
+     imgPos (optional): CSS object-position for the photo.
+     ════════════════════════════════════════════════════════════════ */
+  const GECKOS = [
+    { id: 'G26-260211', img: './images/geckos/G26-260211.jpg', imgPos: 'center 30%', ageMonths: 10, hatched: '2026-02', sex: 'unsexed', price: 130, status: 'available',
+      de: 'Warmes Orange mit verteilten schwarzen Dalmatiner-Punkten an Kopf, Flanken, Beinen und Schwanz.',
+      en: 'Warm orange with scattered black Dalmatian spots on the head, flanks, legs and tail.' },
+    { id: 'G26-260222', img: './images/geckos/G26-260222.jpg', ageMonths: 10, hatched: '2026-02', sex: 'unsexed', price: 130, status: 'available',
+      de: 'Orange-beige mit dezenter dunkler Flammenzeichnung, mehreren Dalmatiner-Punkten und hellem Lippenstreifen.',
+      en: 'Orange-tan with subtle dark flame markings, several Dalmatian spots and a pale lip line.' },
+    { id: 'G26-260433', img: './images/geckos/G26-260433.jpg', ageMonths: 8, hatched: '2026-04', sex: 'unsexed', price: 110, status: 'available',
+      de: 'Kräftiges Orange-Gelb mit einzelnen Dalmatiner-Punkten, cremefarbener Lippenlinie und ausgeprägten Kronenschuppen.',
+      en: 'Rich orange-yellow with a few Dalmatian spots, a cream lip line and well-defined crests.' },
+    { id: 'G26-260444', img: './images/geckos/G26-260444.jpg', ageMonths: 8, hatched: '2026-04', sex: 'unsexed', price: 110, status: 'available',
+      de: 'Gelb-beige mit cremefarbenen Flecken entlang Rücken und Flanken, orange gefärbter Krone und einzelnen Punkten.',
+      en: 'Yellow-tan with cream patches along the back and flanks, an orange-tinted crest line and a few spots.' },
+  ];
+
+  /* ════════════════════════════════════════════════════════════════
+     PRICE CALCULATOR: all prices in CHF live here.
+     ════════════════════════════════════════════════════════════════ */
+  const PRICING = {
+    currency: 'CHF',
+    sizes: [
+      { key: '45x45x60', label: '45 × 45 × 60 cm', foam: 1050, cement: 1350 },
+      { key: '60x45x60', label: '60 × 45 × 60 cm', foam: 1100, cement: 1400 },
+      { key: '60x45x90', label: '60 × 45 × 90 cm', foam: 1450, cement: 1800, recommended: true },
+    ],
+    planting: [
+      { key: 'standard', price: 0 },     // 5 plants, included
+      { key: 'lush',     price: 60 },    // extra planting
+      { key: 'newcal',   price: 90 },    // New Caledonia set, subject to availability
+    ],
+    addons: [
+      { key: 'misting',    price: 200 }, // automatic misting system
+      { key: 'controller', price: 140 }, // smart controller: timers, sunrise/sunset, app
+    ],
+    delivery: { pickup: 0, baseKm: 30, base: 80, perKmAbove: 1 },
+    geckoBundleDiscount: 0,              // optional CHF discount when a gecko is bought with a build
+    rangePct: 0.1,                       // show result as a range of ±10 %
+  };
   let currentLegalKey = null;
 
   /* ── Translations ── */
@@ -1237,7 +1740,116 @@
       'footer-legal-agb':    'AGB',
       'footer-legal-impressum':   'Impressum',
       'footer-legal-datenschutz': 'Datenschutz',
-      'footer-copy':         '© 2025 Vivarium Atelier · Alle Rechte vorbehalten',
+      'footer-copy':         'Vivarium Atelier · Alle Rechte vorbehalten',
+      /* ── Added: geckos, price calculator, quote form ── */
+      'nav-geckos':          'Geckos',
+      'nav-prices':          'Preise',
+      'hero-btn-price':      'Preis berechnen',
+      'geckos-label':        'Eigene Nachzucht',
+      'geckos-title':        'Geckos suchen ein <em>Zuhause</em>',
+      'geckos-intro':        'Unsere Kronengeckos (<em>Correlophus ciliatus</em>) stammen aus eigener Hobbyzucht in Riehen. Sie fressen selbständig Kronengecko-Brei und Insekten und werden nur persönlich übergeben.',
+      'geckos-empty':        'Zurzeit keine Jungtiere verfügbar. Folge uns auf <a href="https://instagram.com/vivariumatelier.ch" target="_blank" rel="noopener">Instagram</a> für neue Nachzuchten.',
+      'geckos-info-title':   'Vor dem Kauf',
+      'geckos-info-1':       'Kronengeckos werden 15 bis 20 Jahre alt.',
+      'geckos-info-2':       'Gehege: Richtwert für die Schweiz 6&nbsp;×&nbsp;6&nbsp;×&nbsp;8 Kopf-Rumpf-Längen (L&nbsp;×&nbsp;B&nbsp;×&nbsp;H), für ein ausgewachsenes Tier etwa 60&nbsp;×&nbsp;60&nbsp;×&nbsp;80&nbsp;cm. Jungtiere können kleiner starten.',
+      'geckos-info-3':       'Tagsüber 22 bis 26&nbsp;°C, nachts 18 bis 22&nbsp;°C, nach dem Sprühen 60 bis 80&nbsp;% Luftfeuchtigkeit.',
+      'geckos-info-4':       'Männchen nie zusammen halten.',
+      'geckos-info-5':       'Übergabe nur persönlich in Riehen BS, kein Versand. Mit Pflegeblatt und Futterprobe.',
+      'geckos-info-6':       'Auf Wunsch mit fertig eingerichtetem, bioaktivem Terrarium, siehe <a href="#preisrechner">Preisrechner</a>.',
+      'gecko-kind':          'Kronengecko · mit Dalmatiner-Punkten',
+      'gecko-age-one':       '{n} Monat',
+      'gecko-age-many':      '{n} Monate',
+      'gecko-hatched':       'Geschlüpft {date}',
+      'gecko-months':        ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'],
+      'gecko-sex-unsexed':   'Geschlecht noch nicht bestimmt',
+      'gecko-sex-male':      'Männchen',
+      'gecko-sex-female':    'Weibchen',
+      'gecko-parents':       'Eltern: Dalmatiner-Männchen × Harlequin-Weibchen (Porthole bzw. Dark Based)',
+      'gecko-enquire':       'Anfragen',
+      'gecko-enquire-aria':  'Gecko {id} anfragen',
+      'gecko-reserved':      'Reserviert',
+      'gecko-alt':           'Kronengecko {id}',
+      'gecko-photo-missing': 'Foto folgt',
+      'calc-label':          'Preisrechner',
+      'calc-title':          'Was kostet <em>dein Vivarium?</em>',
+      'calc-size-legend':    'Grösse des Terrariums',
+      'calc-size-hint':      'Breite × Tiefe × Höhe',
+      'calc-from':           'ab {price}',
+      'calc-recommended':    'Empfohlen für ausgewachsene Geckos',
+      'calc-bg-legend':      'Rückwand',
+      'calc-bg-foam':        'Schaumstoff-Rückwand',
+      'calc-bg-foam-sub':    'Schneller und günstiger, hält in der Regel 3 bis 5 Jahre',
+      'calc-bg-cement':      'Zement-Rückwand (Zoo-Qualität)',
+      'calc-bg-cement-sub':  'Sehr robust, hält viele Jahre',
+      'calc-bg-foam-short':  'Schaumstoff-Rückwand',
+      'calc-bg-cement-short':'Zement-Rückwand',
+      'calc-included':       'inklusive',
+      'calc-plant-legend':   'Bepflanzung',
+      'calc-plant-standard': 'Standard',
+      'calc-plant-standard-sub': '5 Pflanzen',
+      'calc-plant-lush':     'Üppig',
+      'calc-plant-lush-sub': 'Zusätzliche Pflanzen, dichter bewachsen',
+      'calc-plant-newcal':   'Neukaledonien-Set',
+      'calc-plant-newcal-sub': 'Je nach Verfügbarkeit',
+      'calc-addons-legend':  'Extras',
+      'calc-addon-misting':  'Automatische Beregnungsanlage',
+      'calc-addon-misting-sub': 'Sprüht nach Zeitplan',
+      'calc-addon-controller': 'Smart Controller',
+      'calc-addon-controller-sub': 'Zeitschaltungen, Sonnenauf- und -untergang, App',
+      'calc-delivery-legend':'Abholung oder Lieferung',
+      'calc-pickup':         'Abholung in Riehen',
+      'calc-pickup-sub':     'Kostenlos',
+      'calc-delivery':       'Lieferung',
+      'calc-delivery-sub':   '{base} bis {km} km, danach {per} pro km',
+      'calc-km-label':       'Distanz ab Riehen in km',
+      'calc-gecko-legend':   'Gecko',
+      'calc-optional':       '(optional)',
+      'calc-gecko-check':    'Mit einem unserer Geckos',
+      'calc-gecko-select':   'Gecko auswählen',
+      'calc-summary-label':  'Deine Auswahl',
+      'calc-sum':            'Summe',
+      'calc-total-label':    'Richtpreis',
+      'calc-range':          '{low} bis {high}',
+      'calc-line-base':      'Grundausbau {size}, {bg}',
+      'calc-line-planting':  'Bepflanzung: {name}',
+      'calc-line-pickup':    'Abholung in Riehen',
+      'calc-line-delivery':  'Lieferung, {km} km',
+      'calc-line-delivery-upto': 'Lieferung, bis {km} km',
+      'calc-line-gecko':     'Gecko {id}',
+      'calc-line-discount':  'Rabatt Gecko mit Vivarium',
+      'calc-free':           'kostenlos',
+      'calc-note':           'Richtpreis inkl. Terrarium (Exo Terra oder gleichwertig), Rückwand, bioaktivem Bodengrund, Aufräumtrupp, 5 Pflanzen, Ästen, Verstecken sowie LED- und UVB-Beleuchtung. Die definitive Offerte folgt nach einer kostenlosen Beratung.',
+      'calc-btn':            'Offerte mit dieser Auswahl anfragen',
+      'cfg-heading':         'Auswahl aus dem Preisrechner',
+      'cfg-sum':             'Summe',
+      'cfg-range':           'Richtpreis',
+      'form-title':          'Anfrage senden',
+      'form-sub':            'Erzähl uns von deinem Projekt. Die Beratung ist kostenlos und unverbindlich.',
+      'form-name':           'Name',
+      'form-email':          'E-Mail',
+      'form-phone':          'Telefon',
+      'form-optional':       '(optional)',
+      'form-place':          'PLZ / Ort',
+      'form-topic':          'Anliegen',
+      'form-topic-vivarium': 'Vivarium',
+      'form-topic-gecko':    'Gecko',
+      'form-topic-background': 'Rückwand',
+      'form-topic-care':     'Pflege & Wartung',
+      'form-topic-other':    'Anderes',
+      'form-config':         'Konfiguration',
+      'form-config-help':    'Wird automatisch ausgefüllt, wenn du den Preisrechner oder eine Gecko-Anfrage nutzt.',
+      'form-config-clear':   'Konfiguration entfernen',
+      'form-message':        'Nachricht',
+      'form-photo':          'Foto',
+      'form-photo-help':     'Zum Beispiel vom geplanten Standort oder deinem bisherigen Terrarium. Bilddatei, max. 8 MB.',
+      'form-privacy':        'Ich habe die <button type="button" class="link-btn" data-open-legal="datenschutz">Datenschutzerklärung</button> gelesen.',
+      'form-submit':         'Anfrage senden',
+      'form-sending':        'Wird gesendet …',
+      'form-required-note':  '* Pflichtfeld',
+      'form-error-size':     'Das Foto ist grösser als 8 MB. Bitte wähle eine kleinere Datei.',
+      'form-thanks-title':   'Danke, <em>deine Anfrage ist angekommen.</em>',
+      'form-thanks-body':    'Wir melden uns so bald wie möglich bei dir.',
+      'form-alt':            'Lieber per E-Mail?',
     },
     en: {
       'nav-services':        'Services',
@@ -1319,7 +1931,116 @@
       'footer-legal-agb':    'Terms & Conditions',
       'footer-legal-impressum':   'Legal Notice',
       'footer-legal-datenschutz': 'Privacy Policy',
-      'footer-copy':         '© 2025 Vivarium Atelier · All rights reserved',
+      'footer-copy':         'Vivarium Atelier · All rights reserved',
+      /* ── Added: geckos, price calculator, quote form ── */
+      'nav-geckos':          'Geckos',
+      'nav-prices':          'Prices',
+      'hero-btn-price':      'Estimate a price',
+      'geckos-label':        'Bred in our atelier',
+      'geckos-title':        'Geckos looking for a <em>new home</em>',
+      'geckos-intro':        'Our crested geckos (<em>Correlophus ciliatus</em>) are bred in our own small hobby breeding in Riehen. They eat crested gecko diet and insects on their own and are only handed over in person.',
+      'geckos-empty':        'No juveniles available right now. Follow us on <a href="https://instagram.com/vivariumatelier.ch" target="_blank" rel="noopener">Instagram</a> for new hatchlings.',
+      'geckos-info-title':   'Before you buy',
+      'geckos-info-1':       'Crested geckos live 15 to 20 years.',
+      'geckos-info-2':       'Enclosure: the Swiss guideline is 6&nbsp;×&nbsp;6&nbsp;×&nbsp;8 head-body lengths (L&nbsp;×&nbsp;W&nbsp;×&nbsp;H), about 60&nbsp;×&nbsp;60&nbsp;×&nbsp;80&nbsp;cm for an adult. Juveniles can start smaller.',
+      'geckos-info-3':       '22 to 26&nbsp;°C by day, 18 to 22&nbsp;°C at night, 60 to 80&nbsp;% humidity after misting.',
+      'geckos-info-4':       'Never house males together.',
+      'geckos-info-5':       'Handover in person in Riehen BS only, no shipping. Includes a care sheet and a food sample.',
+      'geckos-info-6':       'Available with a ready-made bioactive vivarium, see the <a href="#preisrechner">price calculator</a>.',
+      'gecko-kind':          'Crested gecko · with Dalmatian spots',
+      'gecko-age-one':       '{n} month',
+      'gecko-age-many':      '{n} months',
+      'gecko-hatched':       'Hatched {date}',
+      'gecko-months':        ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      'gecko-sex-unsexed':   'Not yet sexed',
+      'gecko-sex-male':      'Male',
+      'gecko-sex-female':    'Female',
+      'gecko-parents':       'Parents: Dalmatian male × Harlequin female (Porthole or Dark Based)',
+      'gecko-enquire':       'Enquire',
+      'gecko-enquire-aria':  'Enquire about gecko {id}',
+      'gecko-reserved':      'Reserved',
+      'gecko-alt':           'Crested gecko {id}',
+      'gecko-photo-missing': 'Photo coming soon',
+      'calc-label':          'Price calculator',
+      'calc-title':          'What does <em>your vivarium</em> cost?',
+      'calc-size-legend':    'Tank size',
+      'calc-size-hint':      'Width × depth × height',
+      'calc-from':           'from {price}',
+      'calc-recommended':    'Recommended for adult geckos',
+      'calc-bg-legend':      'Background',
+      'calc-bg-foam':        'Spray-foam background',
+      'calc-bg-foam-sub':    'Faster and cheaper, usually lasts 3 to 5 years',
+      'calc-bg-cement':      'Zoo-grade cement background',
+      'calc-bg-cement-sub':  'Very durable, lasts many years',
+      'calc-bg-foam-short':  'spray-foam background',
+      'calc-bg-cement-short':'cement background',
+      'calc-included':       'included',
+      'calc-plant-legend':   'Planting',
+      'calc-plant-standard': 'Standard',
+      'calc-plant-standard-sub': '5 plants',
+      'calc-plant-lush':     'Lush',
+      'calc-plant-lush-sub': 'Extra plants, denser growth',
+      'calc-plant-newcal':   'New Caledonia set',
+      'calc-plant-newcal-sub': 'Subject to availability',
+      'calc-addons-legend':  'Add-ons',
+      'calc-addon-misting':  'Automatic misting system',
+      'calc-addon-misting-sub': 'Mists on a schedule',
+      'calc-addon-controller': 'Smart controller',
+      'calc-addon-controller-sub': 'Timers, sunrise and sunset, app',
+      'calc-delivery-legend':'Pickup or delivery',
+      'calc-pickup':         'Pickup in Riehen',
+      'calc-pickup-sub':     'Free',
+      'calc-delivery':       'Delivery',
+      'calc-delivery-sub':   '{base} up to {km} km, then {per} per km',
+      'calc-km-label':       'Distance from Riehen in km',
+      'calc-gecko-legend':   'Gecko',
+      'calc-optional':       '(optional)',
+      'calc-gecko-check':    'With one of our geckos',
+      'calc-gecko-select':   'Choose a gecko',
+      'calc-summary-label':  'Your selection',
+      'calc-sum':            'Total',
+      'calc-total-label':    'Guide price',
+      'calc-range':          '{low} to {high}',
+      'calc-line-base':      'Base build {size}, {bg}',
+      'calc-line-planting':  'Planting: {name}',
+      'calc-line-pickup':    'Pickup in Riehen',
+      'calc-line-delivery':  'Delivery, {km} km',
+      'calc-line-delivery-upto': 'Delivery, up to {km} km',
+      'calc-line-gecko':     'Gecko {id}',
+      'calc-line-discount':  'Discount, gecko with vivarium',
+      'calc-free':           'free',
+      'calc-note':           'Guide price including the tank (Exo Terra or equivalent), background, bioactive substrate, clean-up crew, 5 plants, branches, hides and LED and UVB lighting. The final quote follows a free consultation.',
+      'calc-btn':            'Request a quote with this selection',
+      'cfg-heading':         'Selection from the price calculator',
+      'cfg-sum':             'Total',
+      'cfg-range':           'Guide price',
+      'form-title':          'Send an enquiry',
+      'form-sub':            'Tell us about your project. The consultation is free and without obligation.',
+      'form-name':           'Name',
+      'form-email':          'Email',
+      'form-phone':          'Phone',
+      'form-optional':       '(optional)',
+      'form-place':          'Postcode / town',
+      'form-topic':          'Topic',
+      'form-topic-vivarium': 'Vivarium',
+      'form-topic-gecko':    'Gecko',
+      'form-topic-background': 'Background',
+      'form-topic-care':     'Care & maintenance',
+      'form-topic-other':    'Other',
+      'form-config':         'Configuration',
+      'form-config-help':    'Filled in automatically when you use the price calculator or enquire about a gecko.',
+      'form-config-clear':   'Remove configuration',
+      'form-message':        'Message',
+      'form-photo':          'Photo',
+      'form-photo-help':     'For example of the planned spot or your current tank. Image file, max. 8 MB.',
+      'form-privacy':        'I have read the <button type="button" class="link-btn" data-open-legal="datenschutz">privacy policy</button>.',
+      'form-submit':         'Send enquiry',
+      'form-sending':        'Sending …',
+      'form-required-note':  '* Required',
+      'form-error-size':     'The photo is larger than 8 MB. Please choose a smaller file.',
+      'form-thanks-title':   'Thank you, <em>your enquiry has arrived.</em>',
+      'form-thanks-body':    'We will get back to you as soon as we can.',
+      'form-alt':            'Prefer email?',
     }
   };
 
@@ -1427,6 +2148,342 @@
     }
   };
 
+  /* ════════════════════ HELPERS ════════════════════ */
+  function tr(key, params) {
+    const t = translations[currentLang] || translations.de;
+    let str = t[key] !== undefined ? t[key] : (translations.de[key] !== undefined ? translations.de[key] : key);
+    if (params && typeof str === 'string') {
+      str = str.replace(/\{(\w+)\}/g, (m, k) => (params[k] !== undefined ? params[k] : m));
+    }
+    return str;
+  }
+  function esc(v) {
+    return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  /* Swiss formatting: 1'350 */
+  function fmtNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "'"); }
+  function chf(n) { return (n < 0 ? '− ' : '') + PRICING.currency + ' ' + fmtNum(Math.abs(n)); }
+  function round5(n) { return Math.round(n / 5) * 5; }
+
+  /* ════════════════════ GECKOS ════════════════════ */
+  function geckoAgeMonths(g) {
+    const m = /^(\d{4})-(\d{2})$/.exec(g.hatched || '');
+    if (!m) return typeof g.ageMonths === 'number' ? g.ageMonths : null;
+    const now = new Date();
+    return Math.max(0, (now.getFullYear() - Number(m[1])) * 12 + (now.getMonth() + 1 - Number(m[2])));
+  }
+  function geckoHatchedLabel(g) {
+    const m = /^(\d{4})-(\d{2})$/.exec(g.hatched || '');
+    if (!m) return null;
+    const months = tr('gecko-months');
+    return tr('gecko-hatched', { date: months[Number(m[2]) - 1] + ' ' + m[1] });
+  }
+  function visibleGeckos() { return GECKOS.filter(g => g.status === 'available' || g.status === 'reserved'); }
+  function availableGeckos() { return GECKOS.filter(g => g.status === 'available'); }
+
+  const missingGeckoImgs = new Set();
+  function geckoImgError(img) {
+    missingGeckoImgs.add(img.getAttribute('src'));
+    img.closest('.gecko-media').classList.add('is-missing');
+  }
+  function geckoImgLoad(img) {
+    /* Portrait photos without an explicit position: keep the head in frame */
+    if (!img.dataset.pos && img.naturalHeight > img.naturalWidth) img.style.objectPosition = 'center 30%';
+  }
+
+  const PHOTO_ICON = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="13" width="36" height="26" rx="3"/><path d="M17 13l3-5h8l3 5"/><circle cx="24" cy="26" r="7"/></svg>';
+
+  function renderGeckos() {
+    const grid = document.getElementById('geckoGrid');
+    if (!grid) return;
+    const list = visibleGeckos();
+    document.getElementById('geckoEmpty').hidden = list.length > 0;
+    grid.hidden = list.length === 0;
+    grid.innerHTML = list.map(g => {
+      const reserved = g.status === 'reserved';
+      const age = geckoAgeMonths(g);
+      const hatched = geckoHatchedLabel(g);
+      const facts = [];
+      if (age !== null) facts.push(tr(age === 1 ? 'gecko-age-one' : 'gecko-age-many', { n: age }));
+      if (hatched) facts.push(hatched);
+      facts.push(tr('gecko-sex-' + (['male', 'female'].includes(g.sex) ? g.sex : 'unsexed')));
+      const missing = !g.img || missingGeckoImgs.has(g.img);
+      const pos = g.imgPos ? ' style="object-position:' + esc(g.imgPos) + '" data-pos="1"' : '';
+      return `
+        <article class="gecko-card" aria-labelledby="gk-${esc(g.id)}">
+          <div class="gecko-media${missing ? ' is-missing' : ''}">
+            ${reserved ? `<span class="gecko-badge">${esc(tr('gecko-reserved'))}</span>` : ''}
+            ${g.img ? `<img src="${esc(g.img)}" alt="${esc(tr('gecko-alt', { id: g.id }))}" loading="lazy" decoding="async"${pos} onerror="geckoImgError(this)" onload="geckoImgLoad(this)">` : ''}
+            <div class="gecko-ph" aria-hidden="true">${PHOTO_ICON}<span>${esc(tr('gecko-photo-missing'))}</span></div>
+          </div>
+          <div class="gecko-body">
+            <h3 class="gecko-id" id="gk-${esc(g.id)}">${esc(g.id)}</h3>
+            <p class="gecko-kind">${esc(tr('gecko-kind'))}</p>
+            <ul class="gecko-facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+            <p class="gecko-desc">${esc(g[currentLang] || g.de || '')}</p>
+            <p class="gecko-parents">${esc(tr('gecko-parents'))}</p>
+            <div class="gecko-foot">
+              <span class="gecko-price">${typeof g.price === 'number' ? esc(chf(g.price)) : ''}</span>
+              <button type="button" class="btn-primary btn-sm" data-gecko="${esc(g.id)}"
+                aria-label="${esc(tr('gecko-enquire-aria', { id: g.id }))}"${reserved ? ' disabled' : ''}>${esc(tr('gecko-enquire'))}</button>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  /* ════════════════════ PRICE CALCULATOR ════════════════════ */
+  const calcState = {
+    size: (PRICING.sizes.find(s => s.recommended) || PRICING.sizes[0]).key,
+    bg: 'foam',
+    planting: PRICING.planting[0].key,
+    addons: [],
+    delivery: 'pickup',
+    km: '',
+    withGecko: false,
+    geckoId: '',
+  };
+
+  function calcOption(type, name, value, checked, title, sub, price, extra) {
+    return `
+      <label class="calc-opt">
+        <input type="${type}" name="${name}" value="${esc(value)}"${checked ? ' checked' : ''}>
+        <span class="calc-opt-text">
+          <span class="calc-opt-title">${esc(title)}</span>
+          ${sub ? `<span class="calc-opt-sub">${esc(sub)}</span>` : ''}
+          ${price ? `<span class="calc-opt-price"${extra && extra.priceId ? ` id="${extra.priceId}"` : ''}>${esc(price)}</span>` : ''}
+          ${extra && extra.badge ? `<span class="calc-badge">${esc(extra.badge)}</span>` : ''}
+        </span>
+      </label>`;
+  }
+  function plusPrice(p) { return p > 0 ? '+' + chf(p) : tr('calc-included'); }
+
+  function renderCalcFields() {
+    const box = document.getElementById('calcFields');
+    if (!box) return;
+    const st = calcState;
+    const d = PRICING.delivery;
+    const geckos = availableGeckos();
+    if (!geckos.some(g => g.id === st.geckoId)) st.geckoId = geckos.length ? geckos[0].id : '';
+    if (!geckos.length) st.withGecko = false;
+
+    let html = `
+      <fieldset class="calc-fieldset">
+        <legend class="calc-legend">${esc(tr('calc-size-legend'))}</legend>
+        <p class="calc-hint">${esc(tr('calc-size-hint'))}</p>
+        <div class="calc-opts">
+          ${PRICING.sizes.map(s => calcOption('radio', 'calc-size', s.key, st.size === s.key, s.label, '',
+            tr('calc-from', { price: chf(Math.min(s.foam, s.cement)) }),
+            { badge: s.recommended ? tr('calc-recommended') : '' })).join('')}
+        </div>
+      </fieldset>
+      <fieldset class="calc-fieldset">
+        <legend class="calc-legend">${esc(tr('calc-bg-legend'))}</legend>
+        <div class="calc-opts">
+          ${calcOption('radio', 'calc-bg', 'foam', st.bg === 'foam', tr('calc-bg-foam'), tr('calc-bg-foam-sub'), ' ', { priceId: 'calcFoamPrice' })}
+          ${calcOption('radio', 'calc-bg', 'cement', st.bg === 'cement', tr('calc-bg-cement'), tr('calc-bg-cement-sub'), ' ', { priceId: 'calcCementPrice' })}
+        </div>
+      </fieldset>
+      <fieldset class="calc-fieldset">
+        <legend class="calc-legend">${esc(tr('calc-plant-legend'))}</legend>
+        <div class="calc-opts">
+          ${PRICING.planting.map(p => calcOption('radio', 'calc-planting', p.key, st.planting === p.key,
+            tr('calc-plant-' + p.key), tr('calc-plant-' + p.key + '-sub'), plusPrice(p.price))).join('')}
+        </div>
+      </fieldset>
+      <fieldset class="calc-fieldset">
+        <legend class="calc-legend">${esc(tr('calc-addons-legend'))} <span class="opt">${esc(tr('calc-optional'))}</span></legend>
+        <div class="calc-opts">
+          ${PRICING.addons.map(a => calcOption('checkbox', 'calc-addon', a.key, st.addons.includes(a.key),
+            tr('calc-addon-' + a.key), tr('calc-addon-' + a.key + '-sub'), plusPrice(a.price))).join('')}
+        </div>
+      </fieldset>
+      <fieldset class="calc-fieldset">
+        <legend class="calc-legend">${esc(tr('calc-delivery-legend'))}</legend>
+        <div class="calc-opts">
+          ${calcOption('radio', 'calc-delivery', 'pickup', st.delivery === 'pickup', tr('calc-pickup'), tr('calc-pickup-sub'), '')}
+          ${calcOption('radio', 'calc-delivery', 'delivery', st.delivery === 'delivery', tr('calc-delivery'),
+            tr('calc-delivery-sub', { base: chf(d.base), km: d.baseKm, per: chf(d.perKmAbove) }), '')}
+        </div>
+        <div class="calc-inline" id="calcKmRow"${st.delivery === 'delivery' ? '' : ' hidden'}>
+          <label for="calcKm">${esc(tr('calc-km-label'))}</label>
+          <input class="field-input" type="number" id="calcKm" name="calc-km" min="0" max="999" step="1" inputmode="numeric" value="${esc(st.km)}" placeholder="${d.baseKm}">
+        </div>
+      </fieldset>`;
+
+    if (geckos.length) {
+      html += `
+      <fieldset class="calc-fieldset">
+        <legend class="calc-legend">${esc(tr('calc-gecko-legend'))} <span class="opt">${esc(tr('calc-optional'))}</span></legend>
+        <div class="calc-opts">
+          ${calcOption('checkbox', 'calc-with-gecko', 'yes', st.withGecko, tr('calc-gecko-check'), '', '')}
+        </div>
+        <div class="calc-inline">
+          <label for="calcGecko">${esc(tr('calc-gecko-select'))}</label>
+          <select class="field-input" id="calcGecko" name="calc-gecko"${st.withGecko ? '' : ' disabled'}>
+            ${geckos.map(g => `<option value="${esc(g.id)}"${g.id === st.geckoId ? ' selected' : ''}>${esc(g.id + ' · ' + chf(g.price))}</option>`).join('')}
+          </select>
+        </div>
+      </fieldset>`;
+    }
+    box.innerHTML = html;
+  }
+
+  function readCalcState() {
+    const f = document.getElementById('calcForm');
+    const val = name => { const el = f.querySelector(`input[name="${name}"]:checked`); return el ? el.value : null; };
+    calcState.size = val('calc-size') || calcState.size;
+    calcState.bg = val('calc-bg') || calcState.bg;
+    calcState.planting = val('calc-planting') || calcState.planting;
+    calcState.addons = [...f.querySelectorAll('input[name="calc-addon"]:checked')].map(i => i.value);
+    calcState.delivery = val('calc-delivery') || calcState.delivery;
+    const km = document.getElementById('calcKm');
+    if (km) calcState.km = km.value;
+    calcState.withGecko = !!f.querySelector('input[name="calc-with-gecko"]:checked');
+    const gs = document.getElementById('calcGecko');
+    if (gs) { calcState.geckoId = gs.value; gs.disabled = !calcState.withGecko; }
+    const kmRow = document.getElementById('calcKmRow');
+    if (kmRow) kmRow.hidden = calcState.delivery !== 'delivery';
+  }
+
+  function deliveryKm() {
+    const n = Number(calcState.km);
+    return calcState.km === '' || !isFinite(n) ? null : Math.max(0, Math.ceil(n));
+  }
+  function deliveryFee(km) {
+    const d = PRICING.delivery;
+    return d.base + Math.max(0, (km || 0) - d.baseKm) * d.perKmAbove;
+  }
+
+  /* Returns the itemised lines and the total for the current selection */
+  function calcQuote() {
+    const st = calcState;
+    const size = PRICING.sizes.find(s => s.key === st.size) || PRICING.sizes[0];
+    const lines = [];
+    lines.push({ label: tr('calc-line-base', { size: size.label, bg: tr('calc-bg-' + st.bg + '-short') }), amount: size[st.bg] });
+    const plant = PRICING.planting.find(p => p.key === st.planting) || PRICING.planting[0];
+    lines.push({ label: tr('calc-line-planting', { name: tr('calc-plant-' + plant.key) }), amount: plant.price, zero: tr('calc-included') });
+    PRICING.addons.filter(a => st.addons.includes(a.key)).forEach(a => {
+      lines.push({ label: tr('calc-addon-' + a.key), amount: a.price });
+    });
+    if (st.delivery === 'delivery') {
+      const km = deliveryKm();
+      lines.push({
+        label: km === null ? tr('calc-line-delivery-upto', { km: PRICING.delivery.baseKm }) : tr('calc-line-delivery', { km }),
+        amount: deliveryFee(km),
+      });
+    } else {
+      lines.push({ label: tr('calc-line-pickup'), amount: PRICING.delivery.pickup, zero: tr('calc-free') });
+    }
+    const gecko = st.withGecko ? GECKOS.find(g => g.id === st.geckoId && g.status === 'available') : null;
+    if (gecko) {
+      lines.push({ label: tr('calc-line-gecko', { id: gecko.id }), amount: gecko.price });
+      if (PRICING.geckoBundleDiscount > 0) lines.push({ label: tr('calc-line-discount'), amount: -PRICING.geckoBundleDiscount });
+    }
+    const total = lines.reduce((sum, l) => sum + l.amount, 0);
+    return {
+      size, gecko, lines, total,
+      low: round5(total * (1 - PRICING.rangePct)),
+      high: round5(total * (1 + PRICING.rangePct)),
+    };
+  }
+  function lineAmount(l) { return l.amount === 0 && l.zero ? l.zero : chf(l.amount); }
+  function rangeText(q) { return tr('calc-range', { low: chf(q.low), high: fmtNum(q.high) }); }
+
+  function updateCalc() {
+    if (!document.getElementById('calcLines')) return;
+    const q = calcQuote();
+    document.getElementById('calcLines').innerHTML = q.lines
+      .map(l => `<li><span>${esc(l.label)}</span><span>${esc(lineAmount(l))}</span></li>`).join('');
+    document.getElementById('calcSum').textContent = chf(q.total);
+    const range = document.getElementById('calcRange');
+    const text = rangeText(q);
+    if (range.textContent !== text) range.textContent = text;
+    /* Background prices depend on the chosen size */
+    const foam = document.getElementById('calcFoamPrice');
+    const cement = document.getElementById('calcCementPrice');
+    if (foam) foam.textContent = tr('calc-included');
+    if (cement) cement.textContent = '+' + chf(q.size.cement - q.size.foam);
+  }
+
+  function calcConfigText() {
+    const q = calcQuote();
+    return [tr('cfg-heading') + ':']
+      .concat(q.lines.map(l => '• ' + l.label + ' (' + lineAmount(l) + ')'))
+      .concat([tr('cfg-sum') + ': ' + chf(q.total), tr('cfg-range') + ': ' + rangeText(q)])
+      .join('\n');
+  }
+
+  /* ════════════════════ QUOTE FORM ════════════════════ */
+  let presetSubject = '';
+  function setQuoteConfig(text) {
+    document.getElementById('qConfig').value = text;
+    document.getElementById('qConfigClear').hidden = !text;
+  }
+  function openQuote(opts) {
+    const form = document.getElementById('anfrage');
+    if (!form) return;
+    if (!document.getElementById('quoteThanks').hidden) {
+      form.reset();
+      document.getElementById('quoteThanks').hidden = true;
+      document.getElementById('quoteFields').hidden = false;
+    }
+    if (opts.topic) document.getElementById('qTopic').value = opts.topic;
+    presetSubject = opts.subject || '';
+    document.getElementById('qSubject').value = presetSubject || 'Anfrage vivariumatelier.ch';
+    setQuoteConfig(opts.config || '');
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const first = document.getElementById('qName');
+    first.focus({ preventScroll: true });
+  }
+
+  async function submitQuote(e) {
+    e.preventDefault();
+    const form = e.target;
+    const err = document.getElementById('qError');
+    const btn = document.getElementById('qSubmit');
+    const photo = document.getElementById('qPhoto');
+    const file = photo.files && photo.files[0];
+    err.hidden = true;
+    if (file && file.size > 8 * 1024 * 1024) {
+      err.textContent = tr('form-error-size');
+      err.hidden = false;
+      photo.focus();
+      return;
+    }
+    if (!presetSubject) {
+      document.getElementById('qSubject').value = 'Anfrage vivariumatelier.ch: ' + document.getElementById('qTopic').value;
+    }
+    const data = new FormData(form);
+    let init;
+    if (file) {
+      init = { method: 'POST', body: data };             /* multipart/form-data */
+    } else {
+      data.delete('foto');
+      init = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
+      };
+    }
+    btn.disabled = true;
+    btn.textContent = tr('form-sending');
+    try {
+      const res = await fetch('/', init);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      document.getElementById('quoteFields').hidden = true;
+      const thanks = document.getElementById('quoteThanks');
+      thanks.hidden = false;
+      thanks.focus();
+    } catch (ex) {
+      /* Fall back to a normal form POST; Netlify then shows its own confirmation page */
+      HTMLFormElement.prototype.submit.call(form);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = tr('form-submit');
+    }
+  }
+
   /* ── Language functions ── */
   function setLanguage(lang) {
     currentLang = lang;
@@ -1453,6 +2510,9 @@
       document.getElementById('legalModalTitle').textContent = c.title;
       document.getElementById('legalModalBody').innerHTML = c.html;
     }
+    renderGeckos();
+    renderCalcFields();
+    updateCalc();
     localStorage.setItem('lang', lang);
   }
 
@@ -1511,12 +2571,51 @@
     window.addEventListener('scroll', updateRoots, { passive: true });
     updateRoots();
 
-    /* ── Smooth scroll ── */
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const t = document.querySelector(a.getAttribute('href'));
-        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      });
+    /* ── Smooth scroll (delegated, so links added later work too) ── */
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      const t = id && document.getElementById(id);
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+
+    /* ── Legal links inside translated text ── */
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-open-legal]');
+      if (b) { e.preventDefault(); openLegal(b.dataset.openLegal); }
+    });
+
+    /* ── Footer year ── */
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    /* ── Geckos: enquiry buttons ── */
+    document.getElementById('geckoGrid').addEventListener('click', e => {
+      const b = e.target.closest('button[data-gecko]');
+      if (!b || b.disabled) return;
+      const g = GECKOS.find(x => x.id === b.dataset.gecko);
+      if (!g) return;
+      openQuote({ topic: 'Gecko', subject: 'Gecko ' + g.id, config: 'Gecko ' + g.id + ' (' + chf(g.price) + ')' });
+    });
+
+    /* ── Price calculator ── */
+    const calcForm = document.getElementById('calcForm');
+    calcForm.addEventListener('change', () => { readCalcState(); updateCalc(); });
+    calcForm.addEventListener('input', () => { readCalcState(); updateCalc(); });
+    calcForm.addEventListener('submit', e => e.preventDefault());
+    document.getElementById('calcQuoteBtn').addEventListener('click', () => {
+      readCalcState();
+      const q = calcQuote();
+      openQuote({ topic: 'Vivarium', subject: 'Offerte Vivarium ' + q.size.label, config: calcConfigText() });
+    });
+
+    /* ── Quote form ── */
+    document.getElementById('anfrage').addEventListener('submit', submitQuote);
+    document.getElementById('qConfigClear').addEventListener('click', () => {
+      setQuoteConfig('');
+      presetSubject = '';
+      document.getElementById('qSubject').value = 'Anfrage vivariumatelier.ch';
+      document.getElementById('qMessage').focus();
     });
 
     /* ── Init language ── */
