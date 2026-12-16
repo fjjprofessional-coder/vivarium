@@ -34,7 +34,8 @@
   "priceRange": "CHF 1'050 bis 1'800"
 }
 </script>
-<script src="https://cdn.tailwindcss.com"></script>
+<!-- Base reset (Tailwind CSS v3.4 preflight, MIT licence), built in so no outside server is contacted -->
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}</style>
 <style>
   :root {
     --black:        #000000;
@@ -2239,16 +2240,28 @@
         label: 'Rechtliches',
         title: 'Datenschutzerklärung',
         html: `
+          <p>Stand: Dezember 2026</p>
           <h3>1. Verantwortliche Stelle</h3>
-          <p>Verantwortlicher für die Datenverarbeitung auf dieser Website ist Fabio Jaun, Rainallee 141, 4125 Riehen.</p>
-          <h3>2. Datenerfassung auf unserer Website</h3>
+          <p>Verantwortlich für die Bearbeitung Ihrer Personendaten auf dieser Website ist Fabio Jaun, Vivarium Atelier, Rainallee 141, 4125 Riehen, Schweiz. Kontakt: <a href="mailto:contact@vivariumatelier.ch">contact@vivariumatelier.ch</a></p>
+          <h3>2. Hosting und Server-Logs</h3>
+          <p>Diese Website wird bei Netlify, Inc. (San Francisco, USA) gehostet. Beim Aufruf der Website verarbeitet Netlify technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browsertyp. Diese Daten dienen dem sicheren und stabilen Betrieb der Website und werden nicht zur Erstellung von Profilen verwendet.</p>
+          <h3>3. Anfrageformular</h3>
+          <p>Wenn Sie das Anfrageformular nutzen, bearbeiten wir die Angaben, die Sie dort machen: Name, E-Mail-Adresse, Telefonnummer (freiwillig), PLZ und Ort, Ihr Anliegen, Ihre Nachricht, Ihre Auswahl aus dem Preisrechner und ein allenfalls hochgeladenes Foto. Wir verwenden diese Daten ausschliesslich, um Ihre Anfrage zu beantworten und eine Offerte zu erstellen.</p>
           <ul>
-            <li><strong style="color:var(--white);font-weight:500;">Hosting:</strong> Diese Website wird über Wix.com gehostet. Wix speichert Daten auf sicheren Servern weltweit (inkl. USA/EU). Wix ist zertifiziert, ein angemessenes Datenschutzniveau gemäß Schweizer revDSG einzuhalten.</li>
-            <li><strong style="color:var(--white);font-weight:500;">Kontaktformular:</strong> Daten aus dem Kontaktformular werden zur Bearbeitung Ihrer Anfrage gespeichert und nicht ohne Ihre Einwilligung weitergegeben.</li>
-            <li><strong style="color:var(--white);font-weight:500;">Cookies:</strong> Wir verwenden notwendige Cookies für den Betrieb der Wix-Plattform. Analyse-Cookies (Wix Analytics) werden zur Optimierung der Nutzererfahrung verwendet.</li>
+            <li><strong style="color:var(--white);font-weight:500;">Speicherung:</strong> Die Formulardaten und Fotos werden bei Netlify (Netlify Forms) gespeichert.</li>
+            <li><strong style="color:var(--white);font-weight:500;">Spamschutz:</strong> Netlify prüft jede Einsendung automatisch mit dem Dienst Akismet (Automattic Inc., USA) auf Spam.</li>
+            <li><strong style="color:var(--white);font-weight:500;">Benachrichtigung:</strong> Eine Kopie der Anfrage wird per E-Mail an unser Postfach gesendet.</li>
           </ul>
-          <h3>3. Ihre Rechte</h3>
-          <p>Sie haben jederzeit das Recht auf Auskunft, Berichtigung oder Löschung Ihrer gespeicherten Daten. Kontaktieren Sie uns dazu unter <a href="mailto:vivarium-atelier@proton.me">vivarium-atelier@proton.me</a>.</p>
+          <h3>4. E-Mail</h3>
+          <p>E-Mails an contact@vivariumatelier.ch werden über den Weiterleitungsdienst ImprovMX an ein Postfach bei Google (Gmail) weitergeleitet und dort gespeichert. Antworten versenden wir ebenfalls über Gmail.</p>
+          <h3>5. Bekanntgabe ins Ausland</h3>
+          <p>Netlify, Akismet, ImprovMX und Google können Daten in den USA oder anderen Ländern bearbeiten. Die Übermittlung erfolgt gestützt auf das Swiss-U.S. Data Privacy Framework, soweit der Anbieter zertifiziert ist, oder auf Standardvertragsklauseln. Wir verkaufen Ihre Daten nicht und geben sie nicht zu Werbezwecken weiter.</p>
+          <h3>6. Aufbewahrung</h3>
+          <p>Anfragen bewahren wir 24 Monate nach dem letzten Kontakt auf und löschen sie danach. Führt eine Anfrage zu einem Auftrag, bewahren wir die nötigen Unterlagen so lange auf, wie es für den Auftrag und die gesetzlichen Aufbewahrungspflichten erforderlich ist.</p>
+          <h3>7. Cookies und Tracking</h3>
+          <p>Diese Website verwendet keine Cookies, keine Analyse- oder Trackingdienste und lädt keine Inhalte von Drittanbietern. Ihre Sprachwahl (Deutsch oder Englisch) wird nur lokal in Ihrem Browser gespeichert und nicht an uns übermittelt. Sie können sie jederzeit über die Browsereinstellungen löschen. Links zu Instagram sind einfache Links: Daten an Instagram werden erst übermittelt, wenn Sie einen solchen Link anklicken.</p>
+          <h3>8. Ihre Rechte</h3>
+          <p>Sie haben das Recht auf Auskunft über Ihre Daten sowie auf Berichtigung, Löschung und Herausgabe Ihrer Daten und können der Bearbeitung widersprechen. Schreiben Sie uns dazu an <a href="mailto:contact@vivariumatelier.ch">contact@vivariumatelier.ch</a>. Sie können sich zudem beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren.</p>
         `
       }
     },
@@ -2289,16 +2302,28 @@
         label: 'Legal',
         title: 'Privacy Policy',
         html: `
-          <h3>1. Responsible Party</h3>
-          <p>The party responsible for data processing on this website is Fabio Jaun, Rainallee 141, 4125 Riehen.</p>
-          <h3>2. Data Collection on Our Website</h3>
+          <p>Last updated: December 2026</p>
+          <h3>1. Controller</h3>
+          <p>The party responsible for processing your personal data on this website is Fabio Jaun, Vivarium Atelier, Rainallee 141, 4125 Riehen, Switzerland. Contact: <a href="mailto:contact@vivariumatelier.ch">contact@vivariumatelier.ch</a></p>
+          <h3>2. Hosting and server logs</h3>
+          <p>This website is hosted by Netlify, Inc. (San Francisco, USA). When you visit the site, Netlify processes technically necessary data such as your IP address, date and time, the page requested and your browser type. This data is used to run the website securely and reliably and is not used to build profiles.</p>
+          <h3>3. Enquiry form</h3>
+          <p>When you use the enquiry form, we process the details you enter: name, email address, phone number (optional), postcode and town, your topic, your message, your selection from the price calculator and any photo you upload. We use this data only to answer your enquiry and prepare a quote.</p>
           <ul>
-            <li><strong style="color:var(--white);font-weight:500;">Hosting:</strong> This website is hosted via Wix.com. Wix stores data on secure servers worldwide (incl. USA/EU). Wix is certified to maintain an adequate level of data protection in accordance with the Swiss revDSG.</li>
-            <li><strong style="color:var(--white);font-weight:500;">Contact Form:</strong> Data submitted via the contact form is stored solely for the purpose of processing your enquiry and is not shared without your consent.</li>
-            <li><strong style="color:var(--white);font-weight:500;">Cookies:</strong> We use necessary cookies for the operation of the Wix platform. Analytics cookies (Wix Analytics) are used to optimise the user experience.</li>
+            <li><strong style="color:var(--white);font-weight:500;">Storage:</strong> Form data and photos are stored by Netlify (Netlify Forms).</li>
+            <li><strong style="color:var(--white);font-weight:500;">Spam protection:</strong> Netlify automatically checks every submission for spam using Akismet (Automattic Inc., USA).</li>
+            <li><strong style="color:var(--white);font-weight:500;">Notification:</strong> A copy of the enquiry is sent by email to our mailbox.</li>
           </ul>
-          <h3>3. Your Rights</h3>
-          <p>You have the right at any time to request access to, correction of, or deletion of your stored data. Please contact us at <a href="mailto:vivarium-atelier@proton.me">vivarium-atelier@proton.me</a>.</p>
+          <h3>4. Email</h3>
+          <p>Emails to contact@vivariumatelier.ch are forwarded by the forwarding service ImprovMX to a Google (Gmail) mailbox and stored there. We also send replies through Gmail.</p>
+          <h3>5. Disclosure abroad</h3>
+          <p>Netlify, Akismet, ImprovMX and Google may process data in the USA or other countries. Transfers are based on the Swiss-U.S. Data Privacy Framework where the provider is certified, or on standard contractual clauses. We do not sell your data or pass it on for advertising.</p>
+          <h3>6. Retention</h3>
+          <p>We keep enquiries for 24 months after the last contact and then delete them. If an enquiry leads to an order, we keep the necessary records for as long as the order and statutory retention obligations require.</p>
+          <h3>7. Cookies and tracking</h3>
+          <p>This website uses no cookies, no analytics or tracking services and loads no third-party content. Your language choice (German or English) is stored only in your browser and is not sent to us. You can delete it at any time in your browser settings. Links to Instagram are plain links: no data is sent to Instagram unless you click one.</p>
+          <h3>8. Your rights</h3>
+          <p>You have the right to access your data and to have it corrected, deleted or handed over, and you can object to its processing. Please write to <a href="mailto:contact@vivariumatelier.ch">contact@vivariumatelier.ch</a>. You can also lodge a complaint with the Swiss Federal Data Protection and Information Commissioner (FDPIC).</p>
         `
       }
     }
