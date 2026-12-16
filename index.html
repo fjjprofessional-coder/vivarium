@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vivarium Atelier — Natürliche Vivariumgestaltung, Schweiz</title>
+<title>Vivarium Atelier · Natürliche Vivariumgestaltung, Schweiz</title>
 <meta name="description" content="Vivarium Atelier baut bioaktive Terrarien und Vivarien in Handarbeit, mit lebenden Pflanzen und Aufräumtrupp. Kronengeckos aus eigener Nachzucht in Riehen. Für Basel, Baselland und die ganze Schweiz.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vivarium Atelier">
@@ -48,11 +48,12 @@
     --off-white:    #EDE9E0;
     --text-primary: #F0EDE5;
     --text-secondary: #9A9690;
-    --text-dim:     #5A5750;
+    --text-dim:     #8A857C;
     --border:       rgba(255,255,255,0.07);
     --border-mid:   rgba(255,255,255,0.13);
     --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --font-ui:      'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --ease:         cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -62,7 +63,7 @@
     background: var(--black);
     color: var(--text-primary);
     font-family: var(--font-ui);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.6;
     font-size: 15px;
     -webkit-font-smoothing: antialiased;
@@ -81,19 +82,6 @@
     opacity: 0.022;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 200px 200px;
-    animation: grain 8s steps(10) infinite;
-  }
-  @keyframes grain {
-    0%,100%  { transform: translate(0,0); }
-    10% { transform: translate(-5%,-10%); }
-    20% { transform: translate(-15%,5%); }
-    30% { transform: translate(7%,-25%); }
-    40% { transform: translate(-5%,25%); }
-    50% { transform: translate(-15%,10%); }
-    60% { transform: translate(15%,0%); }
-    70% { transform: translate(0%,15%); }
-    80% { transform: translate(3%,35%); }
-    90% { transform: translate(-10%,10%); }
   }
 
   /* ════════════════════ NAV ════════════════════ */
@@ -120,20 +108,18 @@
   .nav-logo img { height: 34px; width: auto; object-fit: contain; }
   .nav-links { display: flex; align-items: center; gap: 40px; }
   .nav-link {
-    font-size: 11px; font-weight: 400;
-    letter-spacing: 0.16em;
+    font-size: 13px; font-weight: 400;
     color: var(--text-secondary);
     text-decoration: none;
-    text-transform: uppercase;
+    
     transition: color 0.2s;
   }
   .nav-link:hover { color: var(--white); }
   .nav-cta {
-    font-size: 11px; font-weight: 400;
-    letter-spacing: 0.12em; text-transform: uppercase;
+    font-size: 13px; font-weight: 400; 
     color: var(--bright-green);
     text-decoration: none;
-    padding: 8px 18px;
+    padding: 7px 15px;
     border: 1px solid rgba(106,175,74,0.35);
     border-radius: 3px;
     transition: background 0.2s, color 0.2s, border-color 0.2s;
@@ -147,13 +133,12 @@
     display: none; flex-direction: column;
     gap: 5px; cursor: pointer; padding: 4px; background: none; border: none;
   }
-  .nav-hamburger span { display: block; width: 22px; height: 1px; background: var(--text-secondary); transition: all 0.3s; }
+  .nav-hamburger span { display: block; width: 22px; height: 1px; background: var(--text-secondary); transition: transform 0.2s var(--ease), opacity 0.2s var(--ease); }
 
   /* ════════════════════ LANG TOGGLE ════════════════════ */
   .lang-toggle { display: flex; align-items: center; gap: 2px; }
   .lang-btn {
-    font-size: 11px; font-weight: 400;
-    letter-spacing: 0.16em; text-transform: uppercase;
+    font-size: 13px; font-weight: 400; 
     color: var(--text-secondary);
     background: none; border: none; cursor: pointer;
     padding: 4px 5px; transition: color 0.2s;
@@ -161,9 +146,9 @@
   }
   .lang-btn.active { color: var(--white); }
   .lang-btn:hover { color: var(--white); }
-  .lang-sep { font-size: 11px; color: var(--text-secondary); opacity: 0.35; user-select: none; }
+  .lang-sep { font-size: 13px; color: var(--text-secondary); opacity: 0.35; user-select: none; }
   .mobile-nav .lang-toggle { margin-top: 16px; }
-  .mobile-nav .lang-btn { font-size: 16px; letter-spacing: 0.12em; padding: 8px 10px; color: var(--text-secondary); font-family: var(--font-ui); background: none; border: none; cursor: pointer; transition: color 0.2s; text-transform: uppercase; font-weight: 400; }
+  .mobile-nav .lang-btn { font-size: 16px; padding: 8px 10px; color: var(--text-secondary); font-family: var(--font-ui); background: none; border: none; cursor: pointer; transition: color 0.2s;  font-weight: 400; }
   .mobile-nav .lang-btn.active { color: var(--white); }
   .mobile-nav .lang-btn:hover { color: var(--white); }
   .mobile-nav .lang-sep { font-size: 16px; color: var(--text-secondary); opacity: 0.35; user-select: none; }
@@ -188,24 +173,21 @@
   }
   .hero-overlay {
     position: absolute; inset: 0;
-    background:
-      linear-gradient(to bottom, rgba(19,19,17,0.3) 0%, rgba(19,19,17,0.0) 25%, rgba(19,19,17,0.55) 70%, rgba(19,19,17,0.97) 100%),
-      radial-gradient(ellipse 55% 60% at 80% 30%, rgba(26,42,28,0.4) 0%, transparent 65%);
+    background: linear-gradient(to bottom, rgba(19,19,17,0.3) 0%, rgba(19,19,17,0.0) 25%, rgba(19,19,17,0.55) 70%, rgba(19,19,17,0.97) 100%);
   }
   .hero-content {
     position: relative; z-index: 2;
     padding: 0 72px; max-width: 1200px;
   }
   .hero-eyebrow {
-    font-size: 10px; font-weight: 400;
-    letter-spacing: 0.24em; color: var(--bright-green);
-    text-transform: uppercase; margin-bottom: 28px;
-    display: flex; align-items: center; gap: 14px;
+    font-size: 12px; font-weight: 400; color: rgba(240,237,229,0.72);
+     margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
   }
   .hero-eyebrow::before {
     content: ''; display: block;
     width: 28px; height: 1px;
-    background: var(--bright-green); opacity: 0.7;
+    background: currentColor; opacity: 0.5;
   }
   .hero-title {
     font-family: var(--font-display);
@@ -214,9 +196,9 @@
     color: var(--white); letter-spacing: -0.03em;
     margin-bottom: 36px;
   }
-  .hero-title em { font-style: italic; color: var(--bright-green); }
+  .hero-title em { font-style: normal; color: var(--bright-green); }
   .hero-sub {
-    font-size: 15px; font-weight: 300;
+    font-size: 15px; font-weight: 400;
     color: rgba(240,237,229,0.72);
     line-height: 1.65; max-width: 480px;
     margin-bottom: 48px;
@@ -227,28 +209,24 @@
   .btn-primary {
     display: inline-block;
     background: var(--leaf-green); color: var(--white);
-    font-family: var(--font-ui); font-size: 11px;
-    font-weight: 500; letter-spacing: 0.14em;
-    padding: 13px 28px; border-radius: 2px;
-    text-decoration: none; text-transform: uppercase;
-    box-shadow: 0 4px 20px rgba(74,122,58,0.28), 0 1px 4px rgba(0,0,0,0.35);
-    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    font-family: var(--font-ui); font-size: 14px; line-height: 20px;
+    font-weight: 500;
+    padding: 12px 24px; border-radius: 2px;
+    text-decoration: none; 
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
     border: none; cursor: pointer;
   }
-  .btn-primary:hover {
-    background: var(--bright-green);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 28px rgba(106,175,74,0.38), 0 2px 8px rgba(0,0,0,0.35);
-  }
-  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:hover { background: #3F6A31; }
+  .btn-primary:active { transform: scale(0.98); }
   .btn-ghost {
     display: inline-block;
     background: transparent; color: var(--text-primary);
-    font-family: var(--font-ui); font-size: 11px;
-    font-weight: 400; letter-spacing: 0.14em;
-    padding: 12px 26px; border-radius: 2px;
+    font-family: var(--font-ui); font-size: 14px; line-height: 20px;
+    font-weight: 400;
+    padding: 11px 23px; border-radius: 2px;
     border: 1px solid var(--border-mid);
-    text-decoration: none; text-transform: uppercase;
+    text-decoration: none; 
     transition: border-color 0.2s, color 0.2s, background 0.2s;
   }
   .btn-ghost:hover {
@@ -260,12 +238,12 @@
     display: inline-flex; align-items: center; gap: 8px;
     color: var(--bright-green);
     font-family: var(--font-display);
-    font-size: 17px; font-style: italic;
-    font-weight: 300; text-decoration: none;
-    transition: color 0.2s, gap 0.2s;
+    font-size: 15px; 
+    font-weight: 400; text-decoration: none;
+    transition: color 0.15s var(--ease);
   }
   .btn-link .arr { font-style: normal; font-size: 13px; transition: transform 0.2s; }
-  .btn-link:hover { color: var(--white); gap: 13px; }
+  .btn-link:hover { color: var(--white); }
   .btn-link:hover .arr { transform: translateX(3px); }
 
   /* ════════════════════ SCROLL GROWTH ════════════════════ */
@@ -289,12 +267,10 @@
   .root-trunk {
     fill: none; stroke: url(#rootGrad);
     stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
-    filter: drop-shadow(0 0 6px rgba(106,175,74,0.55));
   }
   .root-branch {
     fill: none; stroke: url(#rootGrad);
     stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-    filter: drop-shadow(0 0 3px rgba(106,175,74,0.35));
   }
   .root-sub {
     fill: none; stroke: url(#rootGrad);
@@ -312,9 +288,9 @@
   }
   .statement-label {
     display: inline-block;
-    font-size: 10px; letter-spacing: 0.22em;
-    color: var(--leaf-green); text-transform: uppercase;
-    margin-bottom: 36px;
+    font-size: 12px;
+    color: var(--text-secondary); 
+    margin-bottom: 32px;
   }
   .statement-text {
     font-family: var(--font-display);
@@ -323,9 +299,9 @@
     line-height: 1.18; letter-spacing: -0.02em;
     max-width: 860px; margin: 0 auto;
   }
-  .statement-text em { font-style: italic; color: var(--bright-green); }
+  .statement-text em { font-style: normal; color: var(--text-secondary); }
   .statement-body {
-    font-size: 14px; font-weight: 300;
+    font-size: 14px; font-weight: 400;
     color: var(--text-secondary); line-height: 1.8;
     max-width: 560px; margin: 28px auto 0;
   }
@@ -335,9 +311,8 @@
   .section-alt { background: var(--off-black); }
   .section-rule { border: none; border-top: 1px solid var(--border); margin: 0; }
   .section-label {
-    font-size: 10px; font-weight: 500;
-    letter-spacing: 0.22em; color: var(--leaf-green);
-    text-transform: uppercase; margin-bottom: 14px;
+    font-size: 13px; font-weight: 500; color: var(--text-secondary);
+     margin-bottom: 14px;
     display: block;
   }
   .section-title {
@@ -347,7 +322,7 @@
     letter-spacing: -0.025em; line-height: 1.02;
     margin-bottom: 56px;
   }
-  .section-title em { font-style: italic; color: var(--bright-green); }
+  .section-title em { font-style: normal; color: var(--text-secondary); }
 
   /* ════════════════════ SERVICES ════════════════════ */
   .services-grid {
@@ -365,34 +340,26 @@
     transition: background 0.3s;
   }
   .section-alt .service-card { background: var(--off-black); }
-  .service-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(to right, transparent, var(--leaf-green), transparent);
-    opacity: 0; transition: opacity 0.3s;
-  }
-  .service-card:hover { background: rgba(74,122,58,0.04); }
-  .service-card:hover::before { opacity: 1; }
+  .service-card:hover { background: rgba(255,255,255,0.02); }
   .service-num {
-    font-size: 11px; font-weight: 500;
-    letter-spacing: 0.18em; color: var(--text-secondary);
-    text-transform: uppercase; margin-bottom: 32px;
+    font-size: 13px; font-weight: 500; color: var(--text-secondary);
+     margin-bottom: 32px;
   }
-  .service-icon { width: 32px; height: 32px; color: var(--leaf-green); margin-bottom: 22px; }
+  .service-icon { width: 32px; height: 32px; color: var(--text-secondary); margin-bottom: 24px; }
   .service-title {
     font-family: var(--font-display);
     font-size: 24px; font-weight: 400;
     color: var(--white); letter-spacing: -0.01em;
-    margin-bottom: 14px; line-height: 1.1;
+    margin-bottom: 12px; line-height: 1.1;
   }
   .service-body {
-    font-size: 13px; font-weight: 300;
+    font-size: 13px; font-weight: 400;
     color: var(--text-secondary); line-height: 1.78;
   }
   .service-tag {
     display: inline-block; margin-top: 26px;
-    font-size: 9px; font-weight: 500;
-    letter-spacing: 0.16em; color: var(--leaf-green);
-    text-transform: uppercase;
+    font-size: 12px; font-weight: 500; color: var(--text-dim);
+    
   }
 
   /* ════════════════════ ABOUT ════════════════════ */
@@ -410,12 +377,10 @@
     width: 100%; height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
   }
-  .about-img-wrap:hover img { transform: scale(1.03); }
   .about-img-wrap::after {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(19,19,17,0.5) 0%, rgba(26,42,28,0.15) 50%, transparent 75%);
+    background: linear-gradient(to top, rgba(19,19,17,0.5) 0%, transparent 60%);
     pointer-events: none;
   }
   .about-img-accent {
@@ -435,16 +400,16 @@
     letter-spacing: -0.025em; line-height: 1.08;
     margin-bottom: 28px;
   }
-  .about-title em { font-style: italic; color: var(--bright-green); }
+  .about-title em { font-style: normal; color: var(--text-secondary); }
   .about-body {
-    font-size: 14px; font-weight: 300;
+    font-size: 14px; font-weight: 400;
     color: var(--text-secondary); line-height: 1.82;
     margin-bottom: 18px;
   }
   .about-pillars { margin-top: 40px; }
   .about-pillar {
-    display: flex; align-items: flex-start; gap: 18px;
-    padding: 18px 0; border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
   }
   .about-pillar:first-child { border-top: 1px solid var(--border); }
   .about-pillar-dot {
@@ -453,9 +418,9 @@
   }
   .about-pillar-title {
     font-size: 13px; font-weight: 500;
-    color: var(--white); letter-spacing: 0.01em; margin-bottom: 3px;
+    color: var(--white); margin-bottom: 3px;
   }
-  .about-pillar-body { font-size: 12px; font-weight: 300; color: var(--text-secondary); line-height: 1.65; }
+  .about-pillar-body { font-size: 12px; font-weight: 400; color: var(--text-secondary); line-height: 1.65; }
 
   /* ════════════════════ PORTFOLIO ════════════════════ */
   .portfolio-grid {
@@ -471,11 +436,11 @@
     width: 100%; height: 100%;
     object-fit: cover; object-position: center;
     display: block; aspect-ratio: 4/5;
-    transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    transition: filter 0.3s var(--ease);
     filter: saturate(0.85);
   }
   .portfolio-card:first-child .portfolio-card-img { aspect-ratio: 3/4; }
-  .portfolio-card:hover .portfolio-card-img { transform: scale(1.05); filter: saturate(1); }
+  .portfolio-card:hover .portfolio-card-img { filter: saturate(1); }
   .portfolio-card-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to top, rgba(19,19,17,0.88) 0%, rgba(10,10,8,0.1) 45%, transparent 75%);
@@ -483,12 +448,11 @@
   }
   .portfolio-card-body {
     position: absolute; bottom: 0; left: 0; right: 0;
-    padding: 24px 22px;
+    padding: 24px;
   }
   .portfolio-card-tag {
-    font-size: 9px; font-weight: 500;
-    letter-spacing: 0.18em; color: var(--bright-green);
-    text-transform: uppercase; display: block; margin-bottom: 7px;
+    font-size: 12px; font-weight: 500; color: rgba(240,237,229,0.8);
+     display: block; margin-bottom: 8px;
   }
   .portfolio-card-title {
     font-family: var(--font-display);
@@ -496,8 +460,8 @@
     color: var(--white); letter-spacing: -0.01em; line-height: 1.2;
   }
   .portfolio-card-sub {
-    font-size: 11px; font-weight: 300;
-    font-style: italic; color: var(--text-secondary);
+    font-size: 13px; font-weight: 400;
+     color: var(--text-secondary);
     margin-top: 4px; font-family: var(--font-display);
   }
   .portfolio-footer {
@@ -505,8 +469,8 @@
     align-items: center; flex-wrap: wrap; gap: 16px;
   }
   .portfolio-footer p {
-    font-size: 13px; font-weight: 300;
-    font-style: italic; color: var(--text-secondary);
+    font-size: 13px; font-weight: 400;
+     color: var(--text-secondary);
     font-family: var(--font-display);
   }
 
@@ -538,9 +502,8 @@
   }
   .nature-strip-text cite {
     display: block; margin-top: 18px;
-    font-size: 10px; font-weight: 400;
-    letter-spacing: 0.2em; color: var(--leaf-green);
-    text-transform: uppercase; font-style: normal;
+    font-size: 12px; font-weight: 400; color: var(--leaf-green);
+     font-style: normal;
   }
 
   /* ════════════════════ PROCESS ════════════════════ */
@@ -560,16 +523,16 @@
   .process-num {
     font-family: var(--font-display);
     font-size: 52px; font-weight: 300;
-    color: var(--mid-green); letter-spacing: -0.04em;
-    line-height: 1; display: block; margin-bottom: 22px;
+    color: var(--text-dim); font-variant-numeric: tabular-nums; letter-spacing: -0.04em;
+    line-height: 1; display: block; margin-bottom: 24px;
   }
   .process-title {
-    font-size: 14px; font-weight: 500;
-    color: var(--white); letter-spacing: 0.02em; margin-bottom: 12px;
-    text-transform: uppercase;
+    font-size: 16px; font-weight: 500;
+    color: var(--white); margin-bottom: 12px;
+    
   }
   .process-body {
-    font-size: 13px; font-weight: 300;
+    font-size: 13px; font-weight: 400;
     color: var(--text-secondary); line-height: 1.72;
   }
 
@@ -579,13 +542,6 @@
     background: var(--dark-green);
     text-align: center; padding: 140px 72px;
   }
-  .cta-section::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse 65% 80% at 50% 50%, rgba(74,122,58,0.2) 0%, transparent 70%),
-      radial-gradient(ellipse 30% 40% at 15% 20%, rgba(44,74,46,0.28) 0%, transparent 55%),
-      radial-gradient(ellipse 25% 35% at 85% 80%, rgba(44,74,46,0.22) 0%, transparent 50%);
-  }
   .cta-inner { position: relative; z-index: 1; }
   .cta-title {
     font-family: var(--font-display);
@@ -594,9 +550,9 @@
     letter-spacing: -0.03em; line-height: 0.95;
     margin-bottom: 28px;
   }
-  .cta-title em { font-style: italic; color: var(--bright-green); }
+  .cta-title em { font-style: normal; color: var(--text-secondary); }
   .cta-sub {
-    font-size: 14px; font-weight: 300;
+    font-size: 14px; font-weight: 400;
     color: rgba(240,237,229,0.62);
     max-width: 440px; margin: 0 auto 48px;
     line-height: 1.72;
@@ -604,9 +560,8 @@
   .cta-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
   .cta-email {
     display: block; margin-top: 28px;
-    font-size: 11px; font-weight: 400;
-    letter-spacing: 0.1em; color: var(--text-dim);
-    text-decoration: none; text-transform: lowercase;
+    font-size: 13px; font-weight: 400; color: var(--text-dim);
+    text-decoration: none; 
     transition: color 0.2s;
   }
   .cta-email:hover { color: var(--white); }
@@ -625,32 +580,31 @@
   .footer-logo img { height: 28px; width: auto; opacity: 0.8; margin-bottom: 16px; display: block; }
   .footer-tagline {
     font-family: var(--font-display);
-    font-size: 13px; font-style: italic;
+    font-size: 13px; 
     color: var(--text-dim); line-height: 1.65; max-width: 200px;
   }
   .footer-col-label {
-    font-size: 9px; font-weight: 500;
-    letter-spacing: 0.22em; color: var(--text-dim);
-    text-transform: uppercase; display: block; margin-bottom: 20px;
+    font-size: 12px; font-weight: 500; color: var(--text-secondary);
+     display: block; margin-bottom: 20px;
   }
-  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .footer-links a {
-    font-size: 13px; font-weight: 300;
+    font-size: 13px; font-weight: 400;
     color: var(--text-secondary); text-decoration: none;
     transition: color 0.2s;
   }
   .footer-links a:hover { color: var(--white); }
-  .footer-links li.dim { font-size: 13px; color: var(--text-dim); font-weight: 300; }
+  .footer-links li.dim { font-size: 13px; color: var(--text-dim); font-weight: 400; }
   .footer-bottom {
     padding-top: 28px; border-top: 1px solid var(--border);
     display: flex; justify-content: space-between; align-items: center;
     gap: 16px; flex-wrap: wrap;
   }
-  .footer-copy { font-size: 10px; font-weight: 400; letter-spacing: 0.1em; color: var(--text-dim); text-transform: uppercase; }
+  .footer-copy { font-size: 12px; font-weight: 400; color: var(--text-dim);  }
   .footer-social {
     display: flex; align-items: center; gap: 7px;
-    font-size: 10px; font-weight: 400; letter-spacing: 0.1em;
-    color: var(--text-secondary); text-decoration: none; text-transform: uppercase;
+    font-size: 12px; font-weight: 400;
+    color: var(--text-secondary); text-decoration: none; 
     transition: color 0.2s;
   }
   .footer-social:hover { color: var(--white); }
@@ -673,8 +627,8 @@
   .mobile-nav a:hover { color: var(--white); }
   .mobile-nav a.small {
     font-family: var(--font-ui); font-size: 12px;
-    font-style: normal; letter-spacing: 0.1em;
-    text-transform: uppercase; margin-top: 8px;
+    font-style: normal;
+     margin-top: 8px;
   }
 
   /* ════════════════════ RESPONSIVE ════════════════════ */
@@ -739,7 +693,7 @@
     border-radius: 4px;
     max-width: 640px; width: 100%;
     max-height: 80vh; overflow-y: auto;
-    padding: 48px 52px;
+    padding: 48px;
     position: relative;
     box-shadow: 0 32px 80px rgba(0,0,0,0.6);
   }
@@ -752,9 +706,8 @@
   }
   .legal-modal-close:hover { color: var(--white); }
   .legal-modal-label {
-    font-size: 9px; font-weight: 500;
-    letter-spacing: 0.22em; color: var(--leaf-green);
-    text-transform: uppercase; display: block; margin-bottom: 18px;
+    font-size: 12px; font-weight: 500; color: var(--text-secondary);
+     display: block; margin-bottom: 18px;
   }
   .legal-modal-title {
     font-family: var(--font-display);
@@ -762,12 +715,12 @@
     color: var(--white); letter-spacing: -0.02em;
     margin-bottom: 32px; line-height: 1.1;
   }
-  .legal-modal-body { font-size: 13px; font-weight: 300; color: var(--text-secondary); line-height: 1.82; }
+  .legal-modal-body { font-size: 13px; font-weight: 400; color: var(--text-secondary); line-height: 1.82; }
   .legal-modal-body p { margin-bottom: 14px; }
   .legal-modal-body h3 {
-    font-size: 12px; font-weight: 500;
-    color: var(--white); letter-spacing: 0.04em;
-    text-transform: uppercase; margin: 28px 0 10px;
+    font-size: 14px; font-weight: 500;
+    color: var(--white);
+     margin: 28px 0 10px;
   }
   .legal-modal-body ul { padding-left: 18px; margin-bottom: 14px; }
   .legal-modal-body ul li { margin-bottom: 8px; }
@@ -782,7 +735,7 @@
   .field-input:disabled { opacity: 0.45; cursor: not-allowed; }
   section[id], form[id] { scroll-margin-top: 76px; }
   .section-intro {
-    font-size: 14px; font-weight: 300;
+    font-size: 14px; font-weight: 400;
     color: var(--text-secondary); line-height: 1.82;
     max-width: 640px; margin: -32px 0 48px;
   }
@@ -795,7 +748,7 @@
     box-shadow: none; transform: none; cursor: not-allowed;
     outline: 1px solid var(--border-mid); outline-offset: -1px;
   }
-  .btn-sm { padding: 10px 18px; }
+  .btn-sm { padding: 8px 16px; }
   .link-btn {
     background: none; border: none; padding: 0; cursor: pointer;
     font: inherit; color: var(--bright-green);
@@ -824,19 +777,19 @@
   .gecko-card:hover { border-color: var(--border-mid); }
   .gecko-media {
     position: relative; aspect-ratio: 4 / 3; overflow: hidden;
-    background: radial-gradient(ellipse 70% 70% at 50% 60%, rgba(44,74,46,0.35) 0%, transparent 70%), var(--off-black);
+    background: var(--off-black);
   }
   .gecko-media img {
     width: 100%; height: 100%; display: block;
     object-fit: cover; object-position: center;
     filter: saturate(0.92);
-    transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    transition: filter 0.3s var(--ease);
   }
-  .gecko-card:hover .gecko-media img { transform: scale(1.04); }
+  .gecko-card:hover .gecko-media img { filter: saturate(1); }
   .gecko-ph {
     position: absolute; inset: 0;
     display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-    font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    font-size: 12px; font-weight: 500; 
     color: var(--text-secondary);
   }
   .gecko-ph svg { width: 46px; height: 46px; color: var(--leaf-green); opacity: 0.7; }
@@ -844,39 +797,38 @@
   .gecko-media.is-missing .gecko-ph { display: flex; }
   .gecko-badge {
     position: absolute; top: 12px; left: 12px; z-index: 1;
-    font-size: 9px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    font-size: 12px; font-weight: 500; 
     color: var(--white); background: rgba(10,10,8,0.85);
     border: 1px solid var(--border-mid); border-radius: 2px;
-    padding: 5px 10px;
+    padding: 4px 8px;
   }
-  .gecko-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .gecko-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
   .gecko-id {
     font-family: var(--font-display);
     font-size: 20px; font-weight: 400;
     color: var(--white); letter-spacing: -0.01em; line-height: 1.2;
   }
   .gecko-kind {
-    font-size: 9px; font-weight: 500;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--bright-green); margin: 7px 0 16px;
+    font-size: 12px; font-weight: 500; 
+    color: var(--text-secondary); margin: 8px 0 16px;
   }
-  .gecko-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .gecko-facts { font-variant-numeric: tabular-nums; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
   .gecko-facts li {
-    font-size: 11px; color: var(--text-primary);
+    font-size: 12px; color: var(--text-primary);
     border: 1px solid var(--border-mid); border-radius: 2px;
-    padding: 3px 8px; line-height: 1.5;
+    padding: 2px 8px; line-height: 1.5;
   }
   .gecko-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.72; margin-bottom: 12px; }
   .gecko-parents {
     font-family: var(--font-display);
-    font-size: 12px; font-style: italic;
+    font-size: 12px; 
     color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;
   }
   .gecko-foot {
     margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
-  .gecko-price {
+  .gecko-price { font-variant-numeric: tabular-nums;
     font-family: var(--font-display);
     font-size: 20px; font-weight: 300; color: var(--white); white-space: nowrap;
   }
@@ -888,16 +840,15 @@
   .gecko-empty a { color: var(--bright-green); }
   .gecko-info {
     border: 1px solid var(--border); border-radius: 3px;
-    background: var(--black); padding: 40px 44px;
+    background: var(--black); padding: 40px;
   }
   .gecko-info-title {
-    font-size: 11px; font-weight: 500;
-    letter-spacing: 0.18em; text-transform: uppercase;
+    font-size: 16px; font-weight: 500; 
     color: var(--white); margin-bottom: 26px;
   }
   .gecko-info-list {
     list-style: none; counter-reset: info;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px 56px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px 56px;
   }
   .gecko-info-list li {
     counter-increment: info; position: relative; padding-left: 34px;
@@ -906,7 +857,7 @@
   .gecko-info-list li::before {
     content: counter(info, decimal-leading-zero);
     position: absolute; left: 0; top: 1px;
-    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--leaf-green);
+    font-size: 13px; font-weight: 500; color: var(--text-dim); font-variant-numeric: tabular-nums;
   }
   .gecko-info-list a { color: var(--bright-green); }
   .gecko-info-list a:hover { color: var(--white); }
@@ -918,16 +869,15 @@
   .calc-fields { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
   .calc-fieldset { border: none; padding: 0; margin: 0; min-width: 0; }
   .calc-legend {
-    font-size: 11px; font-weight: 500;
-    letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--white); margin-bottom: 14px; padding: 0;
+    font-size: 15px; font-weight: 500; 
+    color: var(--white); margin-bottom: 12px; padding: 0;
   }
-  .calc-legend .opt { font-weight: 300; letter-spacing: 0.04em; text-transform: none; color: var(--text-secondary); }
-  .calc-hint { font-size: 12px; color: var(--text-secondary); margin: -6px 0 14px; }
+  .calc-legend .opt { font-weight: 300; text-transform: none; color: var(--text-secondary); }
+  .calc-hint { font-size: 12px; color: var(--text-secondary); margin: -4px 0 12px; }
   .calc-opts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
   .calc-opt {
     display: flex; gap: 12px; align-items: flex-start;
-    padding: 15px 16px; cursor: pointer;
+    padding: 16px; cursor: pointer;
     background: var(--off-black);
     border: 1px solid var(--border-mid); border-radius: 3px;
     transition: border-color 0.2s, background 0.2s;
@@ -942,11 +892,11 @@
   .calc-opt-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .calc-opt-title { font-size: 14px; font-weight: 400; color: var(--white); line-height: 1.35; }
   .calc-opt-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
-  .calc-opt-price { font-size: 12px; color: var(--bright-green); }
+  .calc-opt-price { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   .calc-badge {
     display: inline-block; margin-top: 6px;
-    font-size: 9px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--bright-green); line-height: 1.5;
+    font-size: 12px; font-weight: 500; 
+    color: var(--off-white); line-height: 1.5;
   }
   .calc-inline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
   .calc-inline label { font-size: 13px; color: var(--text-secondary); }
@@ -958,26 +908,26 @@
     padding: 32px 28px;
   }
   .calc-summary-label {
-    display: block; margin-bottom: 14px;
-    font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--bright-green);
+    display: block; margin-bottom: 12px;
+    font-size: 12px; font-weight: 500; 
+    color: var(--text-secondary);
   }
-  .calc-lines { list-style: none; margin-bottom: 14px; }
+  .calc-lines { font-variant-numeric: tabular-nums; list-style: none; margin-bottom: 14px; }
   .calc-lines li {
     display: flex; justify-content: space-between; gap: 16px;
     font-size: 13px; color: var(--text-secondary); line-height: 1.5;
-    padding: 9px 0; border-bottom: 1px solid var(--border);
+    padding: 8px 0; border-bottom: 1px solid var(--border);
   }
   .calc-lines li span:last-child { color: var(--text-primary); white-space: nowrap; }
-  .calc-sum {
+  .calc-sum { font-variant-numeric: tabular-nums;
     display: flex; justify-content: space-between; gap: 16px;
     font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 24px;
   }
   .calc-total-label {
     display: block; margin-bottom: 6px;
-    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary);
+    font-size: 13px;  color: var(--text-secondary);
   }
-  .calc-total-value {
+  .calc-total-value { font-variant-numeric: tabular-nums;
     display: block;
     font-family: var(--font-display);
     font-size: clamp(26px, 3vw, 34px); font-weight: 300;
@@ -996,7 +946,7 @@
     position: relative;
     background: rgba(10,10,8,0.55);
     border: 1px solid var(--border-mid); border-radius: 4px;
-    padding: 44px 44px 40px;
+    padding: 40px;
   }
   .quote-form-title {
     font-family: var(--font-display);
@@ -1005,17 +955,16 @@
   }
   .quote-form-sub { font-size: 13px; color: rgba(240,237,229,0.72); line-height: 1.7; margin-bottom: 30px; }
   .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-  .form-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .form-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .form-label {
-    font-size: 11px; font-weight: 500;
-    letter-spacing: 0.12em; text-transform: uppercase;
+    font-size: 13px; font-weight: 500; 
     color: var(--off-white);
   }
   .form-label .req { color: var(--bright-green); }
-  .form-label .opt { font-weight: 300; letter-spacing: 0.02em; text-transform: none; color: rgba(240,237,229,0.62); }
+  .form-label .opt { font-weight: 300; text-transform: none; color: rgba(240,237,229,0.62); }
   .field-input {
     width: 100%;
-    font-family: var(--font-ui); font-size: 16px; font-weight: 300; line-height: 1.4;
+    font-family: var(--font-ui); font-size: 16px; font-weight: 400; line-height: 1.4;
     color: var(--text-primary);
     background: rgba(0,0,0,0.42);
     border: 1px solid var(--border-mid); border-radius: 2px;
@@ -1037,7 +986,7 @@
   select.field-input option { background: #0a0a08; color: #F0EDE5; }
   input[type="file"].field-input { font-size: 13px; padding: 9px 10px; cursor: pointer; }
   input[type="file"].field-input::file-selector-button {
-    font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: var(--font-ui); font-size: 13px; 
     color: var(--text-primary); background: transparent;
     border: 1px solid var(--border-mid); border-radius: 2px;
     padding: 7px 12px; margin-right: 12px; cursor: pointer;
@@ -1052,9 +1001,9 @@
     font-family: var(--font-display);
     font-size: 30px; font-weight: 300; color: var(--white); margin-bottom: 12px;
   }
-  .form-thanks-title em { font-style: italic; color: var(--bright-green); }
+  .form-thanks-title em { font-style: normal; color: rgba(240,237,229,0.62); }
   .form-thanks p { font-size: 14px; color: rgba(240,237,229,0.72); line-height: 1.7; }
-  .form-alt { margin-top: 22px; font-size: 13px; color: rgba(240,237,229,0.65); text-align: center; }
+  .form-alt { margin-top: 22px; font-size: 13px; color: rgba(240,237,229,0.62); text-align: center; }
   .form-alt a { color: var(--off-white); }
   .form-alt a:hover { color: var(--white); }
   .hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
@@ -1166,15 +1115,14 @@
     <h1 class="hero-title" data-i18n-html="hero-title">
       Natürliche<br>
       Vivarium-<br>
-      <em>gestaltung.</em>
+      <em>gestaltung</em>
     </h1>
     <p class="hero-sub" data-i18n="hero-sub">
-      Maßgeschneiderte Terrarium- und Vivarium-Gestaltung für ein blühendes, natürliches Leben.
+      Bioaktive Terrarien, von Hand gebaut in Riehen, mit lebenden Pflanzen und Aufräumtrupp. Für Basel, Baselland und die ganze Schweiz.
     </p>
     <div class="hero-actions">
       <a href="#portfolio" class="btn-primary" data-i18n="hero-btn-primary">Portfolio ansehen</a>
       <a href="#preisrechner" class="btn-ghost" data-i18n="hero-btn-price">Preis berechnen</a>
-      <a href="#anfrage" class="btn-ghost" data-i18n="hero-btn-ghost">Anfrage stellen</a>
     </div>
   </div>
 
@@ -1185,7 +1133,7 @@
 <div class="statement">
   <span class="statement-label" data-i18n="statement-label">Das Vivarium Atelier</span>
   <p class="statement-text" data-i18n-html="statement-text">
-    Wir gestalten <em>lebendige Lebensräume</em> — bioaktive Ökosysteme, die exakt auf die Bedürfnisse Ihrer Tiere abgestimmt sind und Ihr Zuhause bereichern.
+    Wir gestalten <em>lebendige Lebensräume</em>: bioaktive Ökosysteme, die exakt auf die Bedürfnisse Ihrer Tiere abgestimmt sind und Ihr Zuhause bereichern.
   </p>
   <p class="statement-body" data-i18n="statement-body">
     Jedes Vivarium entsteht aus einer Kombination von biologischem Fachwissen, handwerklicher Sorgfalt und einem Gespür für schönes Design. Das Ergebnis ist ein selbsttragendes Ökosystem, das mit der Zeit immer natürlicher wird.
@@ -1202,30 +1150,30 @@
 
     <div class="service-card">
       <div class="service-num">01</div>
-      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M16 4C10 6 7 12 9 18S16 28 21 26S28 19 26 13S20 2 16 4Z"/>
         <path d="M16 4L16 26M16 13C19 11 22 12 23 15M16 17C13 15 10 16 9 19"/>
       </svg>
-      <h3 class="service-title" data-i18n="service1-title">Maßgeschneidertes Design</h3>
+      <h3 class="service-title" data-i18n="service1-title">Massgeschneidertes Design</h3>
       <p class="service-body" data-i18n="service1-body">Von der ersten Skizze bis zum fertigen Produkt kreieren wir individuelle Terrarien, die sich nahtlos in Ihre Inneneinrichtung einfügen.</p>
       <span class="service-tag" data-i18n="service1-tag">Bespoke · Handgefertigt</span>
     </div>
 
     <div class="service-card">
       <div class="service-num">02</div>
-      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="16" cy="16" r="11"/>
         <path d="M16 8v8l5 3"/>
         <circle cx="16" cy="16" r="3" fill="currentColor" stroke="none" opacity="0.3"/>
       </svg>
       <h3 class="service-title" data-i18n="service2-title">Artenplanung</h3>
-      <p class="service-body" data-i18n="service2-body">Präzisionsgefertigte Umgebungen, die exakt auf die Bedürfnisse Ihres jeweiligen Tieres hinsichtlich Luftfeuchtigkeit, Licht und Wärme abgestimmt sind.</p>
+      <p class="service-body" data-i18n="service2-body">Lebensräume, die genau auf Luftfeuchtigkeit, Licht und Wärme für Ihr Tier abgestimmt sind.</p>
       <span class="service-tag" data-i18n="service2-tag">Artgerecht · Präzise</span>
     </div>
 
     <div class="service-card">
       <div class="service-num">03</div>
-      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 27L13 15L19 21L23 13L28 4"/>
         <circle cx="28" cy="4" r="2" fill="currentColor" stroke="none" opacity="0.4"/>
         <path d="M8 30C8 27 11 24 15 25S20 29 17 31"/>
@@ -1238,7 +1186,7 @@
 
     <div class="service-card">
       <div class="service-num">04</div>
-      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="16" cy="16" r="11"/>
         <path d="M12 14C12 12 14 10 16 10C18 10 20 11 20 13C20 15 18 16 16 17M16 21v1"/>
       </svg>
@@ -1265,10 +1213,10 @@
       <span class="section-label" data-i18n="about-label">Das Atelier</span>
       <h2 class="about-title" data-i18n-html="about-title">Biologisches Wissen trifft <em>handwerkliche Sorgfalt</em></h2>
       <p class="about-body" data-i18n="about-body1">
-        Vivarium Atelier ist ein Schweizer Studio für maßgeschneiderte, bioaktive Lebensräume. Wir verbinden jahrelange Erfahrung in der Terraristik mit einem hohen Qualitätsanspruch im Handwerk.
+        Vivarium Atelier ist ein Schweizer Studio für massgeschneiderte, bioaktive Lebensräume. Wir verbinden jahrelange Erfahrung in der Terraristik mit einem hohen Qualitätsanspruch im Handwerk.
       </p>
       <p class="about-body" data-i18n="about-body2">
-        Jedes Vivarium wird individuell geplant und von Hand gebaut — mit naturbelassenen Materialien, lebenden Pflanzen und einem Aufräumtrupp, der das Ökosystem langfristig gesund hält.
+        Jedes Vivarium wird individuell geplant und von Hand gebaut, mit naturbelassenen Materialien, lebenden Pflanzen und einem Aufräumtrupp, der das Ökosystem langfristig gesund hält.
       </p>
 
       <div class="about-pillars">
@@ -1283,14 +1231,14 @@
           <div class="about-pillar-dot"></div>
           <div>
             <div class="about-pillar-title" data-i18n="pillar2-title">Artgerechte Haltung im Fokus</div>
-            <p class="about-pillar-body" data-i18n="pillar2-body">Die Bedürfnisse Ihrer Tiere stehen immer an erster Stelle — Ästhetik und Funktion gehen dabei Hand in Hand.</p>
+            <p class="about-pillar-body" data-i18n="pillar2-body">Die Bedürfnisse Ihrer Tiere stehen immer an erster Stelle. Ästhetik und Funktion gehen dabei Hand in Hand.</p>
           </div>
         </div>
         <div class="about-pillar">
           <div class="about-pillar-dot"></div>
           <div>
             <div class="about-pillar-title" data-i18n="pillar3-title">Übergabe und Begleitung</div>
-            <p class="about-pillar-body" data-i18n="pillar3-body">Wir übergeben das Vivarium stabilisiert und eingerichtet — mit vollständiger Einführung in die Pflege Ihres neuen Lebensraumes.</p>
+            <p class="about-pillar-body" data-i18n="pillar3-body">Wir übergeben das Vivarium stabilisiert und eingerichtet, mit vollständiger Einführung in die Pflege Ihres neuen Lebensraumes.</p>
           </div>
         </div>
       </div>
@@ -1313,7 +1261,7 @@
       <div class="portfolio-card-body">
         <span class="portfolio-card-tag" data-i18n="portfolio1-tag">Bioaktiv · Tropisch</span>
         <div class="portfolio-card-title" data-i18n="portfolio1-title">Vivarium für Stabheuschrecken</div>
-        <div class="portfolio-card-sub" data-i18n="portfolio1-sub">Vietnamesische Stabheuschrecken — Tropenhabitat</div>
+        <div class="portfolio-card-sub" data-i18n="portfolio1-sub">Vietnamesische Stabheuschrecken, Tropenhabitat</div>
       </div>
     </div>
 
@@ -1380,7 +1328,7 @@
       <blockquote data-i18n="nature-quote">
         "Ein Vivarium, das lebt, atmet und mit der Zeit immer schöner wird."
       </blockquote>
-      <cite data-i18n="nature-cite">Vivarium Atelier — Schweiz</cite>
+      <cite data-i18n="nature-cite">Vivarium Atelier, Schweiz</cite>
     </div>
   </div>
 </div>
@@ -1397,12 +1345,12 @@
     <div class="process-step">
       <span class="process-num">01</span>
       <div class="process-title" data-i18n="step1-title">Beratung</div>
-      <p class="process-body" data-i18n="step1-body">Wir besprechen Ihre Wünsche, die Tierart, den Standort und Ihre Vorstellungen. Jedes Projekt beginnt mit einem persönlichen Gespräch — unverbindlich und kostenlos.</p>
+      <p class="process-body" data-i18n="step1-body">Wir besprechen Ihre Wünsche, die Tierart, den Standort und Ihre Vorstellungen. Jedes Projekt beginnt mit einem persönlichen Gespräch, unverbindlich und kostenlos.</p>
     </div>
     <div class="process-step">
       <span class="process-num">02</span>
       <div class="process-title" data-i18n="step2-title">Planung</div>
-      <p class="process-body" data-i18n="step2-body">Basierend auf Ihren Angaben entwickeln wir ein individuelles Konzept mit Skizzen, Bepflanzungsplan und technischer Spezifikation — abgestimmt auf Ihre Tierart.</p>
+      <p class="process-body" data-i18n="step2-body">Basierend auf Ihren Angaben entwickeln wir ein individuelles Konzept mit Skizzen, Bepflanzungsplan und technischer Spezifikation, abgestimmt auf Ihre Tierart.</p>
     </div>
     <div class="process-step">
       <span class="process-num">03</span>
@@ -1412,7 +1360,7 @@
     <div class="process-step">
       <span class="process-num">04</span>
       <div class="process-title" data-i18n="step4-title">Übergabe</div>
-      <p class="process-body" data-i18n="step4-body">Das fertige Vivarium wird stabilisiert und eingerichtet übergeben — inklusive vollständiger Einführung in die Pflege und Begleitung in der Eingewöhnungsphase.</p>
+      <p class="process-body" data-i18n="step4-body">Das fertige Vivarium wird stabilisiert und eingerichtet übergeben, inklusive vollständiger Einführung in die Pflege und Begleitung in der Eingewöhnungsphase.</p>
     </div>
   </div>
 </section>
@@ -1448,7 +1396,7 @@
     <span class="section-label" style="display:block;margin-bottom:24px;" data-i18n="cta-label">Jetzt anfragen</span>
     <h2 class="cta-title" data-i18n-html="cta-title">
       Ihr Vivarium<br>
-      <em>wartet auf Sie.</em>
+      <em>wartet auf Sie</em>
     </h2>
     <p class="cta-sub" data-i18n="cta-sub">
       Bereit für einen natürlichen Lebensraum, der Ihre Tiere begeistert? Kontaktieren Sie uns für ein unverbindliches Erstgespräch.
@@ -1457,7 +1405,6 @@
       <a href="#anfrage" class="btn-primary" data-i18n="cta-btn-primary">Projekt anfragen</a>
       <a href="https://instagram.com/vivariumatelier.ch" target="_blank" rel="noopener" class="btn-ghost" data-i18n="cta-btn-ghost">Instagram</a>
     </div>
-    <a href="mailto:contact@vivariumatelier.ch" class="cta-email">contact@vivariumatelier.ch</a>
 
     <div class="quote-wrap">
       <form class="quote-form" id="anfrage" name="anfrage" method="POST" action="/" enctype="multipart/form-data"
@@ -1532,7 +1479,7 @@
         </div>
 
         <div class="form-thanks" id="quoteThanks" tabindex="-1" hidden>
-          <p class="form-thanks-title" data-i18n-html="form-thanks-title">Danke, <em>deine Anfrage ist angekommen.</em></p>
+          <p class="form-thanks-title" data-i18n-html="form-thanks-title">Danke, <em>deine Anfrage ist angekommen</em></p>
           <p data-i18n="form-thanks-body">Wir melden uns so bald wie möglich bei dir.</p>
         </div>
       </form>
@@ -1548,7 +1495,7 @@
 
     <div>
       <a href="#"><img src="./images/logovivarium.png" alt="Vivarium Atelier"></a>
-      <p class="footer-tagline" data-i18n="footer-tagline">Bioaktive Lebensräume — handgefertigt in der Schweiz.</p>
+      <p class="footer-tagline" data-i18n="footer-tagline">Bioaktive Lebensräume, handgefertigt in der Schweiz.</p>
     </div>
 
     <div>
@@ -1667,20 +1614,20 @@
       'nav-contact':         'Kontakt',
       'nav-cta':             'Anfrage stellen',
       'hero-eyebrow':        'Bioaktive Vivariumgestaltung · Schweiz',
-      'hero-title':          'Natürliche<br>Vivarium-<br><em>gestaltung.</em>',
-      'hero-sub':            'Maßgeschneiderte Terrarium- und Vivarium-Gestaltung für ein blühendes, natürliches Leben.',
+      'hero-title':          'Natürliche<br>Vivarium-<br><em>gestaltung</em>',
+      'hero-sub':            'Bioaktive Terrarien, von Hand gebaut in Riehen, mit lebenden Pflanzen und Aufräumtrupp. Für Basel, Baselland und die ganze Schweiz.',
       'hero-btn-primary':    'Portfolio ansehen',
       'hero-btn-ghost':      'Anfrage stellen',
       'statement-label':     'Das Vivarium Atelier',
-      'statement-text':      'Wir gestalten <em>lebendige Lebensräume</em> — bioaktive Ökosysteme, die exakt auf die Bedürfnisse Ihrer Tiere abgestimmt sind und Ihr Zuhause bereichern.',
+      'statement-text':      'Wir gestalten <em>lebendige Lebensräume</em>: bioaktive Ökosysteme, die exakt auf die Bedürfnisse Ihrer Tiere abgestimmt sind und Ihr Zuhause bereichern.',
       'statement-body':      'Jedes Vivarium entsteht aus einer Kombination von biologischem Fachwissen, handwerklicher Sorgfalt und einem Gespür für schönes Design. Das Ergebnis ist ein selbsttragendes Ökosystem, das mit der Zeit immer natürlicher wird.',
       'services-label':      'Unsere Dienstleistungen',
       'services-title':      'Was wir <em>anbieten</em>',
-      'service1-title':      'Maßgeschneidertes Design',
+      'service1-title':      'Massgeschneidertes Design',
       'service1-body':       'Von der ersten Skizze bis zum fertigen Produkt kreieren wir individuelle Terrarien, die sich nahtlos in Ihre Inneneinrichtung einfügen.',
       'service1-tag':        'Bespoke · Handgefertigt',
       'service2-title':      'Artenplanung',
-      'service2-body':       'Präzisionsgefertigte Umgebungen, die exakt auf die Bedürfnisse Ihres jeweiligen Tieres hinsichtlich Luftfeuchtigkeit, Licht und Wärme abgestimmt sind.',
+      'service2-body':       'Lebensräume, die genau auf Luftfeuchtigkeit, Licht und Wärme für Ihr Tier abgestimmt sind.',
       'service2-tag':        'Artgerecht · Präzise',
       'service3-title':      'Bioaktive Lebensräume',
       'service3-body':       'Sich selbst erhaltende Ökosysteme mit „Aufräumtrupps“ und lebender Flora für einen wartungsarmen, natürlichen Kreislauf.',
@@ -1690,19 +1637,19 @@
       'service4-tag':        'Persönlich · Kompetent',
       'about-label':         'Das Atelier',
       'about-title':         'Biologisches Wissen trifft <em>handwerkliche Sorgfalt</em>',
-      'about-body1':         'Vivarium Atelier ist ein Schweizer Studio für maßgeschneiderte, bioaktive Lebensräume. Wir verbinden jahrelange Erfahrung in der Terraristik mit einem hohen Qualitätsanspruch im Handwerk.',
-      'about-body2':         'Jedes Vivarium wird individuell geplant und von Hand gebaut — mit naturbelassenen Materialien, lebenden Pflanzen und einem Aufräumtrupp, der das Ökosystem langfristig gesund hält.',
+      'about-body1':         'Vivarium Atelier ist ein Schweizer Studio für massgeschneiderte, bioaktive Lebensräume. Wir verbinden jahrelange Erfahrung in der Terraristik mit einem hohen Qualitätsanspruch im Handwerk.',
+      'about-body2':         'Jedes Vivarium wird individuell geplant und von Hand gebaut, mit naturbelassenen Materialien, lebenden Pflanzen und einem Aufräumtrupp, der das Ökosystem langfristig gesund hält.',
       'pillar1-title':       'Naturbelassene Materialien',
       'pillar1-body':        'Echtholz, Naturstein, Sphagnum-Moos und tropische Pflanzen werden sorgfältig ausgewählt und professionell aufbereitet.',
       'pillar2-title':       'Artgerechte Haltung im Fokus',
-      'pillar2-body':        'Die Bedürfnisse Ihrer Tiere stehen immer an erster Stelle — Ästhetik und Funktion gehen dabei Hand in Hand.',
+      'pillar2-body':        'Die Bedürfnisse Ihrer Tiere stehen immer an erster Stelle. Ästhetik und Funktion gehen dabei Hand in Hand.',
       'pillar3-title':       'Übergabe und Begleitung',
-      'pillar3-body':        'Wir übergeben das Vivarium stabilisiert und eingerichtet — mit vollständiger Einführung in die Pflege Ihres neuen Lebensraumes.',
+      'pillar3-body':        'Wir übergeben das Vivarium stabilisiert und eingerichtet, mit vollständiger Einführung in die Pflege Ihres neuen Lebensraumes.',
       'portfolio-label':     'Portfolio',
       'portfolio-title':     'Aktuelle <em>Projekte</em>',
       'portfolio1-tag':      'Bioaktiv · Tropisch',
       'portfolio1-title':    'Vivarium für Stabheuschrecken',
-      'portfolio1-sub':      'Vietnamesische Stabheuschrecken — Tropenhabitat',
+      'portfolio1-sub':      'Vietnamesische Stabheuschrecken, Tropenhabitat',
       'portfolio2-tag':      'Bioaktiv · Arboreal',
       'portfolio2-title':    'Terrarium Kronengecko I',
       'portfolio2-sub':      'Correlophus ciliatus',
@@ -1712,23 +1659,23 @@
       'portfolio-footer':    'Alle Projekte entstehen nach individueller Beratung und Planung.',
       'portfolio-instagram': 'Mehr auf Instagram',
       'nature-quote':        '"Ein Vivarium, das lebt, atmet und mit der Zeit immer schöner wird."',
-      'nature-cite':         'Vivarium Atelier — Schweiz',
+      'nature-cite':         'Vivarium Atelier, Schweiz',
       'process-label':       'Unser Prozess',
       'process-title':       'Von der Idee zum <em>lebenden Objekt</em>',
       'step1-title':         'Beratung',
-      'step1-body':          'Wir besprechen Ihre Wünsche, die Tierart, den Standort und Ihre Vorstellungen. Jedes Projekt beginnt mit einem persönlichen Gespräch — unverbindlich und kostenlos.',
+      'step1-body':          'Wir besprechen Ihre Wünsche, die Tierart, den Standort und Ihre Vorstellungen. Jedes Projekt beginnt mit einem persönlichen Gespräch, unverbindlich und kostenlos.',
       'step2-title':         'Planung',
-      'step2-body':          'Basierend auf Ihren Angaben entwickeln wir ein individuelles Konzept mit Skizzen, Bepflanzungsplan und technischer Spezifikation — abgestimmt auf Ihre Tierart.',
+      'step2-body':          'Basierend auf Ihren Angaben entwickeln wir ein individuelles Konzept mit Skizzen, Bepflanzungsplan und technischer Spezifikation, abgestimmt auf Ihre Tierart.',
       'step3-title':         'Fertigung',
       'step3-body':          'Alle Materialien werden handverlesen und in unserem Atelier verarbeitet. Pflanzen, Substrate und Dekor werden artgerecht zusammengestellt und fachgerecht eingebaut.',
       'step4-title':         'Übergabe',
-      'step4-body':          'Das fertige Vivarium wird stabilisiert und eingerichtet übergeben — inklusive vollständiger Einführung in die Pflege und Begleitung in der Eingewöhnungsphase.',
+      'step4-body':          'Das fertige Vivarium wird stabilisiert und eingerichtet übergeben, inklusive vollständiger Einführung in die Pflege und Begleitung in der Eingewöhnungsphase.',
       'cta-label':           'Jetzt anfragen',
-      'cta-title':           'Ihr Vivarium<br><em>wartet auf Sie.</em>',
+      'cta-title':           'Ihr Vivarium<br><em>wartet auf Sie</em>',
       'cta-sub':             'Bereit für einen natürlichen Lebensraum, der Ihre Tiere begeistert? Kontaktieren Sie uns für ein unverbindliches Erstgespräch.',
       'cta-btn-primary':     'Projekt anfragen',
       'cta-btn-ghost':       'Instagram',
-      'footer-tagline':      'Bioaktive Lebensräume — handgefertigt in der Schweiz.',
+      'footer-tagline':      'Bioaktive Lebensräume, handgefertigt in der Schweiz.',
       'footer-nav-label':    'Navigation',
       'footer-nav-services': 'Dienstleistungen',
       'footer-nav-portfolio':'Portfolio',
@@ -1847,7 +1794,7 @@
       'form-sending':        'Wird gesendet …',
       'form-required-note':  '* Pflichtfeld',
       'form-error-size':     'Das Foto ist grösser als 8 MB. Bitte wähle eine kleinere Datei.',
-      'form-thanks-title':   'Danke, <em>deine Anfrage ist angekommen.</em>',
+      'form-thanks-title':   'Danke, <em>deine Anfrage ist angekommen</em>',
       'form-thanks-body':    'Wir melden uns so bald wie möglich bei dir.',
       'form-alt':            'Lieber per E-Mail?',
     },
@@ -1858,20 +1805,20 @@
       'nav-contact':         'Contact',
       'nav-cta':             'Get in touch',
       'hero-eyebrow':        'Bioactive Vivarium Design · Switzerland',
-      'hero-title':          'Natural<br>Vivarium<br><em>Design.</em>',
-      'hero-sub':            'Bespoke terrarium and vivarium design for a thriving, natural life.',
+      'hero-title':          'Natural<br>Vivarium<br><em>Design</em>',
+      'hero-sub':            'Bioactive terrariums built by hand in Riehen, with living plants and a clean-up crew. For Basel, Baselland and the rest of Switzerland.',
       'hero-btn-primary':    'View Portfolio',
       'hero-btn-ghost':      'Get in touch',
       'statement-label':     'Vivarium Atelier',
-      'statement-text':      'We create <em>living habitats</em> — bioactive ecosystems precisely tailored to the needs of your animals, enriching your home.',
-      'statement-body':      'Every vivarium is born from a combination of biological expertise, artisanal care, and a refined aesthetic sensibility. The result is a self-sustaining ecosystem that grows ever more natural with time.',
+      'statement-text':      'We create <em>living habitats</em>: bioactive ecosystems tailored to the needs of your animals, enriching your home.',
+      'statement-body':      'Every vivarium is born from a combination of biological expertise, artisanal care, and a sense for good design. The result is a self-sustaining ecosystem that grows ever more natural with time.',
       'services-label':      'Our Services',
       'services-title':      'What we <em>offer</em>',
       'service1-title':      'Bespoke Design',
       'service1-body':       'From the initial sketch to the finished piece, we craft individual terrariums that integrate seamlessly into your interior.',
       'service1-tag':        'Bespoke · Handcrafted',
       'service2-title':      'Species Planning',
-      'service2-body':       'Precision-engineered environments tailored to the precise humidity, light, and temperature requirements of your specific animal.',
+      'service2-body':       'Habitats matched to the humidity, light and temperature your animal needs.',
       'service2-tag':        'Species-appropriate · Precise',
       'service3-title':      'Bioactive Habitats',
       'service3-body':       'Self-sustaining ecosystems with cleanup crews and living flora for a low-maintenance, natural cycle.',
@@ -1881,19 +1828,19 @@
       'service4-tag':        'Personal · Expert',
       'about-label':         'The Atelier',
       'about-title':         'Biological knowledge meets <em>artisanal care</em>',
-      'about-body1':         'Vivarium Atelier is a Swiss studio for bespoke, bioactive living spaces. We combine years of terrarium expertise with an uncompromising commitment to quality craftsmanship.',
-      'about-body2':         'Every vivarium is individually planned and hand-built — using natural materials, living plants, and a cleanup crew that keeps the ecosystem healthy for years to come.',
+      'about-body1':         'Vivarium Atelier is a Swiss studio for bespoke, bioactive living spaces. We combine years of terrarium expertise with a high standard of craftsmanship.',
+      'about-body2':         'Every vivarium is individually planned and hand-built, using natural materials, living plants, and a cleanup crew that keeps the ecosystem healthy for years to come.',
       'pillar1-title':       'Natural Materials',
       'pillar1-body':        'Real wood, natural stone, sphagnum moss, and tropical plants are carefully selected and professionally prepared.',
       'pillar2-title':       'Species Welfare First',
-      'pillar2-body':        'The needs of your animals always come first — aesthetics and function work hand in hand.',
+      'pillar2-body':        'The needs of your animals always come first. Aesthetics and function work hand in hand.',
       'pillar3-title':       'Handover & Support',
-      'pillar3-body':        'We hand over the vivarium stabilised and fully set up — with a complete introduction to the care of your new living space.',
+      'pillar3-body':        'We hand over the vivarium stabilised and fully set up, with a complete introduction to the care of your new living space.',
       'portfolio-label':     'Portfolio',
       'portfolio-title':     'Recent <em>Projects</em>',
       'portfolio1-tag':      'Bioactive · Tropical',
       'portfolio1-title':    'Vivarium for Stick Insects',
-      'portfolio1-sub':      'Vietnamese Stick Insects — Tropical Habitat',
+      'portfolio1-sub':      'Vietnamese stick insects, tropical habitat',
       'portfolio2-tag':      'Bioactive · Arboreal',
       'portfolio2-title':    'Crested Gecko Terrarium I',
       'portfolio2-sub':      'Correlophus ciliatus',
@@ -1903,23 +1850,23 @@
       'portfolio-footer':    'Every project is created following individual consultation and planning.',
       'portfolio-instagram': 'More on Instagram',
       'nature-quote':        '"A vivarium that lives, breathes, and grows more beautiful with time."',
-      'nature-cite':         'Vivarium Atelier — Switzerland',
+      'nature-cite':         'Vivarium Atelier, Switzerland',
       'process-label':       'Our Process',
       'process-title':       'From concept to <em>living object</em>',
       'step1-title':         'Consultation',
-      'step1-body':          'We discuss your wishes, the species, the location, and your vision. Every project begins with a personal conversation — no obligation, no charge.',
+      'step1-body':          'We discuss your wishes, the species, the location, and your vision. Every project begins with a personal conversation, free and without obligation.',
       'step2-title':         'Planning',
-      'step2-body':          'Based on your input, we develop an individual concept with sketches, planting plan, and technical specification — tailored to your species.',
+      'step2-body':          'Based on your input, we develop an individual concept with sketches, planting plan, and technical specification, tailored to your species.',
       'step3-title':         'Creation',
       'step3-body':          'All materials are hand-selected and crafted in our atelier. Plants, substrates, and décor are assembled with species-appropriate care and expert precision.',
       'step4-title':         'Handover',
-      'step4-body':          'The finished vivarium is delivered stabilised and fully set up — including a complete introduction to its care and support during the settling-in period.',
+      'step4-body':          'The finished vivarium is delivered stabilised and fully set up, including a complete introduction to its care and support during the settling-in period.',
       'cta-label':           'Start your project',
-      'cta-title':           'Your vivarium<br><em>awaits you.</em>',
+      'cta-title':           'Your vivarium<br><em>awaits you</em>',
       'cta-sub':             'Ready for a natural habitat that inspires your animals? Contact us for a no-obligation first conversation.',
       'cta-btn-primary':     'Enquire Now',
       'cta-btn-ghost':       'Instagram',
-      'footer-tagline':      'Bioactive living spaces — handcrafted in Switzerland.',
+      'footer-tagline':      'Bioactive living spaces, handcrafted in Switzerland.',
       'footer-nav-label':    'Navigation',
       'footer-nav-services': 'Services',
       'footer-nav-portfolio':'Portfolio',
@@ -2038,7 +1985,7 @@
       'form-sending':        'Sending …',
       'form-required-note':  '* Required',
       'form-error-size':     'The photo is larger than 8 MB. Please choose a smaller file.',
-      'form-thanks-title':   'Thank you, <em>your enquiry has arrived.</em>',
+      'form-thanks-title':   'Thank you, <em>your enquiry has arrived</em>',
       'form-thanks-body':    'We will get back to you as soon as we can.',
       'form-alt':            'Prefer email?',
     }
