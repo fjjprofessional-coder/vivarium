@@ -140,7 +140,7 @@
   /* ════════════════════ HERO ════════════════════ */
   /* Hero and build-up: the tank is pinned while you scroll, comes apart part by part
      and goes back together. Layer positions are in units of the 864 x 1152 render. */
-  .xv { position: relative; height: 560vh; background: var(--black); }
+  .xv { position: relative; height: 440vh; background: var(--black); }
   .xv-anchor { position: absolute; left: 0; top: 115vh; width: 1px; height: 1px; }
   .xv-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .xv-wrap {
@@ -180,6 +180,20 @@
   .xv-num { font-size: 12px; color: var(--bright-green); font-variant-numeric: tabular-nums; grid-row: span 2; }
   .xv-cap b { font-weight: 500; font-size: 17px; color: var(--white); }
   .xv-cap small { font-size: 13.5px; line-height: 1.45; color: var(--text-secondary); }
+  .xv-skip {
+    position: absolute; top: 80px; right: 16px; z-index: 5;
+    font-family: var(--font-ui); font-size: 12px; color: var(--text-primary);
+    background: rgba(0,0,0,.55); border: 1px solid var(--border-mid); border-radius: 2px;
+    padding: 6px 11px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s, border-color .2s;
+  }
+  .xv-skip:hover { border-color: rgba(255,255,255,.3); }
+  .xv.skip-on .xv-skip { opacity: 1; visibility: visible; }
+  @media (max-width: 899px) {
+    .xv-skip { top: auto; bottom: 8px; right: 14px; }
+    .xv .xv-ai { left: 20px; right: 196px; bottom: 9px; text-align: left; padding: 0; line-height: 1.35; }
+    .xv-cap { bottom: 46px; }
+    .xv-intro { bottom: 52px; }
+  }
   .xv-ai { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 4; text-align: center; font-size: 10.5px; color: var(--text-dim); padding: 0 12px; }
 
   /* Services as plain text: visually hidden unless motion is reduced */
@@ -199,14 +213,15 @@
     .xv-cap b { font-size: 20px; }
     .xv-cap small { font-size: 15px; }
     .xv-ai { left: 46%; right: 48px; bottom: 8px; text-align: right; padding: 0; }
+    .xv-skip { top: auto; right: auto; left: 72px; bottom: 28px; }
   }
   @media (min-width: 900px) and (max-width: 1100px) {
-    .xv-intro, .xv-svc, .xv-cap { left: 40px; }
+    .xv-intro, .xv-svc, .xv-cap, .xv-skip { left: 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .xv { height: auto; }
     .xv-pin { position: relative; }
-    .xv-svc, .xv-cap { display: none; }
+    .xv-svc, .xv-cap, .xv-skip { display: none; }
     .xv-static { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: 72px 24px; }
   }
   .hero-eyebrow {
@@ -369,6 +384,7 @@
     font-size: 12px; color: var(--off-white);
     background: linear-gradient(to top, rgba(0,0,0,.72), transparent);
   }
+  .story-ph figcaption i { display: block; font-size: 11px; color: rgba(237,233,224,.7); margin-top: 1px; }
   .story-credit { margin-top: 16px; font-size: 12px; color: var(--text-dim); }
   .about-title {
     font-family: var(--font-display);
@@ -1108,6 +1124,7 @@
       <a href="#preisrechner" class="btn-link xv-svc-cta" id="xvSvcCta" tabindex="-1"><span data-i18n="hero-btn-price">Vivarium planen</span> <span class="arr">→</span></a>
     </div>
     <div class="xv-cap" id="xvCap" aria-hidden="true"><span class="xv-num" id="xvNum"></span><b id="xvT"></b><small id="xvD"></small></div>
+    <button type="button" class="xv-skip" id="xvSkip" data-i18n="xv-skip">Animation überspringen ↓</button>
     <p class="xv-ai" data-i18n="xv-ai">KI-generierte Illustration, kein Foto eines echten Vivariums</p>
   </div>
 
@@ -1150,14 +1167,14 @@
     </div>
   </div>
   <div class="story-gallery">
-    <figure class="story-ph"><img src="./images/herping/lappenchamaeleon.webp" width="933" height="1400" alt="Lappenchamäleon" loading="lazy" decoding="async" data-i18n-alt="herp-lappenchamaeleon"><figcaption data-i18n="herp-lappenchamaeleon">Lappenchamäleon</figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/tigernatter.webp" width="1400" height="933" alt="Tigernatter" loading="lazy" decoding="async" data-i18n-alt="herp-tigernatter"><figcaption data-i18n="herp-tigernatter">Tigernatter</figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/springspinne.webp" width="1400" height="933" alt="Springspinne" loading="lazy" decoding="async" data-i18n-alt="herp-springspinne"><figcaption data-i18n="herp-springspinne">Springspinne</figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/buschnatter.webp" width="1400" height="927" alt="Gefleckte Buschnatter" loading="lazy" decoding="async" data-i18n-alt="herp-buschnatter"><figcaption data-i18n="herp-buschnatter">Gefleckte Buschnatter</figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/agame.webp" width="800" height="1200" alt="Agame" loading="lazy" decoding="async" data-i18n-alt="herp-agame"><figcaption data-i18n="herp-agame">Agame</figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/gecko.webp" width="1400" height="934" alt="Halbfingergecko" loading="lazy" decoding="async" data-i18n-alt="herp-gecko"><figcaption data-i18n="herp-gecko">Halbfingergecko</figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/natter.webp" width="1400" height="933" alt="Natter im Falllaub" loading="lazy" decoding="async" data-i18n-alt="herp-natter"><figcaption data-i18n="herp-natter">Natter im Falllaub</figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/stummelschwanzchamaeleon.webp" width="1400" height="934" alt="Stummelschwanzchamäleon" loading="lazy" decoding="async" data-i18n-alt="herp-stummelschwanzchamaeleon"><figcaption data-i18n="herp-stummelschwanzchamaeleon">Stummelschwanzchamäleon</figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/lappenchamaeleon.webp" width="933" height="1400" alt="Lappenchamäleon (Chamaeleo dilepis)" loading="lazy" decoding="async" data-i18n-alt="herp-lappenchamaeleon"><figcaption data-i18n-html="herpc-lappenchamaeleon">Lappenchamäleon <i>Chamaeleo dilepis</i></figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/tigernatter.webp" width="1400" height="933" alt="Östliche Tigernatter (Telescopus semiannulatus)" loading="lazy" decoding="async" data-i18n-alt="herp-tigernatter"><figcaption data-i18n-html="herpc-tigernatter">Östliche Tigernatter <i>Telescopus semiannulatus</i></figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/springspinne.webp" width="1400" height="933" alt="Springspinne (Salticidae)" loading="lazy" decoding="async" data-i18n-alt="herp-springspinne"><figcaption data-i18n-html="herpc-springspinne">Springspinne <i>Salticidae</i></figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/buschnatter.webp" width="1400" height="927" alt="Gefleckte Buschnatter (Philothamnus semivariegatus)" loading="lazy" decoding="async" data-i18n-alt="herp-buschnatter"><figcaption data-i18n-html="herpc-buschnatter">Gefleckte Buschnatter <i>Philothamnus semivariegatus</i></figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/agame.webp" width="800" height="1200" alt="Kirks Felsagame (Agama kirkii)" loading="lazy" decoding="async" data-i18n-alt="herp-agame"><figcaption data-i18n-html="herpc-agame">Kirks Felsagame <i>Agama kirkii</i></figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/gecko.webp" width="1400" height="934" alt="Halbfingergecko (Hemidactylus sp.)" loading="lazy" decoding="async" data-i18n-alt="herp-gecko"><figcaption data-i18n-html="herpc-gecko">Halbfingergecko <i>Hemidactylus sp.</i></figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/natter.webp" width="1400" height="933" alt="Olivfarbene Sumpfnatter (Natriciteres olivacea)" loading="lazy" decoding="async" data-i18n-alt="herp-natter"><figcaption data-i18n-html="herpc-natter">Olivfarbene Sumpfnatter <i>Natriciteres olivacea</i></figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/stummelschwanzchamaeleon.webp" width="1400" height="934" alt="Stummelschwanzchamäleon (Rhampholeon sp.)" loading="lazy" decoding="async" data-i18n-alt="herp-stummelschwanzchamaeleon"><figcaption data-i18n-html="herpc-stummelschwanzchamaeleon">Stummelschwanzchamäleon <i>Rhampholeon sp.</i></figcaption></figure>
   </div>
   <p class="story-credit" data-i18n="story-credit">Alle Fotos: eigene Aufnahmen. Fundorte nenne ich zum Schutz der Tiere nicht.</p>
 </section>
@@ -1824,6 +1841,7 @@
       'xv-svc4-t':          'Beratung und Übergabe',
       'xv-svc4-d':          'Für Einsteiger und erfahrene Halter. Wir übergeben das Vivarium eingelaufen und zeigen Ihnen, wie Sie es pflegen.',
       'xv-hint':            'Scrollen Sie weiter: So ist ein Vivarium aufgebaut.',
+      'xv-skip':            'Animation überspringen ↓',
       'xv-ai':              'KI-generierte Illustration, kein Foto eines echten Vivariums',
       'xv-photo-alt':       'KI-generierte Illustration eines bepflanzten Regenwald-Vivariums mit Felsrückwand',
       'xv-s1-t':            'LED-Beleuchtung',
@@ -1854,14 +1872,22 @@
       'about-body2':        'Vivarium Atelier ist für mich vor allem ein Hobby, das ich mit der Community teilen möchte. Würde ich es nur des Geldes wegen machen, müssten die Vivarien deutlich mehr kosten. Mir ist wichtiger, dass Tiere ein gutes Zuhause bekommen und mehr Menschen Freude an ihnen haben.',
       'about-body3':        'Ich möchte die Natur erhalten, die wir noch haben. Deshalb arbeite ich an Naturschutzreisen: Exkursionen, auf denen Sie selbst Reptilien und Amphibien in freier Wildbahn suchen und mit Ihrer Teilnahme lokale Forschende bei ihrer Arbeit finanziell unterstützen. Mehr dazu bald hier.',
       'story-credit':       'Alle Fotos: eigene Aufnahmen. Fundorte nenne ich zum Schutz der Tiere nicht.',
-      'herp-lappenchamaeleon': 'Lappenchamäleon',
-      'herp-tigernatter':   'Tigernatter',
-      'herp-springspinne':  'Springspinne',
-      'herp-buschnatter':   'Gefleckte Buschnatter',
-      'herp-agame':         'Agame',
-      'herp-gecko':         'Halbfingergecko',
-      'herp-natter':        'Natter im Falllaub',
-      'herp-stummelschwanzchamaeleon': 'Stummelschwanzchamäleon',
+      'herp-lappenchamaeleon': 'Lappenchamäleon (Chamaeleo dilepis)',
+      'herpc-lappenchamaeleon': 'Lappenchamäleon <i>Chamaeleo dilepis</i>',
+      'herp-tigernatter':   'Östliche Tigernatter (Telescopus semiannulatus)',
+      'herpc-tigernatter': 'Östliche Tigernatter <i>Telescopus semiannulatus</i>',
+      'herp-springspinne':  'Springspinne (Salticidae)',
+      'herpc-springspinne': 'Springspinne <i>Salticidae</i>',
+      'herp-buschnatter':   'Gefleckte Buschnatter (Philothamnus semivariegatus)',
+      'herpc-buschnatter': 'Gefleckte Buschnatter <i>Philothamnus semivariegatus</i>',
+      'herp-agame':         'Kirks Felsagame (Agama kirkii)',
+      'herpc-agame': 'Kirks Felsagame <i>Agama kirkii</i>',
+      'herp-gecko':         'Halbfingergecko (Hemidactylus sp.)',
+      'herpc-gecko': 'Halbfingergecko <i>Hemidactylus sp.</i>',
+      'herp-natter':        'Olivfarbene Sumpfnatter (Natriciteres olivacea)',
+      'herpc-natter': 'Olivfarbene Sumpfnatter <i>Natriciteres olivacea</i>',
+      'herp-stummelschwanzchamaeleon': 'Stummelschwanzchamäleon (Rhampholeon sp.)',
+      'herpc-stummelschwanzchamaeleon': 'Stummelschwanzchamäleon <i>Rhampholeon sp.</i>',
     },
     en: {
       'nav-services':        'Services',
@@ -2113,6 +2139,7 @@
       'xv-svc4-t':          'Advice and handover',
       'xv-svc4-d':          'For beginners and experienced keepers. We hand over the vivarium fully established and show you how to look after it.',
       'xv-hint':            'Keep scrolling to see how a vivarium is built.',
+      'xv-skip':            'Skip animation ↓',
       'xv-ai':              'AI-generated illustration, not a photo of a real vivarium',
       'xv-photo-alt':       'AI-generated illustration of a planted rainforest vivarium with a rock background',
       'xv-s1-t':            'LED lighting',
@@ -2143,14 +2170,22 @@
       'about-body2':        'For me, Vivarium Atelier is above all a hobby I want to share with the community. If I did this for the money, the vivariums would have to cost a lot more. What matters more to me is that animals get a good home and more people come to enjoy them.',
       'about-body3':        'I want to protect the nature we still have. That is why I am working on conservation tours: trips where you search for reptiles and amphibians in the wild yourself, and your place on the trip helps fund local scientists in their research. More on this here soon.',
       'story-credit':       'All photos are my own. I do not share where they were taken, to protect the animals.',
-      'herp-lappenchamaeleon': 'Flap-necked chameleon',
-      'herp-tigernatter':   'Tiger snake',
-      'herp-springspinne':  'Jumping spider',
-      'herp-buschnatter':   'Spotted bush snake',
-      'herp-agame':         'Agama',
-      'herp-gecko':         'Half-toed gecko',
-      'herp-natter':        'Snake in the leaf litter',
-      'herp-stummelschwanzchamaeleon': 'Pygmy chameleon',
+      'herp-lappenchamaeleon': 'Flap-necked chameleon (Chamaeleo dilepis)',
+      'herpc-lappenchamaeleon': 'Flap-necked chameleon <i>Chamaeleo dilepis</i>',
+      'herp-tigernatter':   'Eastern tiger snake (Telescopus semiannulatus)',
+      'herpc-tigernatter': 'Eastern tiger snake <i>Telescopus semiannulatus</i>',
+      'herp-springspinne':  'Jumping spider (Salticidae)',
+      'herpc-springspinne': 'Jumping spider <i>Salticidae</i>',
+      'herp-buschnatter':   'Spotted bush snake (Philothamnus semivariegatus)',
+      'herpc-buschnatter': 'Spotted bush snake <i>Philothamnus semivariegatus</i>',
+      'herp-agame':         'Kirk’s rock agama (Agama kirkii)',
+      'herpc-agame': 'Kirk’s rock agama <i>Agama kirkii</i>',
+      'herp-gecko':         'Half-toed gecko (Hemidactylus sp.)',
+      'herpc-gecko': 'Half-toed gecko <i>Hemidactylus sp.</i>',
+      'herp-natter':        'Olive marsh snake (Natriciteres olivacea)',
+      'herpc-natter': 'Olive marsh snake <i>Natriciteres olivacea</i>',
+      'herp-stummelschwanzchamaeleon': 'Pygmy chameleon (Rhampholeon sp.)',
+      'herpc-stummelschwanzchamaeleon': 'Pygmy chameleon <i>Rhampholeon sp.</i>',
     }
   };
 
@@ -2911,6 +2946,7 @@
         intro.style.opacity = (1 - it).toFixed(3);
         intro.style.transform = `translateY(${(-28 * it).toFixed(1)}px)`;
         intro.style.visibility = it > .995 ? 'hidden' : '';
+        sec.classList.toggle('skip-on', !reduce && p > .01 && p < .95);
         const idx = e > .98 && !reduce ? clamp(Math.floor((p - S0) / (S1 - S0) * STEPS.length), 0, STEPS.length - 1) : -1;
         const ks = idx >= 0 ? STEPS[idx] : null;
         for (const l of L) {
@@ -2936,6 +2972,10 @@
           }
         }
       }
+      /* Skip straight to the next section, without playing the rest */
+      document.getElementById('xvSkip').addEventListener('click', () => {
+        scrollTo({ top: top + sec.offsetHeight - 68, behavior: 'instant' });
+      });
       window.xvRefresh = () => { step = chapter = -2; measure(); };
       addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
       addEventListener('resize', measure, { passive: true });
