@@ -10,7 +10,7 @@
 <meta property="og:locale" content="de_CH">
 <meta property="og:url" content="https://www.vivariumatelier.ch/">
 <meta property="og:title" content="Vivarium Atelier: natürliche Vivariumgestaltung, Schweiz">
-<meta property="og:description" content="Bioaktive Terrarien und Vivarien in Handarbeit, Kronengeckos aus eigener Nachzucht und ein Preisrechner für dein Vivarium.">
+<meta property="og:description" content="Bioaktive Terrarien und Vivarien in Handarbeit, Kronengeckos aus eigener Nachzucht und ein Konfigurator für dein Vivarium.">
 <meta property="og:image" content="https://www.vivariumatelier.ch/images/hero-background.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="./images/logo-gecko.png">
@@ -908,17 +908,15 @@
     font-size: 12px; font-weight: 500; 
     color: var(--text-secondary);
   }
-  .calc-lines { font-variant-numeric: tabular-nums; list-style: none; margin-bottom: 14px; }
+  .calc-lines { list-style: none; margin-bottom: 24px; }
   .calc-lines li {
     display: flex; justify-content: space-between; gap: 16px;
     font-size: 13px; color: var(--text-secondary); line-height: 1.5;
     padding: 8px 0; border-bottom: 1px solid var(--border);
   }
-  .calc-lines li span:last-child { color: var(--text-primary); white-space: nowrap; }
-  .calc-sum { font-variant-numeric: tabular-nums;
-    display: flex; justify-content: space-between; gap: 16px;
-    font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 24px;
-  }
+  .calc-lines li span:last-child { color: var(--text-primary); text-align: right; }
+  .calc-lines li span:first-child { flex-shrink: 0; }
+  .calc-hint-after { margin: 12px 0 0; }
   .calc-total-label {
     display: block; margin-bottom: 6px;
     font-size: 13px;  color: var(--text-secondary);
@@ -1061,7 +1059,7 @@
   <a href="#dienstleistungen" data-i18n="nav-services" onclick="closeMobileNav()">Dienstleistungen</a>
   <a href="#portfolio" data-i18n="nav-portfolio" onclick="closeMobileNav()">Portfolio</a>
   <a href="#geckos" data-i18n="nav-geckos" onclick="closeMobileNav()">Geckos</a>
-  <a href="#preisrechner" data-i18n="nav-prices" onclick="closeMobileNav()">Preise</a>
+  <a href="#preisrechner" data-i18n="nav-prices" onclick="closeMobileNav()">Konfigurator</a>
   <a href="#kontakt" data-i18n="nav-contact" onclick="closeMobileNav()">Kontakt</a>
   <a href="mailto:contact@vivariumatelier.ch" onclick="closeMobileNav()" class="small">contact@vivariumatelier.ch</a>
   <div class="lang-toggle">
@@ -1081,7 +1079,7 @@
     <a href="#portfolio" class="nav-link" data-i18n="nav-portfolio">Portfolio</a>
     <a href="#geckos" class="nav-link" data-i18n="nav-geckos">Geckos</a>
     <a href="#prozess" class="nav-link" data-i18n="nav-process">Prozess</a>
-    <a href="#preisrechner" class="nav-link" data-i18n="nav-prices">Preise</a>
+    <a href="#preisrechner" class="nav-link" data-i18n="nav-prices">Konfigurator</a>
     <a href="#kontakt" class="nav-link" data-i18n="nav-contact">Kontakt</a>
     <div class="lang-toggle">
       <button class="lang-btn" data-lang="de" onclick="setLanguage('de')">DE</button>
@@ -1113,7 +1111,7 @@
     </p>
     <div class="hero-actions">
       <a href="#portfolio" class="btn-primary" data-i18n="hero-btn-primary">Portfolio ansehen</a>
-      <a href="#preisrechner" class="btn-ghost" data-i18n="hero-btn-price">Preis berechnen</a>
+      <a href="#preisrechner" class="btn-ghost" data-i18n="hero-btn-price">Vivarium planen</a>
     </div>
   </div>
 
@@ -1297,7 +1295,7 @@
       <li data-i18n-html="geckos-info-3">Tagsüber 22 bis 26&nbsp;°C, nachts 18 bis 22&nbsp;°C, nach dem Sprühen 60 bis 80&nbsp;% Luftfeuchtigkeit.</li>
       <li data-i18n-html="geckos-info-4">Männchen nie zusammen halten.</li>
       <li data-i18n-html="geckos-info-5">Übergabe nur persönlich in Basel, kein Versand. Mit Pflegeblatt und Futterprobe.</li>
-      <li data-i18n-html="geckos-info-6">Auf Wunsch mit fertig eingerichtetem, bioaktivem Terrarium, siehe <a href="#preisrechner">Preisrechner</a>.</li>
+      <li data-i18n-html="geckos-info-6">Auf Wunsch mit fertig eingerichtetem, bioaktivem Terrarium, siehe <a href="#preisrechner">Konfigurator</a>.</li>
     </ol>
   </div>
 </section>
@@ -1352,8 +1350,8 @@
 <!-- ═══════════════════════════════ PRICE CALCULATOR ═══════════════════════════════ -->
 <!-- Options and prices come from the PRICING object in the script at the bottom of this file. -->
 <section class="section" id="preisrechner">
-  <span class="section-label" data-i18n="calc-label">Preisrechner</span>
-  <h2 class="section-title" data-i18n-html="calc-title">Was kostet <em>dein Vivarium?</em></h2>
+  <span class="section-label" data-i18n="calc-label">Konfigurator</span>
+  <h2 class="section-title" data-i18n-html="calc-title">Stell dein <em>Vivarium</em> zusammen</h2>
 
   <form class="calc" id="calcForm" novalidate>
     <div class="calc-fields" id="calcFields"></div>
@@ -1361,12 +1359,11 @@
     <aside class="calc-summary" aria-labelledby="calcSummaryLabel">
       <span class="calc-summary-label" id="calcSummaryLabel" data-i18n="calc-summary-label">Deine Auswahl</span>
       <ul class="calc-lines" id="calcLines"></ul>
-      <div class="calc-sum"><span data-i18n="calc-sum">Summe</span><span id="calcSum"></span></div>
       <div id="calcTotal" aria-live="polite" aria-atomic="true">
-        <span class="calc-total-label" data-i18n="calc-total-label">Richtpreis</span>
+        <span class="calc-total-label" data-i18n="calc-total-label">Grobe Schätzung</span>
         <span class="calc-total-value" id="calcRange"></span>
       </div>
-      <p class="calc-note" data-i18n="calc-note">Richtpreis inkl. Terrarium (Exo Terra oder gleichwertig), Rückwand, bioaktivem Bodengrund, Aufräumtrupp, 5 Pflanzen, Ästen, Verstecken sowie LED- und UVB-Beleuchtung. Die definitive Offerte folgt nach einer kostenlosen Beratung, dabei prüfen wir auch die Mindestmasse nach Tierschutzverordnung.</p>
+      <p class="calc-note" data-i18n="calc-note">Unverbindliche Schätzung inkl. Terrarium, Rückwand, bioaktivem Bodengrund, Aufräumtrupp, Pflanzen, Ästen, Verstecken sowie LED- und UVB-Beleuchtung. Den genauen Preis erfährst du nach einer kostenlosen Beratung. Dabei prüfen wir auch die Mindestmasse nach Tierschutzverordnung und ob es für dein Tier eine Bewilligung braucht.</p>
       <button type="button" class="btn-primary" id="calcQuoteBtn" data-i18n="calc-btn">Offerte mit dieser Auswahl anfragen</button>
     </aside>
   </form>
@@ -1434,7 +1431,7 @@
               <label class="form-label" for="qConfig" data-i18n="form-config">Konfiguration</label>
               <textarea class="field-input" id="qConfig" name="konfiguration" rows="4" readonly aria-describedby="qConfigHelp"></textarea>
               <div class="form-help-row">
-                <span class="form-help" id="qConfigHelp" data-i18n="form-config-help">Wird automatisch ausgefüllt, wenn du den Preisrechner oder eine Gecko-Anfrage nutzt.</span>
+                <span class="form-help" id="qConfigHelp" data-i18n="form-config-help">Wird automatisch ausgefüllt, wenn du den Konfigurator oder eine Gecko-Anfrage nutzt.</span>
                 <button type="button" class="link-btn form-help" id="qConfigClear" data-i18n="form-config-clear" hidden>Konfiguration entfernen</button>
               </div>
             </div>
@@ -1489,7 +1486,7 @@
         <li><a href="#portfolio" data-i18n="footer-nav-portfolio">Portfolio</a></li>
         <li><a href="#geckos" data-i18n="nav-geckos">Geckos</a></li>
         <li><a href="#prozess" data-i18n="footer-nav-process">Prozess</a></li>
-        <li><a href="#preisrechner" data-i18n="nav-prices">Preise</a></li>
+        <li><a href="#preisrechner" data-i18n="nav-prices">Konfigurator</a></li>
         <li><a href="#kontakt" data-i18n="footer-nav-contact">Kontakt</a></li>
       </ul>
     </div>
@@ -1569,69 +1566,77 @@
      ════════════════════════════════════════════════════════════════ */
   const PRICING = {
     currency: 'CHF',
-    /* Picking an animal pre-selects a sensible setup; visitors can change everything afterwards.
+    /* Prices are internal: visitors only see a rough range at the end (rangePct).
+       Picking an animal pre-selects a sensible setup; visitors can change everything afterwards.
        habitat / size / bg / planting / addons refer to the keys below. */
     animals: [
       { key: 'crested',      habitat: 'tropical',   size: '60x45x90', bg: 'foam',   planting: 'standard',  addons: [], gecko: true },
       { key: 'daygecko',     habitat: 'tropical',   size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: ['misting'] },
       { key: 'dartfrog',     habitat: 'tropical',   size: '60x45x60', bg: 'jungle', planting: 'bromeliad', addons: ['misting', 'fan'] },
       { key: 'treefrog',     habitat: 'tropical',   size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: ['misting'] },
-      { key: 'chameleon',    habitat: 'tropical',   size: '60x45x90', bg: 'cork',   planting: 'lush',      addons: ['misting', 'fan', 'uvbstrong'] },
+      { key: 'chameleon',    habitat: 'tropical',   size: '90x45x90', bg: 'cork',   planting: 'lush',      addons: ['misting', 'fan', 'uvbstrong'] },
       { key: 'leopard',      habitat: 'desert',     size: '90x45x45', bg: 'stone',  planting: 'desert',    addons: [] },
       { key: 'desertlizard', habitat: 'desert',     size: 'custom',   bg: 'stone',  planting: 'desert',    addons: ['uvbstrong'] },
       { key: 'snake',        habitat: 'tropical',   size: '90x45x60', bg: 'half',   planting: 'standard',  addons: ['heat'] },
       { key: 'invert',       habitat: 'tropical',   size: '30x30x45', bg: 'cork',   planting: 'standard',  addons: [] },
-      { key: 'amphibian',    habitat: 'paludarium', size: '60x45x60', bg: 'jungle', planting: 'lush',      addons: [] },
+      { key: 'amphibian',    habitat: 'paludarium', size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: [] },
       { key: 'plants',       habitat: 'tropical',   size: '45x45x60', bg: 'jungle', planting: 'lush',      addons: ['misting'] },
       { key: 'other' },                                                   // shows a free text field
     ],
     habitats: [
       { key: 'tropical',   price: 0 },
-      { key: 'paludarium', price: 350 },   // SUGGESTION: water section, pump, filter, waterfall, sealing
+      { key: 'paludarium', price: 350 },   // SUGGESTION: paludarium tank, pump, filter, waterfall, sealing
       { key: 'desert',     price: 150 },   // SUGGESTION: heat spot, thermostat, sand-loam substrate
     ],
-    /* foam / cement = full base build with that background. suggested: price still to be confirmed */
+    /* foam / cement = full base build with that background.
+       tank = what the glass tank alone costs in Swiss shops; taken off when the customer brings their own.
+       habitats = where this size is offered. The paludarium sizes match the Exo Terra Pro Paludarium range.
+       All prices are SUGGESTIONS still to be confirmed. */
     sizes: [
-      { key: '30x30x45', label: '30 × 30 × 45 cm', foam: 750,  cement: 950,  suggested: true },
-      { key: '45x45x60', label: '45 × 45 × 60 cm', foam: 1050, cement: 1350 },
-      { key: '60x45x45', label: '60 × 45 × 45 cm', foam: 1000, cement: 1250, suggested: true },
-      { key: '60x45x60', label: '60 × 45 × 60 cm', foam: 1100, cement: 1400 },
-      { key: '60x45x90', label: '60 × 45 × 90 cm', foam: 1450, cement: 1800 },
-      { key: '90x45x45', label: '90 × 45 × 45 cm', foam: 1300, cement: 1650, suggested: true },
-      { key: '90x45x60', label: '90 × 45 × 60 cm', foam: 1550, cement: 1950, suggested: true },
-      { key: '90x45x90', label: '90 × 45 × 90 cm', foam: 1950, cement: 2450, suggested: true },
+      { key: '30x30x45', label: '30 × 30 × 45 cm', foam: 750,  cement: 950,  tank: 90,  habitats: ['tropical', 'desert'] },
+      { key: '30x30x60', label: '30 × 30 × 60 cm', foam: 850,  cement: 1050, tank: 120 },
+      { key: '45x45x60', label: '45 × 45 × 60 cm', foam: 1050, cement: 1350, tank: 240, habitats: ['tropical', 'desert'] },
+      { key: '45x45x90', label: '45 × 45 × 90 cm', foam: 1300, cement: 1650, tank: 330 },
+      { key: '60x45x45', label: '60 × 45 × 45 cm', foam: 1000, cement: 1250, tank: 200, habitats: ['tropical', 'desert'] },
+      { key: '60x45x60', label: '60 × 45 × 60 cm', foam: 1100, cement: 1400, tank: 260, habitats: ['tropical', 'desert'] },
+      { key: '60x45x90', label: '60 × 45 × 90 cm', foam: 1450, cement: 1800, tank: 340 },
+      { key: '90x45x45', label: '90 × 45 × 45 cm', foam: 1300, cement: 1650, tank: 320, habitats: ['tropical', 'desert'] },
+      { key: '90x45x60', label: '90 × 45 × 60 cm', foam: 1550, cement: 1950, tank: 380, habitats: ['tropical', 'desert'] },
+      { key: '90x45x90', label: '90 × 45 × 90 cm', foam: 1950, cement: 2450, tank: 520 },
       { key: 'custom',   custom: true },                                  // price after consultation
     ],
-    /* Each background builds on the foam or cement price of the chosen size, plus a surcharge */
+    /* Each background builds on the foam or cement price of the chosen size, plus a surcharge.
+       No foam near desert heat lamps, so foam-based looks are rainforest and paludarium only. */
     backgrounds: [
-      { key: 'foam',   base: 'foam',   add: 0 },
+      { key: 'foam',   base: 'foam',   add: 0,   habitats: ['tropical', 'paludarium'] },
       { key: 'cement', base: 'cement', add: 0 },
       { key: 'stone',  base: 'cement', add: 100 },  // SUGGESTION: sculpted rock face with ledges
-      { key: 'jungle', base: 'foam',   add: 120 },  // SUGGESTION: plant pockets and epiphyte mounts
+      { key: 'jungle', base: 'foam',   add: 120, habitats: ['tropical', 'paludarium'] },  // SUGGESTION
       { key: 'half',   base: 'cement', add: 150 },  // SUGGESTION: 50 % rock, 50 % tree trunk and roots
-      { key: 'cork',   base: 'foam',   add: 110 },  // SUGGESTION: natural cork bark
+      { key: 'cork',   base: 'foam',   add: 110, habitats: ['tropical', 'paludarium'] },  // SUGGESTION
     ],
     planting: [
       { key: 'standard',   price: 0,  habitats: ['tropical', 'paludarium'] },  // 5 plants, included
       { key: 'lush',       price: 60, habitats: ['tropical', 'paludarium'] },
       { key: 'bromeliad',  price: 80, habitats: ['tropical', 'paludarium'] },  // SUGGESTION
-      { key: 'newcal',     price: 90, habitats: ['tropical'] },                // subject to availability
+      { key: 'biotope',    price: 90, habitats: ['tropical', 'paludarium'] },  // plants from the animal's home region, as available
       { key: 'desert',     price: 0,  habitats: ['desert'] },                  // succulents, included
       { key: 'tillandsia', price: 40, habitats: ['desert'] },                  // SUGGESTION
     ],
     addons: [
       { key: 'misting',    price: 200, habitats: ['tropical', 'paludarium'] },
-      { key: 'fogger',     price: 120, habitats: ['tropical', 'paludarium'] },  // SUGGESTION
       { key: 'fan',        price: 60,  habitats: ['tropical', 'paludarium'] },  // SUGGESTION
       { key: 'waterfall',  price: 150, habitats: ['tropical'] },                // SUGGESTION (included in paludarium)
       { key: 'heat',       price: 120, habitats: ['tropical', 'paludarium'] },  // SUGGESTION (included in desert)
       { key: 'uvbstrong',  price: 80,  habitats: ['tropical', 'desert'] },      // SUGGESTION
+      { key: 'sides',      price: 150 },                                        // SUGGESTION: side walls in the same style
       { key: 'controller', price: 140 },
-      { key: 'cabinet',    price: 220 },                                        // SUGGESTION
+      { key: 'cabinet',    price: 220 },                                        // SUGGESTION: Exo Terra cabinet (45, 60, 90 cm) or made to measure
     ],
     delivery: { pickup: 0, baseKm: 30, base: 80, perKmAbove: 1 },
     geckoBundleDiscount: 0,              // optional CHF discount when a gecko is bought with a build
-    rangePct: 0.1,                       // show result as a range of ±10 %
+    rangePct: 0.3,                       // show the result as a rough range of ±30 %
+    roundTo: 50,                         // round both ends of the range to CHF 50
   };
   let currentLegalKey = null;
 
@@ -1716,8 +1721,8 @@
       'footer-copy':         'Vivarium Atelier · Alle Rechte vorbehalten',
       /* ── Added: geckos, price calculator, quote form ── */
       'nav-geckos':          'Geckos',
-      'nav-prices':          'Preise',
-      'hero-btn-price':      'Preis berechnen',
+      'nav-prices':          'Konfigurator',
+      'hero-btn-price':      'Vivarium planen',
       'geckos-label':        'Eigene Nachzucht',
       'geckos-title':        'Geckos suchen ein <em>Zuhause</em>',
       'geckos-intro':        'Unsere Kronengeckos (<em>Correlophus ciliatus</em>) stammen aus eigener Hobbyzucht in Basel. Sie fressen selbständig Kronengecko-Brei und Insekten und werden nur persönlich übergeben.',
@@ -1728,7 +1733,7 @@
       'geckos-info-3':       'Tagsüber 22 bis 26&nbsp;°C, nachts 18 bis 22&nbsp;°C, nach dem Sprühen 60 bis 80&nbsp;% Luftfeuchtigkeit.',
       'geckos-info-4':       'Männchen nie zusammen halten.',
       'geckos-info-5':       'Übergabe nur persönlich in Basel, kein Versand. Mit Pflegeblatt und Futterprobe.',
-      'geckos-info-6':       'Auf Wunsch mit fertig eingerichtetem, bioaktivem Terrarium, siehe <a href="#preisrechner">Preisrechner</a>.',
+      'geckos-info-6':       'Auf Wunsch mit fertig eingerichtetem, bioaktivem Terrarium, siehe <a href="#preisrechner">Konfigurator</a>.',
       'gecko-kind':          'Kronengecko · mit Dalmatiner-Punkten',
       'gecko-age-one':       '{n} Monat',
       'gecko-age-many':      '{n} Monate',
@@ -1743,7 +1748,7 @@
       'gecko-reserved':      'Reserviert',
       'gecko-alt':           'Kronengecko {id}',
       'gecko-photo-missing': 'Foto folgt',
-      'calc-label':          'Preisrechner',
+      'calc-label':          'Konfigurator',
       'calc-animal-legend':  'Für welches Tier?',
       'calc-animal-crested': 'Kronen- oder Gargoylegecko',
       'calc-animal-crested-sub': 'Regenwald, klettert',
@@ -1754,7 +1759,7 @@
       'calc-animal-treefrog': 'Laubfrösche',
       'calc-animal-treefrog-sub': 'Regenwald, klettert',
       'calc-animal-chameleon': 'Chamäleon',
-      'calc-animal-chameleon-sub': 'Viel Luft und Licht',
+      'calc-animal-chameleon-sub': 'Viel Luft, Licht und Höhe',
       'calc-animal-leopard': 'Leopardgecko',
       'calc-animal-leopard-sub': 'Wüste, Bodenbewohner',
       'calc-animal-desertlizard': 'Bartagame und andere Wüstenechsen',
@@ -1763,7 +1768,7 @@
       'calc-animal-snake-sub': 'Z. B. Königspython, Kornnatter',
       'calc-animal-invert': 'Wirbellose',
       'calc-animal-invert-sub': 'Gottesanbeterin, Stabschrecke, Vogelspinne',
-      'calc-animal-amphibian': 'Molche, Krabben und Co.',
+      'calc-animal-amphibian': 'Krabben, Unken und Co.',
       'calc-animal-amphibian-sub': 'Mit Wasserteil',
       'calc-animal-plants': 'Nur Pflanzen',
       'calc-animal-plants-sub': 'Pflanzenvivarium ohne Tiere',
@@ -1773,12 +1778,12 @@
       'calc-hint-daygecko':  'Taggeckos brauchen viel Licht, hohe Luftfeuchtigkeit und Platz zum Klettern.',
       'calc-hint-dartfrog':  'Pfeilgiftfrösche leben am Boden und in Bromelien. Konstante Feuchtigkeit ist wichtig, darum mit Beregnung und Lüfter.',
       'calc-hint-treefrog':  'Laubfrösche brauchen Höhe, Kletteräste und grossblättrige Pflanzen.',
-      'calc-hint-chameleon': 'Chamäleons brauchen viel Luftbewegung. Je nach Art ist ein Gaze-Terrarium besser, das klären wir in der Beratung.',
+      'calc-hint-chameleon': 'Chamäleons brauchen viel Luftbewegung, starkes UVB-Licht und Höhe. Für grosse Arten wie das Jemenchamäleon ist ein Terrarium nach Mass mit Gazeflächen oft die bessere Wahl. Das klären wir in der Beratung.',
       'calc-hint-leopard':   'Leopardgeckos leben am Boden: lieber breit als hoch, mit Wärmeplatz und trockenem Boden.',
       'calc-hint-desertlizard': 'Bartagamen und andere grosse Wüstenechsen brauchen deutlich grössere Terrarien. Die Masse legen wir gemeinsam fest.',
-      'calc-hint-snake':     'Grösse und Einrichtung richten sich nach Art und Länge der Schlange.',
-      'calc-hint-invert':    'Für Gottesanbeterinnen, Stabschrecken, Vogelspinnen oder Asseln. Trockene Arten bauen wir als Wüstenterrarium.',
-      'calc-hint-amphibian': 'Für Molche, Krabben, Unken und andere Tiere, die Land und Wasser brauchen.',
+      'calc-hint-snake':     'Grösse und Einrichtung richten sich nach Art und Länge der Schlange. 90 × 45 × 60 cm passt für Jungtiere und kleine Arten, ausgewachsene Königspythons und Kornnattern brauchen meist ein grösseres Terrarium nach Mass.',
+      'calc-hint-invert':    'Für Gottesanbeterinnen, Stabschrecken, Vogelspinnen oder Asseln. Arten aus trockenen Gebieten bauen wir als Wüstenterrarium.',
+      'calc-hint-amphibian': 'Für Rotkrabben, Unken und andere Tiere, die Land und Wasser brauchen. Molche brauchen je nach Art deutlich mehr Wasser, dann bauen wir ein Aquaterrarium nach Mass.',
       'calc-hint-plants':    'Ein reines Pflanzenvivarium mit Moosen, Farnen, Orchideen und Bromelien.',
       'calc-hint-other':     'Beschreib kurz, für welches Tier das Vivarium ist. Wir melden uns mit einem Vorschlag.',
       'calc-other-label':    'Welches Tier?',
@@ -1793,8 +1798,6 @@
       'calc-size-custom':    'Sondermass',
       'calc-size-custom-sub':'Grösser oder in anderer Form',
       'calc-on-request':     'Preis nach Beratung',
-      'calc-on-request-short': 'nach Beratung',
-      'calc-by-size':        'Aufpreis je nach Grösse',
       'calc-bg-stone':       'Fels-Rückwand',
       'calc-bg-stone-sub':   'Modellierte Steinstruktur mit Vorsprüngen und Höhlen',
       'calc-bg-jungle':      'Dschungel-Rückwand mit Pflanztaschen',
@@ -1803,18 +1806,16 @@
       'calc-bg-half-sub':    '50 % Steinstruktur, 50 % Baumstamm mit Wurzeln',
       'calc-bg-cork':        'Kork-Rückwand',
       'calc-bg-cork-sub':    'Naturkork, griffig zum Klettern',
-      'calc-bg-stone-short': 'Fels-Rückwand',
-      'calc-bg-jungle-short':'Dschungel-Rückwand',
-      'calc-bg-half-short':  'Rückwand halb Fels, halb Baum',
-      'calc-bg-cork-short':  'Kork-Rückwand',
+      'calc-bg-stone-short': 'Fels',
+      'calc-bg-jungle-short':'Dschungel mit Pflanztaschen',
+      'calc-bg-half-short':  'halb Fels, halb Baum',
+      'calc-bg-cork-short':  'Kork',
       'calc-plant-bromeliad': 'Bromelien-Set',
       'calc-plant-bromeliad-sub': 'Mehr Bromelien als Rückzugsorte, ideal für Pfeilgiftfrösche',
       'calc-plant-desert':   'Wüstenpflanzen',
       'calc-plant-desert-sub': 'Sukkulenten und robuste Trockenpflanzen',
       'calc-plant-tillandsia': 'Tillandsien-Set',
       'calc-plant-tillandsia-sub': 'Zusätzliche Tillandsien auf Ästen und Steinen',
-      'calc-addon-fogger':   'Nebler',
-      'calc-addon-fogger-sub': 'Morgennebel für hohe Luftfeuchtigkeit',
       'calc-addon-fan':      'Lüfter',
       'calc-addon-fan-sub':  'Leise, gegen beschlagene Scheiben und Staunässe',
       'calc-addon-waterfall': 'Wasserfall mit Pumpe',
@@ -1824,61 +1825,68 @@
       'calc-addon-uvbstrong': 'Stärkere UVB-Beleuchtung',
       'calc-addon-uvbstrong-sub': 'T5-Röhre für Wüstentiere und Chamäleons',
       'calc-addon-cabinet':  'Unterschrank',
-      'calc-addon-cabinet-sub': 'Passender Schrank für Technik und Futter',
-      'calc-line-animal':    'Für: {name}',
-      'calc-sum-partial':    '{amount} plus Grundausbau',
-      'calc-title':          'Was kostet <em>dein Vivarium?</em>',
+      'calc-addon-cabinet-sub': 'Passender Exo-Terra-Schrank oder nach Mass',
+      'calc-title':          'Stell dein <em>Vivarium</em> zusammen',
       'calc-size-legend':    'Grösse des Terrariums',
       'calc-size-hint':      'Breite × Tiefe × Höhe',
-      'calc-from':           'ab {price}',
       'calc-recommended':    'Empfehlung',
       'calc-bg-legend':      'Rückwand',
       'calc-bg-foam':        'Schaumstoff-Rückwand',
       'calc-bg-foam-sub':    'Schneller und günstiger, hält in der Regel 3 bis 5 Jahre',
       'calc-bg-cement':      'Zement-Rückwand (Zoo-Qualität)',
       'calc-bg-cement-sub':  'Sehr robust, hält viele Jahre',
-      'calc-bg-foam-short':  'Schaumstoff-Rückwand',
-      'calc-bg-cement-short':'Zement-Rückwand',
-      'calc-included':       'inklusive',
+      'calc-bg-foam-short':  'Schaumstoff',
+      'calc-bg-cement-short':'Zement',
       'calc-plant-legend':   'Bepflanzung',
       'calc-plant-standard': 'Standard',
       'calc-plant-standard-sub': '5 Pflanzen',
       'calc-plant-lush':     'Üppig',
       'calc-plant-lush-sub': 'Zusätzliche Pflanzen, dichter bewachsen',
-      'calc-plant-newcal':   'Neukaledonien-Set',
-      'calc-plant-newcal-sub': 'Je nach Verfügbarkeit',
       'calc-addons-legend':  'Extras',
       'calc-addon-misting':  'Automatische Beregnungsanlage',
       'calc-addon-misting-sub': 'Sprüht nach Zeitplan',
-      'calc-addon-controller': 'Smart Controller',
-      'calc-addon-controller-sub': 'Zeitschaltungen, Sonnenauf- und -untergang, App',
+      'calc-addon-controller': 'Steuerung',
+      'calc-addon-controller-sub': 'Zeitschaltung und Thermostat für Licht, Wärme und Beregnung, auf Wunsch per App',
       'calc-delivery-legend':'Abholung oder Lieferung',
       'calc-pickup':         'Abholung in Basel',
       'calc-pickup-sub':     'Kostenlos',
       'calc-delivery':       'Lieferung',
-      'calc-delivery-sub':   '{base} bis {km} km, danach {per} pro km',
+      'calc-delivery-sub':   'Kosten je nach Distanz, inklusive Aufbau',
       'calc-km-label':       'Distanz ab Basel in km',
       'calc-gecko-legend':   'Gecko',
       'calc-optional':       '(optional)',
       'calc-gecko-check':    'Mit einem unserer Geckos',
       'calc-gecko-select':   'Gecko auswählen',
       'calc-summary-label':  'Deine Auswahl',
-      'calc-sum':            'Summe',
-      'calc-total-label':    'Richtpreis',
+      'calc-total-label':    'Grobe Schätzung',
       'calc-range':          '{low} bis {high}',
-      'calc-line-base':      'Grundausbau {size}, {bg}',
-      'calc-line-planting':  'Bepflanzung: {name}',
-      'calc-line-pickup':    'Abholung in Basel',
       'calc-line-delivery':  'Lieferung, {km} km',
-      'calc-line-delivery-upto': 'Lieferung, bis {km} km',
-      'calc-line-gecko':     'Gecko {id}',
-      'calc-line-discount':  'Rabatt Gecko mit Vivarium',
-      'calc-free':           'kostenlos',
-      'calc-note':           'Richtpreis inkl. Terrarium (Exo Terra oder gleichwertig), Rückwand, bioaktivem Bodengrund, Aufräumtrupp, 5 Pflanzen, Ästen, Verstecken sowie LED- und UVB-Beleuchtung. Die definitive Offerte folgt nach einer kostenlosen Beratung, dabei prüfen wir auch die Mindestmasse nach Tierschutzverordnung.',
+      'calc-note':           'Unverbindliche Schätzung inkl. Terrarium, Rückwand, bioaktivem Bodengrund, Aufräumtrupp, Pflanzen, Ästen, Verstecken sowie LED- und UVB-Beleuchtung. Den genauen Preis erfährst du nach einer kostenlosen Beratung. Dabei prüfen wir auch die Mindestmasse nach Tierschutzverordnung und ob es für dein Tier eine Bewilligung braucht.',
+      'calc-size-palu':      'Paludarien bauen wir in die Exo Terra Pro Paludarium-Becken mit wasserdichtem Unterteil und Ablauf. Mehr Wasser gibt es mit einem Becken nach Mass.',
+      'calc-tank-legend':    'Terrarium',
+      'calc-tank-new':       'Neues Terrarium',
+      'calc-tank-new-sub':   'Exo Terra oder gleichwertig, wird mitgeliefert',
+      'calc-tank-own':       'Mein bestehendes Terrarium einrichten',
+      'calc-tank-own-sub':   'Glasterrarium in gutem Zustand, mit Frontöffnung',
+      'calc-tank-new-short': 'neu',
+      'calc-tank-own-short': 'eigenes Terrarium',
+      'calc-plant-biotope':  'Biotop-Bepflanzung',
+      'calc-plant-biotope-sub': 'Pflanzen aus der Herkunftsregion des Tieres, je nach Verfügbarkeit',
+      'calc-addon-sides':    'Seitenwände mitgestaltet',
+      'calc-addon-sides-sub': 'Seitenwände im gleichen Stil wie die Rückwand',
+      'calc-k-animal':       'Tier',
+      'calc-k-habitat':      'Art',
+      'calc-k-size':         'Grösse',
+      'calc-k-tank':         'Terrarium',
+      'calc-k-bg':           'Rückwand',
+      'calc-k-plant':        'Bepflanzung',
+      'calc-k-addons':       'Extras',
+      'calc-k-delivery':     'Übergabe',
+      'calc-k-gecko':        'Gecko',
+      'calc-none':           'keine',
       'calc-btn':            'Offerte mit dieser Auswahl anfragen',
-      'cfg-heading':         'Auswahl aus dem Preisrechner',
-      'cfg-sum':             'Summe',
-      'cfg-range':           'Richtpreis',
+      'cfg-heading':         'Auswahl aus dem Konfigurator',
+      'cfg-range':           'Grobe Schätzung',
       'form-title':          'Anfrage senden',
       'form-sub':            'Erzähl uns von deinem Projekt. Die Beratung ist kostenlos und unverbindlich.',
       'form-name':           'Name',
@@ -1893,7 +1901,7 @@
       'form-topic-care':     'Pflege & Wartung',
       'form-topic-other':    'Anderes',
       'form-config':         'Konfiguration',
-      'form-config-help':    'Wird automatisch ausgefüllt, wenn du den Preisrechner oder eine Gecko-Anfrage nutzt.',
+      'form-config-help':    'Wird automatisch ausgefüllt, wenn du den Konfigurator oder eine Gecko-Anfrage nutzt.',
       'form-config-clear':   'Konfiguration entfernen',
       'form-message':        'Nachricht',
       'form-photo':          'Foto',
@@ -1987,8 +1995,8 @@
       'footer-copy':         'Vivarium Atelier · All rights reserved',
       /* ── Added: geckos, price calculator, quote form ── */
       'nav-geckos':          'Geckos',
-      'nav-prices':          'Prices',
-      'hero-btn-price':      'Estimate a price',
+      'nav-prices':          'Configurator',
+      'hero-btn-price':      'Plan your vivarium',
       'geckos-label':        'Bred in our atelier',
       'geckos-title':        'Geckos looking for a <em>new home</em>',
       'geckos-intro':        'Our crested geckos (<em>Correlophus ciliatus</em>) are bred in our own small hobby breeding in Basel. They eat crested gecko diet and insects on their own and are only handed over in person.',
@@ -1999,7 +2007,7 @@
       'geckos-info-3':       '22 to 26&nbsp;°C by day, 18 to 22&nbsp;°C at night, 60 to 80&nbsp;% humidity after misting.',
       'geckos-info-4':       'Never house males together.',
       'geckos-info-5':       'Handover in person in Basel only, no shipping. Includes a care sheet and a food sample.',
-      'geckos-info-6':       'Available with a ready-made bioactive vivarium, see the <a href="#preisrechner">price calculator</a>.',
+      'geckos-info-6':       'Available with a ready-made bioactive vivarium, see the <a href="#preisrechner">configurator</a>.',
       'gecko-kind':          'Crested gecko · with Dalmatian spots',
       'gecko-age-one':       '{n} month',
       'gecko-age-many':      '{n} months',
@@ -2014,7 +2022,7 @@
       'gecko-reserved':      'Reserved',
       'gecko-alt':           'Crested gecko {id}',
       'gecko-photo-missing': 'Photo coming soon',
-      'calc-label':          'Price calculator',
+      'calc-label':          'Configurator',
       'calc-animal-legend':  'Which animal is it for?',
       'calc-animal-crested': 'Crested or gargoyle gecko',
       'calc-animal-crested-sub': 'Rainforest, climber',
@@ -2025,7 +2033,7 @@
       'calc-animal-treefrog': 'Tree frogs',
       'calc-animal-treefrog-sub': 'Rainforest, climbers',
       'calc-animal-chameleon': 'Chameleon',
-      'calc-animal-chameleon-sub': 'Lots of air and light',
+      'calc-animal-chameleon-sub': 'Lots of air, light and height',
       'calc-animal-leopard': 'Leopard gecko',
       'calc-animal-leopard-sub': 'Desert, ground dweller',
       'calc-animal-desertlizard': 'Bearded dragon and other desert lizards',
@@ -2034,7 +2042,7 @@
       'calc-animal-snake-sub': 'E.g. ball python, corn snake',
       'calc-animal-invert': 'Invertebrates',
       'calc-animal-invert-sub': 'Mantis, stick insect, tarantula',
-      'calc-animal-amphibian': 'Newts, crabs and similar',
+      'calc-animal-amphibian': 'Crabs, toads and similar',
       'calc-animal-amphibian-sub': 'With a water section',
       'calc-animal-plants': 'Plants only',
       'calc-animal-plants-sub': 'Planted vivarium without animals',
@@ -2044,12 +2052,12 @@
       'calc-hint-daygecko':  'Day geckos need plenty of light, high humidity and room to climb.',
       'calc-hint-dartfrog':  'Dart frogs live on the ground and in bromeliads. Steady humidity matters, so misting and a fan are included.',
       'calc-hint-treefrog':  'Tree frogs need height, climbing branches and large-leaved plants.',
-      'calc-hint-chameleon': 'Chameleons need a lot of air movement. For some species a mesh enclosure is better; we will work that out together.',
+      'calc-hint-chameleon': 'Chameleons need a lot of air movement, strong UVB and height. For large species such as the veiled chameleon a made-to-measure enclosure with mesh panels is often the better choice. We will work that out together.',
       'calc-hint-leopard':   'Leopard geckos live on the ground: wide rather than tall, with a basking spot and dry substrate.',
       'calc-hint-desertlizard': 'Bearded dragons and other large desert lizards need much bigger enclosures. We will set the dimensions together.',
-      'calc-hint-snake':     'Size and layout depend on the species and length of the snake.',
-      'calc-hint-invert':    'For mantises, stick insects, tarantulas or isopods. Dry-climate species get a desert build.',
-      'calc-hint-amphibian': 'For newts, crabs, fire-bellied toads and other animals that need land and water.',
+      'calc-hint-snake':     'Size and layout depend on the species and length of the snake. 90 × 45 × 60 cm suits juveniles and small species; adult ball pythons and corn snakes usually need a larger, made-to-measure enclosure.',
+      'calc-hint-invert':    'For mantises, stick insects, tarantulas or isopods. Species from dry regions get a desert build.',
+      'calc-hint-amphibian': 'For vampire crabs, fire-bellied toads and other animals that need land and water. Depending on the species, newts need much more water; then we build a made-to-measure aqua-terrarium.',
       'calc-hint-plants':    'A purely planted vivarium with mosses, ferns, orchids and bromeliads.',
       'calc-hint-other':     'Tell us briefly which animal the vivarium is for. We will come back with a proposal.',
       'calc-other-label':    'Which animal?',
@@ -2064,8 +2072,6 @@
       'calc-size-custom':    'Custom size',
       'calc-size-custom-sub':'Larger or a different shape',
       'calc-on-request':     'Price after consultation',
-      'calc-on-request-short': 'after consultation',
-      'calc-by-size':        'Surcharge depends on size',
       'calc-bg-stone':       'Rock background',
       'calc-bg-stone-sub':   'Sculpted rock face with ledges and caves',
       'calc-bg-jungle':      'Jungle background with plant pockets',
@@ -2074,18 +2080,16 @@
       'calc-bg-half-sub':    '50 % rock face, 50 % tree trunk with roots',
       'calc-bg-cork':        'Cork background',
       'calc-bg-cork-sub':    'Natural cork, easy to climb',
-      'calc-bg-stone-short': 'rock background',
-      'calc-bg-jungle-short':'jungle background',
-      'calc-bg-half-short':  'half rock, half tree background',
-      'calc-bg-cork-short':  'cork background',
+      'calc-bg-stone-short': 'Rock',
+      'calc-bg-jungle-short':'Jungle with plant pockets',
+      'calc-bg-half-short':  'Half rock, half tree',
+      'calc-bg-cork-short':  'Cork',
       'calc-plant-bromeliad': 'Bromeliad set',
       'calc-plant-bromeliad-sub': 'Extra bromeliads as hiding spots, ideal for dart frogs',
       'calc-plant-desert':   'Desert plants',
       'calc-plant-desert-sub': 'Succulents and hardy dry-climate plants',
       'calc-plant-tillandsia': 'Tillandsia set',
       'calc-plant-tillandsia-sub': 'Extra air plants on branches and rocks',
-      'calc-addon-fogger':   'Fogger',
-      'calc-addon-fogger-sub': 'Morning mist for high humidity',
       'calc-addon-fan':      'Fan',
       'calc-addon-fan-sub':  'Quiet, against fogged glass and stagnant air',
       'calc-addon-waterfall': 'Waterfall with pump',
@@ -2095,61 +2099,68 @@
       'calc-addon-uvbstrong': 'Stronger UVB lighting',
       'calc-addon-uvbstrong-sub': 'T5 tube for desert species and chameleons',
       'calc-addon-cabinet':  'Cabinet',
-      'calc-addon-cabinet-sub': 'Matching stand for equipment and food',
-      'calc-line-animal':    'For: {name}',
-      'calc-sum-partial':    '{amount} plus base build',
-      'calc-title':          'What does <em>your vivarium</em> cost?',
+      'calc-addon-cabinet-sub': 'Matching Exo Terra cabinet or made to measure',
+      'calc-title':          'Put together <em>your vivarium</em>',
       'calc-size-legend':    'Tank size',
       'calc-size-hint':      'Width × depth × height',
-      'calc-from':           'from {price}',
       'calc-recommended':    'Recommended',
       'calc-bg-legend':      'Background',
       'calc-bg-foam':        'Spray-foam background',
       'calc-bg-foam-sub':    'Faster and cheaper, usually lasts 3 to 5 years',
       'calc-bg-cement':      'Zoo-grade cement background',
       'calc-bg-cement-sub':  'Very durable, lasts many years',
-      'calc-bg-foam-short':  'spray-foam background',
-      'calc-bg-cement-short':'cement background',
-      'calc-included':       'included',
+      'calc-bg-foam-short':  'Spray foam',
+      'calc-bg-cement-short':'Cement',
       'calc-plant-legend':   'Planting',
       'calc-plant-standard': 'Standard',
       'calc-plant-standard-sub': '5 plants',
       'calc-plant-lush':     'Lush',
       'calc-plant-lush-sub': 'Extra plants, denser growth',
-      'calc-plant-newcal':   'New Caledonia set',
-      'calc-plant-newcal-sub': 'Subject to availability',
       'calc-addons-legend':  'Add-ons',
       'calc-addon-misting':  'Automatic misting system',
       'calc-addon-misting-sub': 'Mists on a schedule',
-      'calc-addon-controller': 'Smart controller',
-      'calc-addon-controller-sub': 'Timers, sunrise and sunset, app',
+      'calc-addon-controller': 'Controller',
+      'calc-addon-controller-sub': 'Timers and thermostat for light, heat and misting, app control on request',
       'calc-delivery-legend':'Pickup or delivery',
       'calc-pickup':         'Pickup in Basel',
       'calc-pickup-sub':     'Free',
       'calc-delivery':       'Delivery',
-      'calc-delivery-sub':   '{base} up to {km} km, then {per} per km',
+      'calc-delivery-sub':   'Cost depends on distance, set-up included',
       'calc-km-label':       'Distance from Basel in km',
       'calc-gecko-legend':   'Gecko',
       'calc-optional':       '(optional)',
       'calc-gecko-check':    'With one of our geckos',
       'calc-gecko-select':   'Choose a gecko',
       'calc-summary-label':  'Your selection',
-      'calc-sum':            'Total',
-      'calc-total-label':    'Guide price',
+      'calc-total-label':    'Rough estimate',
       'calc-range':          '{low} to {high}',
-      'calc-line-base':      'Base build {size}, {bg}',
-      'calc-line-planting':  'Planting: {name}',
-      'calc-line-pickup':    'Pickup in Basel',
       'calc-line-delivery':  'Delivery, {km} km',
-      'calc-line-delivery-upto': 'Delivery, up to {km} km',
-      'calc-line-gecko':     'Gecko {id}',
-      'calc-line-discount':  'Discount, gecko with vivarium',
-      'calc-free':           'free',
-      'calc-note':           'Guide price including the tank (Exo Terra or equivalent), background, bioactive substrate, clean-up crew, 5 plants, branches, hides and LED and UVB lighting. The final quote follows a free consultation, where we also check the minimum sizes set by Swiss animal welfare law.',
+      'calc-note':           'A non-binding estimate including the tank, background, bioactive substrate, clean-up crew, plants, branches, hides and LED and UVB lighting. You get the exact price after a free consultation, where we also check the minimum sizes under Swiss animal welfare law and whether your animal needs a permit.',
+      'calc-size-palu':      'We build paludariums in Exo Terra Pro Paludarium tanks, which have a watertight lower section and a drain. For more water we use a made-to-measure tank.',
+      'calc-tank-legend':    'Tank',
+      'calc-tank-new':       'New tank',
+      'calc-tank-new-sub':   'Exo Terra or equivalent, supplied by us',
+      'calc-tank-own':       'Fit out my existing tank',
+      'calc-tank-own-sub':   'Glass tank in good condition, with front opening',
+      'calc-tank-new-short': 'new',
+      'calc-tank-own-short': 'own tank',
+      'calc-plant-biotope':  'Biotope planting',
+      'calc-plant-biotope-sub': 'Plants from the animal’s home region, as available',
+      'calc-addon-sides':    'Decorated side walls',
+      'calc-addon-sides-sub': 'Side walls in the same style as the background',
+      'calc-k-animal':       'Animal',
+      'calc-k-habitat':      'Type',
+      'calc-k-size':         'Size',
+      'calc-k-tank':         'Tank',
+      'calc-k-bg':           'Background',
+      'calc-k-plant':        'Planting',
+      'calc-k-addons':       'Add-ons',
+      'calc-k-delivery':     'Handover',
+      'calc-k-gecko':        'Gecko',
+      'calc-none':           'none',
       'calc-btn':            'Request a quote with this selection',
-      'cfg-heading':         'Selection from the price calculator',
-      'cfg-sum':             'Total',
-      'cfg-range':           'Guide price',
+      'cfg-heading':         'Selection from the configurator',
+      'cfg-range':           'Rough estimate',
       'form-title':          'Send an enquiry',
       'form-sub':            'Tell us about your project. The consultation is free and without obligation.',
       'form-name':           'Name',
@@ -2164,7 +2175,7 @@
       'form-topic-care':     'Care & maintenance',
       'form-topic-other':    'Other',
       'form-config':         'Configuration',
-      'form-config-help':    'Filled in automatically when you use the price calculator or enquire about a gecko.',
+      'form-config-help':    'Filled in automatically when you use the configurator or enquire about a gecko.',
       'form-config-clear':   'Remove configuration',
       'form-message':        'Message',
       'form-photo':          'Photo',
@@ -2226,7 +2237,7 @@
           <h3>2. Hosting und Server-Logs</h3>
           <p>Diese Website wird bei Netlify, Inc. (San Francisco, USA) gehostet. Beim Aufruf der Website verarbeitet Netlify technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browsertyp. Diese Daten dienen dem sicheren und stabilen Betrieb der Website und werden nicht zur Erstellung von Profilen verwendet.</p>
           <h3>3. Anfrageformular</h3>
-          <p>Wenn Sie das Anfrageformular nutzen, bearbeiten wir die Angaben, die Sie dort machen: Name, E-Mail-Adresse, Telefonnummer (freiwillig), PLZ und Ort, Ihr Anliegen, Ihre Nachricht, Ihre Auswahl aus dem Preisrechner und ein allenfalls hochgeladenes Foto. Wir verwenden diese Daten ausschliesslich, um Ihre Anfrage zu beantworten und eine Offerte zu erstellen.</p>
+          <p>Wenn Sie das Anfrageformular nutzen, bearbeiten wir die Angaben, die Sie dort machen: Name, E-Mail-Adresse, Telefonnummer (freiwillig), PLZ und Ort, Ihr Anliegen, Ihre Nachricht, Ihre Auswahl aus dem Konfigurator und ein allenfalls hochgeladenes Foto. Wir verwenden diese Daten ausschliesslich, um Ihre Anfrage zu beantworten und eine Offerte zu erstellen.</p>
           <ul>
             <li><strong style="color:var(--white);font-weight:500;">Speicherung:</strong> Die Formulardaten und Fotos werden bei Netlify (Netlify Forms) gespeichert.</li>
             <li><strong style="color:var(--white);font-weight:500;">Spamschutz:</strong> Netlify prüft jede Einsendung automatisch mit dem Dienst Akismet (Automattic Inc., USA) auf Spam.</li>
@@ -2288,7 +2299,7 @@
           <h3>2. Hosting and server logs</h3>
           <p>This website is hosted by Netlify, Inc. (San Francisco, USA). When you visit the site, Netlify processes technically necessary data such as your IP address, date and time, the page requested and your browser type. This data is used to run the website securely and reliably and is not used to build profiles.</p>
           <h3>3. Enquiry form</h3>
-          <p>When you use the enquiry form, we process the details you enter: name, email address, phone number (optional), postcode and town, your topic, your message, your selection from the price calculator and any photo you upload. We use this data only to answer your enquiry and prepare a quote.</p>
+          <p>When you use the enquiry form, we process the details you enter: name, email address, phone number (optional), postcode and town, your topic, your message, your selection from the configurator and any photo you upload. We use this data only to answer your enquiry and prepare a quote.</p>
           <ul>
             <li><strong style="color:var(--white);font-weight:500;">Storage:</strong> Form data and photos are stored by Netlify (Netlify Forms).</li>
             <li><strong style="color:var(--white);font-weight:500;">Spam protection:</strong> Netlify automatically checks every submission for spam using Akismet (Automattic Inc., USA).</li>
@@ -2402,6 +2413,7 @@
     bg: PRICING.animals[0].bg,
     planting: PRICING.animals[0].planting,
     addons: PRICING.animals[0].addons.slice(),
+    tank: 'new',
     delivery: 'pickup',
     km: '',
     withGecko: false,
@@ -2418,8 +2430,10 @@
     if (!plants.some(p => p.key === st.planting)) st.planting = plants[0].key;
     const addons = forHabitat(PRICING.addons, st.habitat).map(a => a.key);
     st.addons = st.addons.filter(k => addons.includes(k));
-    if (!byKey(PRICING.sizes, st.size)) st.size = PRICING.sizes[0].key;
-    if (!byKey(PRICING.backgrounds, st.bg)) st.bg = PRICING.backgrounds[0].key;
+    const sizes = forHabitat(PRICING.sizes, st.habitat);
+    if (!sizes.some(x => x.key === st.size)) st.size = (sizes.find(x => x.key === '60x45x90') || sizes[0]).key;
+    const bgs = forHabitat(PRICING.backgrounds, st.habitat);
+    if (!bgs.some(x => x.key === st.bg)) st.bg = bgs.find(x => x.key === 'stone') ? 'stone' : bgs[0].key;
   }
   function applyAnimalDefaults() {
     const a = byKey(PRICING.animals, calcState.animal);
@@ -2435,13 +2449,12 @@
         <span class="calc-opt-text">
           <span class="calc-opt-title">${esc(title)}</span>
           ${sub ? `<span class="calc-opt-sub">${esc(sub)}</span>` : ''}
-          ${price ? `<span class="calc-opt-price"${extra && extra.priceId ? ` id="${extra.priceId}"` : ''}>${esc(price)}</span>` : ''}
+          ${price ? `<span class="calc-opt-price">${esc(price)}</span>` : ''}
           ${extra && extra.badge ? `<span class="calc-badge">${esc(extra.badge)}</span>` : ''}
         </span>
       </label>`;
   }
-  function plusPrice(p) { return p > 0 ? '+' + chf(p) : tr('calc-included'); }
-  function sizeLabel(size) { return size.custom ? tr('calc-size-custom') : size.label; }
+    function sizeLabel(size) { return size.custom ? tr('calc-size-custom') : size.label; }
   function animalName(st) {
     if (st.animal === 'other') return st.other.trim() || tr('calc-animal-other');
     return tr('calc-animal-' + st.animal);
@@ -2475,38 +2488,45 @@
         <legend class="calc-legend">${esc(tr('calc-habitat-legend'))}</legend>
         <div class="calc-opts">
           ${PRICING.habitats.map(h => calcOption('radio', 'calc-habitat', h.key, st.habitat === h.key,
-            tr('calc-habitat-' + h.key), tr('calc-habitat-' + h.key + '-sub'), plusPrice(h.price))).join('')}
+            tr('calc-habitat-' + h.key), tr('calc-habitat-' + h.key + '-sub'), '')).join('')}
         </div>
       </fieldset>
       <fieldset class="calc-fieldset">
         <legend class="calc-legend">${esc(tr('calc-size-legend'))}</legend>
         <p class="calc-hint">${esc(tr('calc-size-hint'))}</p>
         <div class="calc-opts calc-opts-compact">
-          ${PRICING.sizes.map(s => calcOption('radio', 'calc-size', s.key, st.size === s.key, sizeLabel(s),
-            s.custom ? tr('calc-size-custom-sub') : '',
-            s.custom ? tr('calc-on-request') : tr('calc-from', { price: chf(Math.min(s.foam, s.cement)) }),
+          ${forHabitat(PRICING.sizes, st.habitat).map(s => calcOption('radio', 'calc-size', s.key, st.size === s.key, sizeLabel(s),
+            s.custom ? tr('calc-size-custom-sub') : '', '',
             { badge: animal.size === s.key ? tr('calc-recommended') : '' })).join('')}
+        </div>
+        ${st.habitat === 'paludarium' ? `<p class="calc-hint calc-hint-after">${esc(tr('calc-size-palu'))}</p>` : ''}
+      </fieldset>
+      <fieldset class="calc-fieldset">
+        <legend class="calc-legend">${esc(tr('calc-tank-legend'))}</legend>
+        <div class="calc-opts">
+          ${['new', 'own'].map(k => calcOption('radio', 'calc-tank', k, st.tank === k,
+            tr('calc-tank-' + k), tr('calc-tank-' + k + '-sub'), '')).join('')}
         </div>
       </fieldset>
       <fieldset class="calc-fieldset">
         <legend class="calc-legend">${esc(tr('calc-bg-legend'))}</legend>
         <div class="calc-opts">
-          ${PRICING.backgrounds.map(b => calcOption('radio', 'calc-bg', b.key, st.bg === b.key,
-            tr('calc-bg-' + b.key), tr('calc-bg-' + b.key + '-sub'), ' ', { priceId: 'calcBgPrice-' + b.key })).join('')}
+          ${forHabitat(PRICING.backgrounds, st.habitat).map(b => calcOption('radio', 'calc-bg', b.key, st.bg === b.key,
+            tr('calc-bg-' + b.key), tr('calc-bg-' + b.key + '-sub'), '')).join('')}
         </div>
       </fieldset>
       <fieldset class="calc-fieldset">
         <legend class="calc-legend">${esc(tr('calc-plant-legend'))}</legend>
         <div class="calc-opts">
           ${forHabitat(PRICING.planting, st.habitat).map(p => calcOption('radio', 'calc-planting', p.key, st.planting === p.key,
-            tr('calc-plant-' + p.key), tr('calc-plant-' + p.key + '-sub'), plusPrice(p.price))).join('')}
+            tr('calc-plant-' + p.key), tr('calc-plant-' + p.key + '-sub'), '')).join('')}
         </div>
       </fieldset>
       <fieldset class="calc-fieldset">
         <legend class="calc-legend">${esc(tr('calc-addons-legend'))} <span class="opt">${esc(tr('calc-optional'))}</span></legend>
         <div class="calc-opts">
           ${forHabitat(PRICING.addons, st.habitat).map(a => calcOption('checkbox', 'calc-addon', a.key, st.addons.includes(a.key),
-            tr('calc-addon-' + a.key), tr('calc-addon-' + a.key + '-sub'), plusPrice(a.price))).join('')}
+            tr('calc-addon-' + a.key), tr('calc-addon-' + a.key + '-sub'), '')).join('')}
         </div>
       </fieldset>
       <fieldset class="calc-fieldset">
@@ -2514,7 +2534,7 @@
         <div class="calc-opts">
           ${calcOption('radio', 'calc-delivery', 'pickup', st.delivery === 'pickup', tr('calc-pickup'), tr('calc-pickup-sub'), '')}
           ${calcOption('radio', 'calc-delivery', 'delivery', st.delivery === 'delivery', tr('calc-delivery'),
-            tr('calc-delivery-sub', { base: chf(d.base), km: d.baseKm, per: chf(d.perKmAbove) }), '')}
+            tr('calc-delivery-sub'), '')}
         </div>
         <div class="calc-inline" id="calcKmRow"${st.delivery === 'delivery' ? '' : ' hidden'}>
           <label for="calcKm">${esc(tr('calc-km-label'))}</label>
@@ -2532,7 +2552,7 @@
         <div class="calc-inline">
           <label for="calcGecko">${esc(tr('calc-gecko-select'))}</label>
           <select class="field-input" id="calcGecko" name="calc-gecko"${st.withGecko ? '' : ' disabled'}>
-            ${geckos.map(g => `<option value="${esc(g.id)}"${g.id === st.geckoId ? ' selected' : ''}>${esc(g.id + ' · ' + chf(g.price))}</option>`).join('')}
+            ${geckos.map(g => `<option value="${esc(g.id)}"${g.id === st.geckoId ? ' selected' : ''}>${esc(g.id)}</option>`).join('')}
           </select>
         </div>
       </fieldset>`;
@@ -2554,6 +2574,7 @@
     }
     calcState.habitat = val('calc-habitat') || calcState.habitat;
     calcState.size = val('calc-size') || calcState.size;
+    calcState.tank = val('calc-tank') || calcState.tank;
     calcState.bg = val('calc-bg') || calcState.bg;
     calcState.planting = val('calc-planting') || calcState.planting;
     calcState.addons = [...f.querySelectorAll('input[name="calc-addon"]:checked')].map(i => i.value);
@@ -2578,74 +2599,57 @@
     return d.base + Math.max(0, (km || 0) - d.baseKm) * d.perKmAbove;
   }
 
-  /* Returns the itemised lines and the total for the current selection */
+  /* Works out the total internally. Visitors only see the chosen options and a rough range. */
   function calcQuote() {
     const st = calcState;
     const size = byKey(PRICING.sizes, st.size) || PRICING.sizes[0];
     const bg = byKey(PRICING.backgrounds, st.bg) || PRICING.backgrounds[0];
     const habitat = byKey(PRICING.habitats, st.habitat) || PRICING.habitats[0];
-    const onRequest = !!size.custom;
-    const lines = [];
-    lines.push({ label: tr('calc-line-animal', { name: animalName(st) }), info: true });
-    lines.push({
-      label: tr('calc-line-base', { size: sizeLabel(size), bg: tr('calc-bg-' + bg.key + '-short') }),
-      amount: onRequest ? 0 : size[bg.base] + bg.add,
-      text: onRequest ? tr('calc-on-request-short') : null,
-    });
-    lines.push({ label: tr('calc-habitat-' + habitat.key), amount: habitat.price, zero: tr('calc-included') });
     const plant = byKey(PRICING.planting, st.planting) || PRICING.planting[0];
-    lines.push({ label: tr('calc-line-planting', { name: tr('calc-plant-' + plant.key) }), amount: plant.price, zero: tr('calc-included') });
-    forHabitat(PRICING.addons, st.habitat).filter(a => st.addons.includes(a.key)).forEach(a => {
-      lines.push({ label: tr('calc-addon-' + a.key), amount: a.price });
-    });
-    if (st.delivery === 'delivery') {
-      const km = deliveryKm();
-      lines.push({
-        label: km === null ? tr('calc-line-delivery-upto', { km: PRICING.delivery.baseKm }) : tr('calc-line-delivery', { km }),
-        amount: deliveryFee(km),
-      });
-    } else {
-      lines.push({ label: tr('calc-line-pickup'), amount: PRICING.delivery.pickup, zero: tr('calc-free') });
-    }
+    const addons = forHabitat(PRICING.addons, st.habitat).filter(a => st.addons.includes(a.key));
+    const onRequest = !!size.custom;
+    const km = deliveryKm();
     const gecko = st.withGecko ? GECKOS.find(g => g.id === st.geckoId && g.status === 'available') : null;
-    if (gecko) {
-      lines.push({ label: tr('calc-line-gecko', { id: gecko.id }), amount: gecko.price });
-      if (PRICING.geckoBundleDiscount > 0) lines.push({ label: tr('calc-line-discount'), amount: -PRICING.geckoBundleDiscount });
+
+    let total = 0;
+    if (!onRequest) {
+      total += size[bg.base] + bg.add + habitat.price + plant.price;
+      total += addons.reduce((sum, a) => sum + a.price, 0);
+      if (st.tank === 'own') total -= size.tank;
+      total += st.delivery === 'delivery' ? deliveryFee(km) : PRICING.delivery.pickup;
+      if (gecko) total += gecko.price - (PRICING.geckoBundleDiscount || 0);
     }
-    const total = lines.reduce((sum, l) => sum + (l.info ? 0 : l.amount), 0);
+
+    const lines = [
+      [tr('calc-k-animal'), animalName(st)],
+      [tr('calc-k-habitat'), tr('calc-habitat-' + habitat.key)],
+      [tr('calc-k-size'), sizeLabel(size)],
+      [tr('calc-k-tank'), tr('calc-tank-' + st.tank + '-short')],
+      [tr('calc-k-bg'), tr('calc-bg-' + bg.key + '-short')],
+      [tr('calc-k-plant'), tr('calc-plant-' + plant.key)],
+      [tr('calc-k-addons'), addons.length ? addons.map(a => tr('calc-addon-' + a.key)).join(', ') : tr('calc-none')],
+      [tr('calc-k-delivery'), st.delivery === 'delivery'
+        ? (km === null ? tr('calc-delivery') : tr('calc-line-delivery', { km })) : tr('calc-pickup')],
+    ];
+    if (gecko) lines.push([tr('calc-k-gecko'), gecko.id]);
+
+    const r = PRICING.roundTo || 50;
     return {
       size, bg, habitat, gecko, lines, total, onRequest,
-      low: round5(total * (1 - PRICING.rangePct)),
-      high: round5(total * (1 + PRICING.rangePct)),
+      low: Math.round(total * (1 - PRICING.rangePct) / r) * r,
+      high: Math.round(total * (1 + PRICING.rangePct) / r) * r,
     };
   }
-  function lineAmount(l) {
-    if (l.info) return '';
-    if (l.text) return l.text;
-    return l.amount === 0 && l.zero ? l.zero : chf(l.amount);
-  }
-  function sumText(q) { return q.onRequest ? tr('calc-sum-partial', { amount: chf(q.total) }) : chf(q.total); }
   function rangeText(q) { return q.onRequest ? tr('calc-on-request') : tr('calc-range', { low: chf(q.low), high: fmtNum(q.high) }); }
 
   function updateCalc() {
     if (!document.getElementById('calcLines')) return;
     const q = calcQuote();
     document.getElementById('calcLines').innerHTML = q.lines
-      .map(l => `<li${l.info ? ' class="is-info"' : ''}><span>${esc(l.label)}</span><span>${esc(lineAmount(l))}</span></li>`).join('');
-    document.getElementById('calcSum').textContent = sumText(q);
+      .map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join('');
     const range = document.getElementById('calcRange');
     const text = rangeText(q);
     if (range.textContent !== text) range.textContent = text;
-    /* Background prices depend on the chosen size */
-    PRICING.backgrounds.forEach(b => {
-      const el = document.getElementById('calcBgPrice-' + b.key);
-      if (!el) return;
-      if (q.size.custom) {
-        el.textContent = b.add || b.base === 'cement' ? tr('calc-by-size') : tr('calc-included');
-      } else {
-        el.textContent = plusPrice(q.size[b.base] + b.add - q.size.foam);
-      }
-    });
     const hint = document.getElementById('calcAnimalHint');
     if (hint) hint.textContent = tr('calc-hint-' + calcState.animal);
     const otherRow = document.getElementById('calcOtherRow');
@@ -2655,8 +2659,8 @@
   function calcConfigText() {
     const q = calcQuote();
     return [tr('cfg-heading') + ':']
-      .concat(q.lines.map(l => '• ' + l.label + (l.info ? '' : ' (' + lineAmount(l) + ')')))
-      .concat([tr('cfg-sum') + ': ' + sumText(q), tr('cfg-range') + ': ' + rangeText(q)])
+      .concat(q.lines.map(([k, v]) => '• ' + k + ': ' + v))
+      .concat([tr('cfg-range') + ': ' + rangeText(q)])
       .join('\n');
   }
   /* German summary for the e-mail subject and the "tier" form field (the owner reads German) */
