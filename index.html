@@ -138,10 +138,9 @@
   .mobile-nav .lang-sep { font-size: 16px; color: var(--text-secondary); opacity: 0.35; user-select: none; }
 
   /* ════════════════════ HERO ════════════════════ */
-  /* Hero and build-up: the tank is pinned while you scroll, comes apart part by part
-     and goes back together. Layer positions are in units of the 864 x 1152 render. */
-  .xv { position: relative; height: 360vh; background: var(--black); }
-  .xv-anchor { position: absolute; left: 0; top: 115vh; width: 1px; height: 1px; }
+  /* Hero: the tank is pinned while you scroll, comes apart in one movement with every part
+     labelled, then goes back together. Layer positions are in units of the 864 x 1152 render. */
+  .xv { position: relative; height: 240vh; background: var(--black); }
   .xv-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .xv-wrap {
     position: absolute; left: 0; right: 0; top: 68px; bottom: 0; overflow: hidden; contain: strict;
@@ -152,7 +151,18 @@
   .xv-wrap::after { bottom: 0; background: linear-gradient(transparent, #000); }
   .xv-stage { position: absolute; left: 0; top: 0; width: 864px; height: 1152px; transform-origin: 0 0; will-change: transform; }
   .xv-photo { position: absolute; max-width: none; z-index: 5; will-change: opacity; }
-  .xv-l { position: absolute; max-width: none; will-change: transform, opacity; transition: opacity .35s; }
+  .xv-l { position: absolute; max-width: none; will-change: transform; }
+
+  /* Part labels, placed on screen by the script: a dot on the part, a thin line, the name */
+  .xv-labs { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; visibility: hidden; }
+  .xv-lab { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+  .xv-lab i { position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 3px rgba(0,0,0,.45); }
+  .xv-lab b { position: absolute; top: -.5px; left: 0; width: 100px; height: 1px; background: rgba(240,237,229,.5); transform-origin: 0 0; }
+  .xv-lab.l b { left: auto; right: 0; transform-origin: 100% 0; }
+  .xv-lab span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12.5px; font-style: italic; color: var(--text-primary); line-height: 1.3; }
+  /* Narrow screens: no room beside the tank, so the names sit on it as small tags */
+  .xv-wrap:not(.lab-out) .xv-lab i, .xv-wrap:not(.lab-out) .xv-lab b { display: none; }
+  .xv-wrap:not(.lab-out) .xv-lab span { font-style: normal; font-size: 11px; background: rgba(0,0,0,.66); border-radius: 3px; padding: 2px 6px; }
 
   .xv-intro { position: absolute; left: 0; right: 0; bottom: 30px; padding: 0 24px; z-index: 3; will-change: opacity, transform; }
   .xv-intro::before {
@@ -167,64 +177,48 @@
     .xv-hint { margin-top: 14px; }
   }
 
-  .xv-svc, .xv-cap { position: absolute; left: 0; right: 0; padding: 0 20px; z-index: 3; opacity: 0; transition: opacity .35s; pointer-events: none; }
-  .xv-svc { top: 68px; padding-top: 14px; padding-bottom: 26px; min-height: 178px; background: linear-gradient(#000 72%, transparent); }
-  .xv-cap { bottom: 22px; padding-top: 26px; min-height: 112px; background: linear-gradient(to top, #000 74%, transparent);
-            display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; align-content: start; align-items: baseline; }
-  .xv.svc-on .xv-svc, .xv.cap-on .xv-cap { opacity: 1; pointer-events: auto; }
-  .xv-swap { animation: xvIn .4s var(--ease); }
-  @keyframes xvIn { from { opacity: 0; transform: translateY(6px); } }
-  .xv-svc-n { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
-  .xv-svc-t { font-family: var(--font-display); font-size: 24px; font-weight: 300; color: var(--white); letter-spacing: -0.02em; line-height: 1.1; }
-  .xv-svc-d { font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); margin-top: 6px; max-width: 44ch; }
-  .xv .xv-svc-cta { margin-top: 14px; display: none; }
-  .xv.svc-last .xv-svc-cta { display: inline-flex; }
-  .xv-num { font-size: 12px; color: var(--bright-green); font-variant-numeric: tabular-nums; grid-row: span 2; }
-  .xv-cap b { font-weight: 500; font-size: 17px; color: var(--white); }
-  .xv-cap small { font-size: 13.5px; line-height: 1.45; color: var(--text-secondary); }
+  /* Text while the tank is apart, and once it is back together */
+  .xv-txt { position: absolute; left: 0; right: 0; top: 68px; padding: 16px 20px 24px; z-index: 3; opacity: 0; visibility: hidden;
+            background: linear-gradient(#000 74%, transparent); will-change: opacity, transform; }
+  .xv-txt-l { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+  .xv-txt-t { font-family: var(--font-display); font-size: 26px; font-weight: 300; color: var(--white); letter-spacing: -0.02em; line-height: 1.1; }
+  .xv-txt-d { font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); margin-top: 8px; max-width: 44ch; }
+  .xv .xv-txt .btn-link { margin-top: 14px; }
   .xv-skip {
-    position: absolute; top: 80px; right: 16px; z-index: 5;
+    position: absolute; top: 80px; right: 16px; z-index: 8;
     font-family: var(--font-ui); font-size: 12px; color: var(--text-primary);
     background: rgba(0,0,0,.55); border: 1px solid var(--border-mid); border-radius: 2px;
     padding: 6px 11px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s, border-color .2s;
   }
   .xv-skip:hover { border-color: rgba(255,255,255,.3); }
   .xv.skip-on .xv-skip { opacity: 1; visibility: visible; }
+  .xv-ai { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 8; text-align: center; font-size: 10.5px; color: var(--text-dim); padding: 0 12px; }
   @media (max-width: 899px) {
     .xv-skip { top: auto; bottom: 8px; right: 14px; }
     .xv .xv-ai { left: 20px; right: 196px; bottom: 9px; text-align: left; padding: 0; line-height: 1.35; }
-    .xv-cap { bottom: 46px; }
     .xv-intro { bottom: 52px; }
+    #xvMid .xv-txt-d { display: none; }     /* more room for the labelled parts */
   }
-  .xv-ai { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 4; text-align: center; font-size: 10.5px; color: var(--text-dim); padding: 0 12px; }
-
-  /* Services as plain text: visually hidden unless motion is reduced */
-  .xv-static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .xv-static-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
-
   @media (min-width: 900px) {
-    .xv-wrap { left: 46%; right: 48px; top: 92px; bottom: 28px; }
+    .xv-wrap { left: 40%; right: 48px; top: 92px; bottom: 28px; }
     .xv-intro { left: 72px; right: auto; width: 40%; max-width: 600px; top: 50%; bottom: auto; padding: 0; translate: 0 -50%; }
     .xv-intro::before { display: none; }
     .xv-intro .hero-title { font-size: clamp(56px, 6.4vw, 104px); }
-    .xv-svc, .xv-cap { left: 72px; right: auto; width: 36%; max-width: 480px; padding: 0; background: none; min-height: 0; }
-    .xv-svc { top: auto; bottom: 53%; }
-    .xv-cap { top: 53%; bottom: auto; padding-top: 28px; border-top: 1px solid var(--border-mid); }
-    .xv-svc-t { font-size: clamp(30px, 3.2vw, 44px); }
-    .xv-svc-d { font-size: 15px; margin-top: 12px; }
-    .xv-cap b { font-size: 20px; }
-    .xv-cap small { font-size: 15px; }
-    .xv-ai { left: 46%; right: 48px; bottom: 8px; text-align: right; padding: 0; }
+    .xv-txt { left: 72px; right: auto; width: 30%; max-width: 440px; top: 50%; padding: 0; translate: 0 -50%; background: none; }
+    .xv-txt-l { margin-bottom: 14px; }
+    .xv-txt-t { font-size: clamp(34px, 3.6vw, 52px); }
+    .xv-txt-d { font-size: 15px; margin-top: 16px; }
+    .xv .xv-txt .btn-link { margin-top: 24px; }
+    .xv-ai { left: 40%; right: 48px; bottom: 8px; text-align: right; padding: 0; }
     .xv-skip { top: auto; right: auto; left: 72px; bottom: 28px; }
   }
   @media (min-width: 900px) and (max-width: 1100px) {
-    .xv-intro, .xv-svc, .xv-cap, .xv-skip { left: 40px; }
+    .xv-intro, .xv-txt, .xv-skip { left: 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .xv { height: auto; }
     .xv-pin { position: relative; }
-    .xv-svc, .xv-cap, .xv-skip { display: none; }
-    .xv-static { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: 72px 24px; }
+    .xv-txt, .xv-skip, .xv-labs { display: none; }
   }
   .hero-eyebrow {
     font-size: 12px; font-weight: 400; color: rgba(240,237,229,0.72);
@@ -363,7 +357,14 @@
   }
   .section-title em { font-style: normal; color: var(--bright-green); }
 
-  /* ════════════════════ SERVICES (plain-text copy in the hero) ════════════════════ */
+  /* ════════════════════ SERVICES (under the statement) ════════════════════ */
+  .svc { max-width: 1200px; margin: 72px auto 0; text-align: left; scroll-margin-top: 90px; }
+  .svc-head { font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 32px); font-weight: 300; color: var(--white); letter-spacing: -0.02em; margin-bottom: 28px; }
+  .svc-head em { font-style: normal; color: var(--bright-green); }
+  .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); }
+  .svc-item { padding: 30px 28px 0 0; }
+  .svc-item + .svc-item { padding-left: 28px; border-left: 1px solid var(--border); }
+  .svc-n { display: block; font-size: 12px; color: var(--bright-green); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
   .service-title {
     font-family: var(--font-display);
     font-size: 20px; font-weight: 400;
@@ -372,7 +373,22 @@
   }
   .service-body {
     font-size: 13px; font-weight: 400;
-    color: var(--text-secondary); line-height: 1.78;
+    color: var(--text-secondary); line-height: 1.7;
+  }
+  @media (max-width: 1000px) {
+    .svc-grid { grid-template-columns: 1fr 1fr; }
+    .svc-item, .svc-item + .svc-item { padding: 26px 24px 26px 0; border-left: none; }
+    .svc-item:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--border); }
+    .svc-item:nth-child(n+3) { border-top: 1px solid var(--border); }
+  }
+  @media (max-width: 560px) {
+    .svc { margin-top: 56px; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .svc-item, .svc-item + .svc-item, .svc-item:nth-child(even) { padding: 20px 0; border-left: none; display: grid; grid-template-columns: 34px 1fr; }
+    .svc-item + .svc-item { border-top: 1px solid var(--border); }
+    .svc-n { margin: 3px 0 0; }
+    .service-title { font-size: 18px; margin-bottom: 6px; }
+    .service-body { grid-column: 2; }
   }
 
   /* ════════════════════ ABOUT / STORY ════════════════════ */
@@ -1089,9 +1105,8 @@
 
 <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
 <section class="xv" id="aufbau">
-  <span class="xv-anchor" id="dienstleistungen" aria-hidden="true"></span>
   <div class="xv-pin">
-    <div class="xv-wrap" id="xvWrap" aria-hidden="false">
+    <div class="xv-wrap" id="xvWrap">
       <div class="xv-stage" id="xvStage">
         <img class="xv-photo" id="xvPhoto" src="./images/aufbau/vivarium.webp" alt="KI-generierte Illustration eines bepflanzten Regenwald-Vivariums mit Felsrückwand" data-i18n-alt="xv-photo-alt" fetchpriority="high" decoding="async" style="left:20px;top:30px;width:824px;height:1070px">
         <img class="xv-l" data-k="rock" data-dx="0" data-dy="-120" data-s="0.82" src="./images/aufbau/rock.webp" alt="" style="left:102px;top:184px;width:661px;height:710px" decoding="async">
@@ -1100,13 +1115,26 @@
         <img class="xv-l" data-k="plants_mid" data-dx="0" data-dy="-30" data-s="0.97" src="./images/aufbau/plants_mid.webp" alt="" style="left:120px;top:267px;width:563px;height:523px" decoding="async">
         <img class="xv-l" data-k="plants_front" data-dx="0" data-dy="0" data-s="1.02" src="./images/aufbau/plants_front.webp" alt="" style="left:151px;top:657px;width:597px;height:233px" decoding="async">
         <img class="xv-l" data-k="litter" data-dx="0" data-dy="110" data-s="1" src="./images/aufbau/litter.webp" alt="" style="left:95px;top:906px;width:676px;height:34px" decoding="async">
-        <img class="xv-l" data-k="soil" data-dx="0" data-dy="160" data-s="1" src="./images/aufbau/soil.webp" alt="" style="left:95px;top:932px;width:676px;height:74px" decoding="async">
-        <img class="xv-l" data-k="mesh" data-dx="0" data-dy="205" data-s="1" src="./images/aufbau/mesh.webp" alt="" style="left:95px;top:979px;width:676px;height:33px" decoding="async">
-        <img class="xv-l" data-k="leca" data-dx="0" data-dy="250" data-s="1" src="./images/aufbau/leca.webp" alt="" style="left:95px;top:987px;width:676px;height:44px" decoding="async">
-        <img class="xv-l" data-k="lava" data-dx="0" data-dy="300" data-s="1.04" src="./images/aufbau/lava.webp" alt="" style="left:95px;top:985px;width:676px;height:46px" decoding="async">
+        <img class="xv-l" data-k="soil" data-dx="0" data-dy="175" data-s="1" src="./images/aufbau/soil.webp" alt="" style="left:95px;top:932px;width:676px;height:74px" decoding="async">
+        <img class="xv-l" data-k="mesh" data-dx="0" data-dy="240" data-s="1" src="./images/aufbau/mesh.webp" alt="" style="left:95px;top:979px;width:676px;height:33px" decoding="async">
+        <img class="xv-l" data-k="leca" data-dx="0" data-dy="305" data-s="1" src="./images/aufbau/leca.webp" alt="" style="left:95px;top:987px;width:676px;height:44px" decoding="async">
+        <img class="xv-l" data-k="lava" data-dx="0" data-dy="370" data-s="1.04" src="./images/aufbau/lava.webp" alt="" style="left:95px;top:985px;width:676px;height:46px" decoding="async">
         <img class="xv-l" data-k="glass" data-dx="0" data-dy="0" data-s="1.07" src="./images/aufbau/glass.webp" alt="" style="left:71px;top:129px;width:722px;height:946px" decoding="async">
         <img class="xv-l" data-k="misting" data-dx="0" data-dy="-165" data-s="1" src="./images/aufbau/misting.webp" alt="" style="left:109px;top:152px;width:646px;height:298px" decoding="async">
         <img class="xv-l" data-k="light" data-dx="0" data-dy="-235" data-s="1" src="./images/aufbau/light.webp" alt="" style="left:99px;top:80px;width:652px;height:53px" decoding="async">
+      </div>
+      <div class="xv-labs" id="xvLabs" aria-hidden="true">
+      <div class="xv-lab r" data-k="light" data-x="735" data-y="106"><i></i><b></b><span data-i18n="xv-lab-light">LED-Licht, optional UVB</span></div>
+      <div class="xv-lab r" data-k="misting" data-x="738" data-y="166"><i></i><b></b><span data-i18n="xv-lab-misting">Beregnungsanlage</span></div>
+      <div class="xv-lab l" data-k="rock" data-x="160" data-y="300"><i></i><b></b><span data-i18n="xv-lab-rock">Felsrückwand</span></div>
+      <div class="xv-lab r" data-k="branches" data-x="640" data-y="400"><i></i><b></b><span data-i18n="xv-lab-branches">Äste und Lianen</span></div>
+      <div class="xv-lab l" data-k="glass" data-x="72" data-y="470"><i></i><b></b><span data-i18n="xv-lab-glass">Glasterrarium</span></div>
+      <div class="xv-lab r" data-k="plants_mid" data-x="650" data-y="640"><i></i><b></b><span data-i18n="xv-lab-plants">Lebende Pflanzen</span></div>
+      <div class="xv-lab l" data-k="litter" data-x="110" data-y="923"><i></i><b></b><span data-i18n="xv-lab-litter">Laub und Moos</span></div>
+      <div class="xv-lab r" data-k="soil" data-x="756" data-y="969"><i></i><b></b><span data-i18n="xv-lab-soil">Bioaktive Erde</span></div>
+      <div class="xv-lab l" data-k="mesh" data-x="110" data-y="995"><i></i><b></b><span data-i18n="xv-lab-mesh">Trennvlies</span></div>
+      <div class="xv-lab r" data-k="leca" data-x="756" data-y="1009"><i></i><b></b><span data-i18n="xv-lab-leca">Blähton-Drainage</span></div>
+      <div class="xv-lab l" data-k="lava" data-x="110" data-y="1008"><i></i><b></b><span data-i18n="xv-lab-lava">Lavasteine</span></div>
       </div>
     </div>
 
@@ -1121,26 +1149,19 @@
       <p class="xv-hint" data-i18n="xv-hint">Scrollen Sie weiter: So ist ein Vivarium aufgebaut.</p>
     </div>
 
-    <div class="xv-svc" id="xvSvc" aria-hidden="true">
-      <span class="xv-svc-n" id="xvSvcN"></span>
-      <h2 class="xv-svc-t" id="xvSvcT"></h2>
-      <p class="xv-svc-d" id="xvSvcD"></p>
-      <a href="#preisrechner" class="btn-link xv-svc-cta" id="xvSvcCta" tabindex="-1"><span data-i18n="hero-btn-price">Vivarium planen</span> <span class="arr">→</span></a>
+    <div class="xv-txt" id="xvMid">
+      <span class="xv-txt-l" data-i18n="xv-mid-l">So ist ein Vivarium aufgebaut</span>
+      <h2 class="xv-txt-t" data-i18n="xv-mid-t">Jede Schicht hat eine Aufgabe.</h2>
+      <p class="xv-txt-d" data-i18n="xv-mid-d">Von der Drainage bis zum Licht ist alles auf Ihr Tier abgestimmt.</p>
     </div>
-    <div class="xv-cap" id="xvCap" aria-hidden="true"><span class="xv-num" id="xvNum"></span><b id="xvT"></b><small id="xvD"></small></div>
+    <div class="xv-txt" id="xvEnd">
+      <span class="xv-txt-l" data-i18n="xv-end-l">Fertig eingerichtet</span>
+      <h2 class="xv-txt-t" data-i18n="xv-end-t">Bereit für Ihr Tier.</h2>
+      <p class="xv-txt-d" data-i18n="xv-end-d">Wir übergeben das Vivarium eingelaufen, mit Pflanzen und Aufräumtrupp.</p>
+      <a href="#preisrechner" class="btn-link"><span data-i18n="hero-btn-price">Vivarium planen</span> <span class="arr">→</span></a>
+    </div>
     <button type="button" class="xv-skip" id="xvSkip" data-i18n="xv-skip">Animation überspringen ↓</button>
     <p class="xv-ai" data-i18n="xv-ai">KI-generierte Illustration, kein Foto eines echten Vivariums</p>
-  </div>
-
-  <!-- The same services as plain text: read by screen readers and search engines, shown when motion is reduced -->
-  <div class="xv-static">
-    <h2 class="section-title" data-i18n-html="services-title">Was wir <em>anbieten</em></h2>
-    <div class="xv-static-grid">
-      <div><h3 class="service-title" data-i18n="xv-svc1-t">Artenplanung</h3><p class="service-body" data-i18n="xv-svc1-d">Licht, Luftfeuchtigkeit und Wärme werden genau auf Ihr Tier abgestimmt.</p></div>
-      <div><h3 class="service-title" data-i18n="xv-svc2-t">Individuelle Gestaltung</h3><p class="service-body" data-i18n="xv-svc2-d">Das Glasterrarium ist ein Standardmodell. Felsrückwand, Äste und Bepflanzung gestalten wir für jedes Vivarium neu.</p></div>
-      <div><h3 class="service-title" data-i18n="xv-svc3-t">Bioaktive Lebensräume</h3><p class="service-body" data-i18n="xv-svc3-d">Ein Aufräumtrupp aus Springschwänzen und Asseln hält zusammen mit den lebenden Pflanzen das Ökosystem im Gleichgewicht. Das spart Pflegeaufwand.</p></div>
-      <div><h3 class="service-title" data-i18n="xv-svc4-t">Beratung und Übergabe</h3><p class="service-body" data-i18n="xv-svc4-d">Für Einsteiger und erfahrene Halter. Wir übergeben das Vivarium eingelaufen und zeigen Ihnen, wie Sie es pflegen.</p></div>
-    </div>
   </div>
 </section>
 
@@ -1154,6 +1175,15 @@
   <p class="statement-body" data-i18n="statement-body">
     Jedes Vivarium entsteht aus einer Kombination von biologischem Fachwissen, handwerklicher Sorgfalt und einem Gespür für schönes Design. Das Ergebnis ist ein selbsttragendes Ökosystem, das mit der Zeit immer natürlicher wird.
   </p>
+  <div class="svc" id="dienstleistungen">
+    <h2 class="svc-head" data-i18n-html="services-title">Was wir <em>anbieten</em></h2>
+    <div class="svc-grid">
+      <div class="svc-item"><span class="svc-n">01</span><div><h3 class="service-title" data-i18n="xv-svc1-t">Artenplanung</h3><p class="service-body" data-i18n="xv-svc1-d">Licht, Luftfeuchtigkeit und Wärme werden genau auf Ihr Tier abgestimmt.</p></div></div>
+      <div class="svc-item"><span class="svc-n">02</span><div><h3 class="service-title" data-i18n="xv-svc2-t">Individuelle Gestaltung</h3><p class="service-body" data-i18n="xv-svc2-d">Das Glasterrarium ist ein Standardmodell. Felsrückwand, Äste und Bepflanzung gestalten wir für jedes Vivarium neu.</p></div></div>
+      <div class="svc-item"><span class="svc-n">03</span><div><h3 class="service-title" data-i18n="xv-svc3-t">Bioaktive Lebensräume</h3><p class="service-body" data-i18n="xv-svc3-d">Ein Aufräumtrupp aus Springschwänzen und Asseln hält zusammen mit den lebenden Pflanzen das Ökosystem im Gleichgewicht. Das spart Pflegeaufwand.</p></div></div>
+      <div class="svc-item"><span class="svc-n">04</span><div><h3 class="service-title" data-i18n="xv-svc4-t">Beratung und Übergabe</h3><p class="service-body" data-i18n="xv-svc4-d">Für Einsteiger und erfahrene Halter. Wir übergeben das Vivarium eingelaufen und zeigen Ihnen, wie Sie es pflegen.</p></div></div>
+    </div>
+  </div>
 </div>
 
 
@@ -1851,7 +1881,6 @@
       'form-alt':            'Lieber per E-Mail?',
       'form-alt-or':         'oder auf',
       'services-title':     'Was wir <em>anbieten</em>',
-      'xv-svc-label':       'Dienstleistung',
       'xv-svc1-t':          'Artenplanung',
       'xv-svc1-d':          'Licht, Luftfeuchtigkeit und Wärme werden genau auf Ihr Tier abgestimmt.',
       'xv-svc2-t':          'Individuelle Gestaltung',
@@ -1864,18 +1893,23 @@
       'xv-skip':            'Animation überspringen ↓',
       'xv-ai':              'KI-generierte Illustration, kein Foto eines echten Vivariums',
       'xv-photo-alt':       'KI-generierte Illustration eines bepflanzten Regenwald-Vivariums mit Felsrückwand',
-      'xv-s1-t':            'Licht und Beregnung',
-      'xv-s1-d':            'LED-Licht, auf Wunsch mit UVB, und Düsen, die nach Zeitplan sprühen.',
-      'xv-s2-t':            'Glasterrarium',
-      'xv-s2-d':            'Frontöffnung mit zwei Türen und Lüftungsgitter.',
-      'xv-s3-t':            'Felsrückwand',
-      'xv-s3-d':            'Von Hand modellierter Kunstfels auf drei Seiten, mit Pflanztaschen.',
-      'xv-s4-t':            'Äste und Lianen',
-      'xv-s4-d':            'Kletterwege und Verstecke für die Tiere.',
-      'xv-s5-t':            'Lebende Pflanzen',
-      'xv-s5-d':            'Bromelien, Farne, Anthurien und Moose in drei Ebenen.',
-      'xv-s6-t':            'Bioaktiver Bodenaufbau',
-      'xv-s6-d':            'Laub, Erde mit Springschwänzen und Asseln, Trennvlies, Blähton-Drainage und Lavasteine.',
+      'xv-lab-light':       'LED-Licht, optional UVB',
+      'xv-lab-misting':     'Beregnungsanlage',
+      'xv-lab-rock':        'Felsrückwand',
+      'xv-lab-branches':    'Äste und Lianen',
+      'xv-lab-glass':       'Glasterrarium',
+      'xv-lab-plants':      'Lebende Pflanzen',
+      'xv-lab-litter':      'Laub und Moos',
+      'xv-lab-soil':        'Bioaktive Erde',
+      'xv-lab-mesh':        'Trennvlies',
+      'xv-lab-leca':        'Blähton-Drainage',
+      'xv-lab-lava':        'Lavasteine',
+      'xv-mid-l':           'So ist ein Vivarium aufgebaut',
+      'xv-mid-t':           'Jede Schicht hat eine Aufgabe.',
+      'xv-mid-d':           'Von der Drainage bis zum Licht ist alles auf Ihr Tier abgestimmt.',
+      'xv-end-l':           'Fertig eingerichtet',
+      'xv-end-t':           'Bereit für Ihr Tier.',
+      'xv-end-d':           'Wir übergeben das Vivarium eingelaufen, mit Pflanzen und Aufräumtrupp.',
       'about-label':        'Über mich',
       'about-title':        'Aus Leidenschaft für <em>Reptilien und Amphibien</em>',
       'about-body1':        'Die Herpetologie fasziniert mich seit vielen Jahren. Am liebsten bin ich nachts mit der Stirnlampe unterwegs und suche Schlangen, Geckos und Chamäleons in ihrem natürlichen Lebensraum. Was ich dort beobachte, fliesst in jedes Vivarium ein, das ich baue.',
@@ -2141,7 +2175,6 @@
       'form-alt':            'Prefer email?',
       'form-alt-or':         'or on',
       'services-title':     'What we <em>offer</em>',
-      'xv-svc-label':       'Service',
       'xv-svc1-t':          'Species planning',
       'xv-svc1-d':          'Light, humidity and warmth matched exactly to your animal.',
       'xv-svc2-t':          'Individual design',
@@ -2154,18 +2187,23 @@
       'xv-skip':            'Skip animation ↓',
       'xv-ai':              'AI-generated illustration, not a photo of a real vivarium',
       'xv-photo-alt':       'AI-generated illustration of a planted rainforest vivarium with a rock background',
-      'xv-s1-t':            'Lighting and misting',
-      'xv-s1-d':            'LED light, with UVB if needed, and nozzles that mist on a timer.',
-      'xv-s2-t':            'Glass terrarium',
-      'xv-s2-d':            'Front opening with two doors and a ventilation grille.',
-      'xv-s3-t':            'Rock background',
-      'xv-s3-d':            'Hand-sculpted artificial rock on three sides, with planting pockets.',
-      'xv-s4-t':            'Branches and vines',
-      'xv-s4-d':            'Climbing routes and hiding places for the animals.',
-      'xv-s5-t':            'Living plants',
-      'xv-s5-d':            'Bromeliads, ferns, anthuriums and mosses on three levels.',
-      'xv-s6-t':            'Bioactive layers',
-      'xv-s6-d':            'Leaf litter, soil with springtails and isopods, separation mesh, clay-ball drainage and lava stones.',
+      'xv-lab-light':       'LED light, optional UVB',
+      'xv-lab-misting':     'Misting system',
+      'xv-lab-rock':        'Rock background',
+      'xv-lab-branches':    'Branches and vines',
+      'xv-lab-glass':       'Glass terrarium',
+      'xv-lab-plants':      'Living plants',
+      'xv-lab-litter':      'Leaf litter and moss',
+      'xv-lab-soil':        'Bioactive soil',
+      'xv-lab-mesh':        'Separation mesh',
+      'xv-lab-leca':        'Clay-ball drainage',
+      'xv-lab-lava':        'Lava stones',
+      'xv-mid-l':           'How a vivarium is built',
+      'xv-mid-t':           'Every layer has a job.',
+      'xv-mid-d':           'From the drainage to the lighting, everything is matched to your animal.',
+      'xv-end-l':           'Ready to go',
+      'xv-end-t':           'Ready for your animal.',
+      'xv-end-d':           'We hand over the vivarium fully established, with plants and clean-up crew.',
       'about-label':        'About me',
       'about-title':        'Out of passion for <em>reptiles and amphibians</em>',
       'about-body1':        'Herpetology has fascinated me for many years. My favourite thing is heading out at night with a head torch to look for snakes, geckos and chameleons in their natural habitat. What I see there goes into every vivarium I build.',
@@ -2916,96 +2954,90 @@
       document.getElementById('qMessage').focus();
     });
 
-    /* ── Hero: the vivarium comes apart while you scroll, then goes back together ── */
+    /* ── Hero: the vivarium comes apart in one movement while you scroll, every part labelled, then goes back together ── */
     (() => {
       const sec = document.getElementById('aufbau'), wrap = document.getElementById('xvWrap'), stage = document.getElementById('xvStage');
-      const photo = document.getElementById('xvPhoto'), intro = document.getElementById('xvIntro');
-      const svc = document.getElementById('xvSvc'), cap = document.getElementById('xvCap'), anchor = document.getElementById('dienstleistungen');
-      const svcN = document.getElementById('xvSvcN'), svcT = document.getElementById('xvSvcT'), svcD = document.getElementById('xvSvcD');
-      const numEl = document.getElementById('xvNum'), tEl = document.getElementById('xvT'), dEl = document.getElementById('xvD');
-      /* Parts per step (back to front order of the layers lives in the markup) and the service each step belongs to */
-      const STEPS = [['light', 'misting'], ['glass'], ['rock'], ['branches'], ['plants_back', 'plants_mid', 'plants_front'],
-                     ['litter', 'soil', 'mesh', 'leca', 'lava']];
-      const CHAPTER = [0, 0, 1, 1, 1, 2];
-      const L = [...stage.querySelectorAll('.xv-l')].map(el => ({ el, k: el.dataset.k, dx: +el.dataset.dx, dy: +el.dataset.dy, s: +el.dataset.s,
-        o: -1, y0: parseFloat(el.style.top), h: parseFloat(el.style.height) }));
-      /* Where each step's parts sit when apart: centre and height to frame, in render units */
-      const FOCUS = STEPS.map(ks => {
-        let a = 1e9, b = -1e9;
-        for (const l of L) if (ks.includes(l.k)) { const c = l.y0 + l.h / 2 + l.dy, hh = l.h * l.s / 2; a = Math.min(a, c - hh); b = Math.max(b, c + hh); }
-        return [(a + b) / 2, Math.max((b - a) * 1.35 + 80, 620)];
-      });
+      const photo = document.getElementById('xvPhoto'), intro = document.getElementById('xvIntro'), labs = document.getElementById('xvLabs');
+      const mid = document.getElementById('xvMid'), end = document.getElementById('xvEnd');
+      const L = [...stage.querySelectorAll('.xv-l')].map(el => ({ el, k: el.dataset.k, dy: +el.dataset.dy, s: +el.dataset.s,
+        x0: parseFloat(el.style.left), w: parseFloat(el.style.width), y0: parseFloat(el.style.top), h: parseFloat(el.style.height) }));
+      const byK = Object.fromEntries(L.map(l => [l.k, l]));
+      const glass = byK.glass;
+      /* Labels: anchor point on the part (assembled render units), left or right of the tank */
+      const LAB = [...labs.querySelectorAll('.xv-lab')].map(el => ({ el, l: byK[el.dataset.k], ax: +el.dataset.x, ay: +el.dataset.y, r: el.classList.contains('r'),
+        line: el.querySelector('b'), txt: el.querySelector('span') }));
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 899px)');
-      const VIEW0 = [62, 1062], VIEW1 = [-175, 1365];     /* whole tank, and everything apart */
-      const S0 = .22, S1 = .84;                           /* scroll range of the six steps */
-      let W = 1, H = 1, top = 0, span = 1, introH = 0, svcH = 0, capH = 0, step = -2, chapter = -2;
+      const VIEW0 = [62, 1062], VIEW1 = [-175, 1430];     /* whole tank, and everything apart */
+      const LX = 36, RX = 828, IX = 104, IXR = 760;       /* label columns: beside the tank, or on it */
+      let W = 1, H = 1, top = 0, span = 1, introH = 0, midH = 0, endH = 0, out = false, labOn = false;
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
       const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const cam = t => .5 - .5 * Math.cos(Math.PI * t);                 /* gentler curve for camera moves */
-      const swap = el => { el.classList.remove('xv-swap'); void el.offsetWidth; el.classList.add('xv-swap'); };
+      const sm = (a, b, p) => { const t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
       function measure() {
         W = wrap.clientWidth; H = wrap.clientHeight;
-        introH = intro.offsetHeight; svcH = svc.offsetHeight; capH = cap.offsetHeight;
+        introH = intro.offsetHeight; midH = mid.offsetHeight; endH = end.offsetHeight;
         top = sec.getBoundingClientRect().top + scrollY; span = Math.max(1, sec.offsetHeight - innerHeight);
-        anchor.style.top = Math.round(span * (S0 + .015)) + 'px';
-        pA = pS = target(); lastY = scrollY; update(pS);
+        const sc = Math.min(W / 760, H / (VIEW1[1] - VIEW1[0]));
+        out = !phone.matches && W / 2 - (432 - LX) * sc >= 160;
+        wrap.classList.toggle('lab-out', out);
+        for (const b of LAB) {
+          const cx = b.l.x0 + b.l.w / 2;
+          b.x = out ? cx + (b.ax - cx) * b.l.s : b.r ? IXR : IX;      /* where the dot sits once the part is out */
+          b.len = out ? Math.max(0, b.r ? RX - b.x : b.x - LX) : 0;
+          b.tw = b.txt.offsetWidth;
+        }
+        labOn = null; pA = pS = target(); lastY = scrollY; update(pS);
       }
       function update(p) {
-        const it = ease(clamp((p - .025) / .06, 0, 1));                        /* hero text out */
-        const e = p < .06 ? 0 : p < S0 ? ease((p - .06) / (S0 - .06)) : p < S1 ? 1 : p < .93 ? 1 - ease((p - S1) / (.93 - S1)) : 0;
+        const it = ease(clamp((p - .02) / .1, 0, 1));                 /* hero text out */
+        const e = reduce ? 0 : sm(.04, .42, p) * (1 - sm(.6, .94, p));  /* apart, a short pause, back together */
+        const mt = sm(.24, .34, p) * (1 - sm(.6, .68, p)), et = sm(.76, .88, p), la = sm(.3, .4, p) * (1 - sm(.6, .68, p));
         /* Space kept free for the text blocks on phones */
         let bt = 0, bb = H;
         if (phone.matches) {
-          const sf = ease(clamp((p - .12) / .08, 0, 1)), cf = clamp((p - .2) / .04, 0, 1) * clamp((S1 + .02 - p) / .04, 0, 1);
-          bt = sf * (svcH - 22);
-          bb = H - ((1 - it) * introH * .8 + it * (18 + cf * (capH - 8)));
+          bt = sm(.16, .3, p) * (midH + (endH - midH) * sm(.7, .84, p) - 20);
+          bb = H - ((1 - it) * introH * .8 + it * 40);
         }
-        let vt = VIEW0[0] + (VIEW1[0] - VIEW0[0]) * e, vb = VIEW0[1] + (VIEW1[1] - VIEW0[1]) * e;
-        /* camera glides from part to part; zooming in and out overlaps the explode and reassemble phases */
-        const fa = cam(clamp((p - S0 + .04) / .07, 0, 1)) * cam(clamp((S1 + .05 - p) / .07, 0, 1));
-        if (fa > 0) {
-          const f = clamp((p - S0) / (S1 - S0) * STEPS.length - .5, 0, STEPS.length - 1), i = Math.floor(f), w = cam(f - i);  /* zoom across the whole step */
-          const A = FOCUS[i], B = FOCUS[Math.min(i + 1, STEPS.length - 1)], c = A[0] + (B[0] - A[0]) * w, h = A[1] + (B[1] - A[1]) * w, k = fa;
-          const ct = clamp(c - h / 2, VIEW1[0], VIEW1[1] - h);
-          vt += (ct - vt) * k; vb += (ct + h - vb) * k;
-        }
+        const vt = VIEW0[0] + (VIEW1[0] - VIEW0[0]) * e, vb = VIEW0[1] + (VIEW1[1] - VIEW0[1]) * e;
         const bh = Math.max(80, bb - bt), sc = Math.min(W / 760, bh / (vb - vt));
-        stage.style.transform = `translate3d(${(W / 2 - 432 * sc).toFixed(1)}px, ${(bt + bh / 2 - (vt + vb) / 2 * sc).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+        const tx = W / 2 - 432 * sc, ty = bt + bh / 2 - (vt + vb) / 2 * sc;
+        stage.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+        for (const l of L) {
+          const ls = 1 + (l.s - 1) * e;
+          l.el.style.transform = `translate3d(0, ${(l.dy * e).toFixed(1)}px, 0) scale(${ls.toFixed(4)})`;
+        }
+        glass.el.style.opacity = (1 - .55 * e).toFixed(3);
         photo.style.opacity = clamp(1 - e / .12, 0, 1).toFixed(3);
         intro.style.opacity = (1 - it).toFixed(3);
         intro.style.transform = `translateY(${(-28 * it).toFixed(1)}px)`;
         intro.style.visibility = it > .995 ? 'hidden' : '';
+        for (const [el, o] of [[mid, mt], [end, et]]) {
+          el.style.opacity = o.toFixed(3);
+          el.style.transform = `translateY(${(10 * (1 - o)).toFixed(1)}px)`;
+          el.style.visibility = o < .01 ? 'hidden' : 'visible';
+        }
+        /* Labels follow their parts */
+        const on = la > .001;
+        if (on !== labOn) { labOn = on; labs.style.visibility = on ? 'visible' : 'hidden'; if (!on) labs.style.opacity = 0; }
+        if (on) {
+          labs.style.opacity = la.toFixed(3);
+          for (const b of LAB) {
+            const l = b.l, ls = 1 + (l.s - 1) * e, cy = l.y0 + l.h / 2;
+            const y = ty + (cy + (b.ay - cy) * ls + l.dy * e) * sc, x = tx + b.x * sc, len = b.len * sc;
+            b.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+            if (out) {
+              b.line.style.transform = `scaleX(${(len / 100).toFixed(3)})`;
+              b.txt.style.transform = `translate3d(${(b.r ? len + 9 : -len - 9 - b.tw).toFixed(1)}px, -50%, 0)`;
+            } else b.txt.style.transform = `translate3d(${b.r ? -b.tw : 0}px, -50%, 0)`;
+          }
+        }
         sec.classList.toggle('skip-on', !reduce && p > .01 && p < .95);
-        const idx = e > .98 && !reduce ? clamp(Math.floor((p - S0) / (S1 - S0) * STEPS.length), 0, STEPS.length - 1) : -1;
-        const ks = idx >= 0 ? STEPS[idx] : null;
-        for (const l of L) {
-          const ls = 1 + (l.s - 1) * e;
-          l.el.style.transform = `translate3d(${(l.dx * e).toFixed(1)}px, ${(l.dy * e).toFixed(1)}px, 0) scale(${ls.toFixed(4)})`;
-          const o = ks ? (ks.includes(l.k) ? 1 : l.k === 'glass' ? .06 : .15) : (l.k === 'glass' ? 1 - .55 * e : 1);
-          if (o !== l.o) { l.el.style.opacity = o; l.o = o; }
-        }
-        const ch = reduce ? -1 : idx >= 0 ? CHAPTER[idx] : p > S1 ? 3 : p > .15 ? 0 : -1;
-        if (ch !== chapter) {
-          chapter = ch; sec.classList.toggle('svc-on', ch >= 0); sec.classList.toggle('svc-last', ch === 3);
-          if (ch >= 0) {
-            svcN.textContent = tr('xv-svc-label') + ' ' + (ch + 1) + ' / 4';
-            svcT.textContent = tr('xv-svc' + (ch + 1) + '-t'); svcD.textContent = tr('xv-svc' + (ch + 1) + '-d'); swap(svc);
-          }
-          document.getElementById('xvSvcCta').tabIndex = ch === 3 ? 0 : -1;
-        }
-        if (idx !== step) {
-          step = idx; sec.classList.toggle('cap-on', idx >= 0);
-          if (idx >= 0) {
-            numEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + STEPS.length;
-            tEl.textContent = tr('xv-s' + (idx + 1) + '-t'); dEl.textContent = tr('xv-s' + (idx + 1) + '-d'); swap(cap);
-          }
-        }
       }
       /* Skip straight to the next section, without playing the rest */
       document.getElementById('xvSkip').addEventListener('click', () => {
         scrollTo({ top: top + sec.offsetHeight - 68, behavior: 'instant' });
       });
-      window.xvRefresh = () => { step = chapter = -2; measure(); };
+      window.xvRefresh = () => measure();
       /* The animation glides after the scroll position instead of jumping with it, so mouse-wheel
          steps of about 100 px turn into one smooth movement. The page itself scrolls normally. */
       const fine = matchMedia('(pointer: fine)');
@@ -3017,7 +3049,7 @@
         if (Math.abs(scrollY - lastY) > innerHeight * 1.5) pA = pS = pT;     /* jumps (links, skip button): no replay */
         else {
           /* two easing stages in a row: movement speeds up and slows down gently instead of starting at full speed */
-          const k = 1 - Math.exp(-dt / (fine.matches ? 85 : 40));
+          const k = 1 - Math.exp(-dt / (fine.matches ? 70 : 40));
           pA += (pT - pA) * k; pS += (pA - pS) * k;
         }
         lastY = scrollY;
