@@ -1566,7 +1566,8 @@
      ════════════════════════════════════════════════════════════════ */
   const PRICING = {
     currency: 'CHF',
-    /* Prices are internal: visitors only see a rough range at the end (rangePct).
+    /* Only standard glass tanks up to 90 × 45 × 90 cm, no made-to-measure builds.
+       Prices are internal: visitors only see a rough range at the end (rangePct).
        Picking an animal pre-selects a sensible setup; visitors can change everything afterwards.
        habitat / size / bg / planting / addons refer to the keys below. */
     animals: [
@@ -1574,9 +1575,8 @@
       { key: 'daygecko',     habitat: 'tropical',   size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: ['misting'] },
       { key: 'dartfrog',     habitat: 'tropical',   size: '60x45x60', bg: 'jungle', planting: 'bromeliad', addons: ['misting', 'fan'] },
       { key: 'treefrog',     habitat: 'tropical',   size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: ['misting'] },
-      { key: 'chameleon',    habitat: 'tropical',   size: '90x45x90', bg: 'cork',   planting: 'lush',      addons: ['misting', 'fan', 'uvbstrong'] },
+      { key: 'chameleon',    habitat: 'tropical',   size: '45x45x60', bg: 'jungle', planting: 'lush',      addons: ['misting', 'fan'] },
       { key: 'leopard',      habitat: 'desert',     size: '90x45x45', bg: 'stone',  planting: 'desert',    addons: [] },
-      { key: 'desertlizard', habitat: 'desert',     size: 'custom',   bg: 'stone',  planting: 'desert',    addons: ['uvbstrong'] },
       { key: 'snake',        habitat: 'tropical',   size: '90x45x60', bg: 'half',   planting: 'standard',  addons: ['heat'] },
       { key: 'invert',       habitat: 'tropical',   size: '30x30x45', bg: 'cork',   planting: 'standard',  addons: [] },
       { key: 'amphibian',    habitat: 'paludarium', size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: [] },
@@ -1603,7 +1603,6 @@
       { key: '90x45x45', label: '90 × 45 × 45 cm', foam: 1300, cement: 1650, tank: 320, habitats: ['tropical', 'desert'] },
       { key: '90x45x60', label: '90 × 45 × 60 cm', foam: 1550, cement: 1950, tank: 380, habitats: ['tropical', 'desert'] },
       { key: '90x45x90', label: '90 × 45 × 90 cm', foam: 1950, cement: 2450, tank: 520 },
-      { key: 'custom',   custom: true },                                  // price after consultation
     ],
     /* Each background builds on the foam or cement price of the chosen size, plus a surcharge.
        No foam near desert heat lamps, so foam-based looks are rainforest and paludarium only. */
@@ -1631,7 +1630,7 @@
       { key: 'uvbstrong',  price: 80,  habitats: ['tropical', 'desert'] },      // SUGGESTION
       { key: 'sides',      price: 150 },                                        // SUGGESTION: side walls in the same style
       { key: 'controller', price: 140 },
-      { key: 'cabinet',    price: 220 },                                        // SUGGESTION: Exo Terra cabinet (45, 60, 90 cm) or made to measure
+      { key: 'cabinet',    price: 220 },                                        // SUGGESTION: Exo Terra cabinet (45, 60 or 90 cm wide)
     ],
     delivery: { pickup: 0, baseKm: 30, base: 80, perKmAbove: 1 },
     geckoBundleDiscount: 0,              // optional CHF discount when a gecko is bought with a build
@@ -1758,14 +1757,12 @@
       'calc-animal-dartfrog-sub': 'Regenwald, Bodenbewohner',
       'calc-animal-treefrog': 'Laubfrösche',
       'calc-animal-treefrog-sub': 'Regenwald, klettert',
-      'calc-animal-chameleon': 'Chamäleon',
-      'calc-animal-chameleon-sub': 'Viel Luft, Licht und Höhe',
+      'calc-animal-chameleon': 'Stummelschwanzchamäleons',
+      'calc-animal-chameleon-sub': 'Kleine Chamäleons, Waldboden',
       'calc-animal-leopard': 'Leopardgecko',
       'calc-animal-leopard-sub': 'Wüste, Bodenbewohner',
-      'calc-animal-desertlizard': 'Bartagame und andere Wüstenechsen',
-      'calc-animal-desertlizard-sub': 'Wüste, viel Platz',
       'calc-animal-snake': 'Schlange',
-      'calc-animal-snake-sub': 'Z. B. Königspython, Kornnatter',
+      'calc-animal-snake-sub': 'Kleine Arten und Jungtiere',
       'calc-animal-invert': 'Wirbellose',
       'calc-animal-invert-sub': 'Gottesanbeterin, Stabschrecke, Vogelspinne',
       'calc-animal-amphibian': 'Krabben, Unken und Co.',
@@ -1778,12 +1775,11 @@
       'calc-hint-daygecko':  'Taggeckos brauchen viel Licht, hohe Luftfeuchtigkeit und Platz zum Klettern.',
       'calc-hint-dartfrog':  'Pfeilgiftfrösche leben am Boden und in Bromelien. Konstante Feuchtigkeit ist wichtig, darum mit Beregnung und Lüfter.',
       'calc-hint-treefrog':  'Laubfrösche brauchen Höhe, Kletteräste und grossblättrige Pflanzen.',
-      'calc-hint-chameleon': 'Chamäleons brauchen viel Luftbewegung, starkes UVB-Licht und Höhe. Für grosse Arten wie das Jemenchamäleon ist ein Terrarium nach Mass mit Gazeflächen oft die bessere Wahl. Das klären wir in der Beratung.',
+      'calc-hint-chameleon': 'Stummelschwanzchamäleons leben in Laubstreu und Unterholz. Ein dicht bepflanztes 45 × 45 × 60 cm Terrarium reicht für ein Paar. Grosse Arten wie Jemen- oder Pantherchamäleons brauchen mehr Platz und viel Gaze, dafür bauen wir nicht.',
       'calc-hint-leopard':   'Leopardgeckos leben am Boden: lieber breit als hoch, mit Wärmeplatz und trockenem Boden.',
-      'calc-hint-desertlizard': 'Bartagamen und andere grosse Wüstenechsen brauchen deutlich grössere Terrarien. Die Masse legen wir gemeinsam fest.',
-      'calc-hint-snake':     'Grösse und Einrichtung richten sich nach Art und Länge der Schlange. 90 × 45 × 60 cm passt für Jungtiere und kleine Arten, ausgewachsene Königspythons und Kornnattern brauchen meist ein grösseres Terrarium nach Mass.',
+      'calc-hint-snake':     'Für kleine Arten wie die Hakennasennatter und für Jungtiere. Ausgewachsene Königspythons und Kornnattern brauchen mehr Platz, als unsere Terrarien bis 90 cm bieten.',
       'calc-hint-invert':    'Für Gottesanbeterinnen, Stabschrecken, Vogelspinnen oder Asseln. Arten aus trockenen Gebieten bauen wir als Wüstenterrarium.',
-      'calc-hint-amphibian': 'Für Rotkrabben, Unken und andere Tiere, die Land und Wasser brauchen. Molche brauchen je nach Art deutlich mehr Wasser, dann bauen wir ein Aquaterrarium nach Mass.',
+      'calc-hint-amphibian': 'Für Rotkrabben, Unken und andere kleine Tiere, die Land und Wasser brauchen.',
       'calc-hint-plants':    'Ein reines Pflanzenvivarium mit Moosen, Farnen, Orchideen und Bromelien.',
       'calc-hint-other':     'Beschreib kurz, für welches Tier das Vivarium ist. Wir melden uns mit einem Vorschlag.',
       'calc-other-label':    'Welches Tier?',
@@ -1795,9 +1791,6 @@
       'calc-habitat-paludarium-sub': 'Land- und Wasserteil mit Wasserfall, Pumpe und Filter',
       'calc-habitat-desert': 'Wüstenterrarium',
       'calc-habitat-desert-sub': 'Trocken, mit Wärmeplatz, Thermostat und Sand-Lehm-Boden',
-      'calc-size-custom':    'Sondermass',
-      'calc-size-custom-sub':'Grösser oder in anderer Form',
-      'calc-on-request':     'Preis nach Beratung',
       'calc-bg-stone':       'Fels-Rückwand',
       'calc-bg-stone-sub':   'Modellierte Steinstruktur mit Vorsprüngen und Höhlen',
       'calc-bg-jungle':      'Dschungel-Rückwand mit Pflanztaschen',
@@ -1825,7 +1818,7 @@
       'calc-addon-uvbstrong': 'Stärkere UVB-Beleuchtung',
       'calc-addon-uvbstrong-sub': 'T5-Röhre für Wüstentiere und Chamäleons',
       'calc-addon-cabinet':  'Unterschrank',
-      'calc-addon-cabinet-sub': 'Passender Exo-Terra-Schrank oder nach Mass',
+      'calc-addon-cabinet-sub': 'Passender Exo-Terra-Schrank, 45, 60 oder 90 cm breit',
       'calc-title':          'Stell dein <em>Vivarium</em> zusammen',
       'calc-size-legend':    'Grösse des Terrariums',
       'calc-size-hint':      'Breite × Tiefe × Höhe',
@@ -1862,7 +1855,7 @@
       'calc-range':          '{low} bis {high}',
       'calc-line-delivery':  'Lieferung, {km} km',
       'calc-note':           'Unverbindliche Schätzung inkl. Terrarium, Rückwand, bioaktivem Bodengrund, Aufräumtrupp, Pflanzen, Ästen, Verstecken sowie LED- und UVB-Beleuchtung. Den genauen Preis erfährst du nach einer kostenlosen Beratung. Dabei prüfen wir auch die Mindestmasse nach Tierschutzverordnung und ob es für dein Tier eine Bewilligung braucht.',
-      'calc-size-palu':      'Paludarien bauen wir in die Exo Terra Pro Paludarium-Becken mit wasserdichtem Unterteil und Ablauf. Mehr Wasser gibt es mit einem Becken nach Mass.',
+      'calc-size-palu':      'Paludarien bauen wir in die Exo Terra Pro Paludarium-Becken mit wasserdichtem Unterteil und Ablauf.',
       'calc-tank-legend':    'Terrarium',
       'calc-tank-new':       'Neues Terrarium',
       'calc-tank-new-sub':   'Exo Terra oder gleichwertig, wird mitgeliefert',
@@ -2032,14 +2025,12 @@
       'calc-animal-dartfrog-sub': 'Rainforest, ground dwellers',
       'calc-animal-treefrog': 'Tree frogs',
       'calc-animal-treefrog-sub': 'Rainforest, climbers',
-      'calc-animal-chameleon': 'Chameleon',
-      'calc-animal-chameleon-sub': 'Lots of air, light and height',
+      'calc-animal-chameleon': 'Pygmy chameleons',
+      'calc-animal-chameleon-sub': 'Small chameleons, forest floor',
       'calc-animal-leopard': 'Leopard gecko',
       'calc-animal-leopard-sub': 'Desert, ground dweller',
-      'calc-animal-desertlizard': 'Bearded dragon and other desert lizards',
-      'calc-animal-desertlizard-sub': 'Desert, needs lots of space',
       'calc-animal-snake': 'Snake',
-      'calc-animal-snake-sub': 'E.g. ball python, corn snake',
+      'calc-animal-snake-sub': 'Small species and juveniles',
       'calc-animal-invert': 'Invertebrates',
       'calc-animal-invert-sub': 'Mantis, stick insect, tarantula',
       'calc-animal-amphibian': 'Crabs, toads and similar',
@@ -2052,12 +2043,11 @@
       'calc-hint-daygecko':  'Day geckos need plenty of light, high humidity and room to climb.',
       'calc-hint-dartfrog':  'Dart frogs live on the ground and in bromeliads. Steady humidity matters, so misting and a fan are included.',
       'calc-hint-treefrog':  'Tree frogs need height, climbing branches and large-leaved plants.',
-      'calc-hint-chameleon': 'Chameleons need a lot of air movement, strong UVB and height. For large species such as the veiled chameleon a made-to-measure enclosure with mesh panels is often the better choice. We will work that out together.',
+      'calc-hint-chameleon': 'Pygmy chameleons live in leaf litter and undergrowth. A densely planted 45 × 45 × 60 cm tank is enough for a pair. Large species such as veiled or panther chameleons need more space and lots of mesh; we do not build for them.',
       'calc-hint-leopard':   'Leopard geckos live on the ground: wide rather than tall, with a basking spot and dry substrate.',
-      'calc-hint-desertlizard': 'Bearded dragons and other large desert lizards need much bigger enclosures. We will set the dimensions together.',
-      'calc-hint-snake':     'Size and layout depend on the species and length of the snake. 90 × 45 × 60 cm suits juveniles and small species; adult ball pythons and corn snakes usually need a larger, made-to-measure enclosure.',
+      'calc-hint-snake':     'For small species such as the hognose snake and for juveniles. Adult ball pythons and corn snakes need more space than our tanks of up to 90 cm offer.',
       'calc-hint-invert':    'For mantises, stick insects, tarantulas or isopods. Species from dry regions get a desert build.',
-      'calc-hint-amphibian': 'For vampire crabs, fire-bellied toads and other animals that need land and water. Depending on the species, newts need much more water; then we build a made-to-measure aqua-terrarium.',
+      'calc-hint-amphibian': 'For vampire crabs, fire-bellied toads and other small animals that need land and water.',
       'calc-hint-plants':    'A purely planted vivarium with mosses, ferns, orchids and bromeliads.',
       'calc-hint-other':     'Tell us briefly which animal the vivarium is for. We will come back with a proposal.',
       'calc-other-label':    'Which animal?',
@@ -2069,9 +2059,6 @@
       'calc-habitat-paludarium-sub': 'Land and water sections with waterfall, pump and filter',
       'calc-habitat-desert': 'Desert terrarium',
       'calc-habitat-desert-sub': 'Dry, with basking spot, thermostat and sand-loam substrate',
-      'calc-size-custom':    'Custom size',
-      'calc-size-custom-sub':'Larger or a different shape',
-      'calc-on-request':     'Price after consultation',
       'calc-bg-stone':       'Rock background',
       'calc-bg-stone-sub':   'Sculpted rock face with ledges and caves',
       'calc-bg-jungle':      'Jungle background with plant pockets',
@@ -2099,7 +2086,7 @@
       'calc-addon-uvbstrong': 'Stronger UVB lighting',
       'calc-addon-uvbstrong-sub': 'T5 tube for desert species and chameleons',
       'calc-addon-cabinet':  'Cabinet',
-      'calc-addon-cabinet-sub': 'Matching Exo Terra cabinet or made to measure',
+      'calc-addon-cabinet-sub': 'Matching Exo Terra cabinet, 45, 60 or 90 cm wide',
       'calc-title':          'Put together <em>your vivarium</em>',
       'calc-size-legend':    'Tank size',
       'calc-size-hint':      'Width × depth × height',
@@ -2136,7 +2123,7 @@
       'calc-range':          '{low} to {high}',
       'calc-line-delivery':  'Delivery, {km} km',
       'calc-note':           'A non-binding estimate including the tank, background, bioactive substrate, clean-up crew, plants, branches, hides and LED and UVB lighting. You get the exact price after a free consultation, where we also check the minimum sizes under Swiss animal welfare law and whether your animal needs a permit.',
-      'calc-size-palu':      'We build paludariums in Exo Terra Pro Paludarium tanks, which have a watertight lower section and a drain. For more water we use a made-to-measure tank.',
+      'calc-size-palu':      'We build paludariums in Exo Terra Pro Paludarium tanks, which have a watertight lower section and a drain.',
       'calc-tank-legend':    'Tank',
       'calc-tank-new':       'New tank',
       'calc-tank-new-sub':   'Exo Terra or equivalent, supplied by us',
@@ -2454,7 +2441,7 @@
         </span>
       </label>`;
   }
-    function sizeLabel(size) { return size.custom ? tr('calc-size-custom') : size.label; }
+    function sizeLabel(size) { return size.label; }
   function animalName(st) {
     if (st.animal === 'other') return st.other.trim() || tr('calc-animal-other');
     return tr('calc-animal-' + st.animal);
@@ -2496,7 +2483,7 @@
         <p class="calc-hint">${esc(tr('calc-size-hint'))}</p>
         <div class="calc-opts calc-opts-compact">
           ${forHabitat(PRICING.sizes, st.habitat).map(s => calcOption('radio', 'calc-size', s.key, st.size === s.key, sizeLabel(s),
-            s.custom ? tr('calc-size-custom-sub') : '', '',
+            '', '',
             { badge: animal.size === s.key ? tr('calc-recommended') : '' })).join('')}
         </div>
         ${st.habitat === 'paludarium' ? `<p class="calc-hint calc-hint-after">${esc(tr('calc-size-palu'))}</p>` : ''}
@@ -2607,18 +2594,14 @@
     const habitat = byKey(PRICING.habitats, st.habitat) || PRICING.habitats[0];
     const plant = byKey(PRICING.planting, st.planting) || PRICING.planting[0];
     const addons = forHabitat(PRICING.addons, st.habitat).filter(a => st.addons.includes(a.key));
-    const onRequest = !!size.custom;
     const km = deliveryKm();
     const gecko = st.withGecko ? GECKOS.find(g => g.id === st.geckoId && g.status === 'available') : null;
 
-    let total = 0;
-    if (!onRequest) {
-      total += size[bg.base] + bg.add + habitat.price + plant.price;
-      total += addons.reduce((sum, a) => sum + a.price, 0);
-      if (st.tank === 'own') total -= size.tank;
-      total += st.delivery === 'delivery' ? deliveryFee(km) : PRICING.delivery.pickup;
-      if (gecko) total += gecko.price - (PRICING.geckoBundleDiscount || 0);
-    }
+    let total = size[bg.base] + bg.add + habitat.price + plant.price;
+    total += addons.reduce((sum, a) => sum + a.price, 0);
+    if (st.tank === 'own') total -= size.tank;
+    total += st.delivery === 'delivery' ? deliveryFee(km) : PRICING.delivery.pickup;
+    if (gecko) total += gecko.price - (PRICING.geckoBundleDiscount || 0);
 
     const lines = [
       [tr('calc-k-animal'), animalName(st)],
@@ -2635,12 +2618,12 @@
 
     const r = PRICING.roundTo || 50;
     return {
-      size, bg, habitat, gecko, lines, total, onRequest,
+      size, bg, habitat, gecko, lines, total,
       low: Math.round(total * (1 - PRICING.rangePct) / r) * r,
       high: Math.round(total * (1 + PRICING.rangePct) / r) * r,
     };
   }
-  function rangeText(q) { return q.onRequest ? tr('calc-on-request') : tr('calc-range', { low: chf(q.low), high: fmtNum(q.high) }); }
+  function rangeText(q) { return tr('calc-range', { low: chf(q.low), high: fmtNum(q.high) }); }
 
   function updateCalc() {
     if (!document.getElementById('calcLines')) return;
@@ -2885,8 +2868,7 @@
       readCalcState();
       const q = calcQuote();
       const habitat = translations.de['calc-habitat-' + q.habitat.key];
-      const size = q.size.custom ? 'Sondermass' : q.size.label;
-      openQuote({ topic: 'Vivarium', subject: 'Offerte ' + habitat + ' ' + size + ', ' + calcAnimalDe(),
+      openQuote({ topic: 'Vivarium', subject: 'Offerte ' + habitat + ' ' + q.size.label + ', ' + calcAnimalDe(),
                   animal: calcAnimalDe(), config: calcConfigText() });
     });
 
