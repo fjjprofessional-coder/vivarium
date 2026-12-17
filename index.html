@@ -144,10 +144,12 @@
   .xv-anchor { position: absolute; left: 0; top: 115vh; width: 1px; height: 1px; }
   .xv-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .xv-wrap {
-    position: absolute; left: 0; right: 0; top: 68px; bottom: 0; overflow: hidden;
-    -webkit-mask-image: linear-gradient(transparent 0, #000 4%, #000 96%, transparent 100%);
-            mask-image: linear-gradient(transparent 0, #000 4%, #000 96%, transparent 100%);
+    position: absolute; left: 0; right: 0; top: 68px; bottom: 0; overflow: hidden; contain: strict;
   }
+  /* Soft top and bottom edges: two fixed gradients, much cheaper than a mask over moving layers */
+  .xv-wrap::before, .xv-wrap::after { content: ''; position: absolute; left: 0; right: 0; height: 4%; z-index: 6; pointer-events: none; }
+  .xv-wrap::before { top: 0; background: linear-gradient(#000, transparent); }
+  .xv-wrap::after { bottom: 0; background: linear-gradient(transparent, #000); }
   .xv-stage { position: absolute; left: 0; top: 0; width: 864px; height: 1152px; transform-origin: 0 0; will-change: transform; }
   .xv-photo { position: absolute; max-width: none; z-index: 5; will-change: opacity; }
   .xv-l { position: absolute; max-width: none; will-change: transform, opacity; transition: opacity .35s; }
@@ -2947,20 +2949,19 @@
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 899px)');
       const VIEW0 = [62, 1062], VIEW1 = [-175, 1365];     /* whole tank, and everything apart */
       const S0 = .22, S1 = .84;                           /* scroll range of the eleven steps */
-      let W = 1, H = 1, top = 0, span = 1, introH = 0, svcH = 0, capH = 0, ticking = false, step = -2, chapter = -2;
+      let W = 1, H = 1, top = 0, span = 1, introH = 0, svcH = 0, capH = 0, step = -2, chapter = -2;
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
       const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const cam = t => .5 - .5 * Math.cos(Math.PI * t);                 /* gentler curve for camera moves */
       const swap = el => { el.classList.remove('xv-swap'); void el.offsetWidth; el.classList.add('xv-swap'); };
       function measure() {
         W = wrap.clientWidth; H = wrap.clientHeight;
         introH = intro.offsetHeight; svcH = svc.offsetHeight; capH = cap.offsetHeight;
         top = sec.getBoundingClientRect().top + scrollY; span = Math.max(1, sec.offsetHeight - innerHeight);
         anchor.style.top = Math.round(span * (S0 + .015)) + 'px';
-        update();
+        pA = pS = target(); lastY = scrollY; update(pS);
       }
-      function update() {
-        ticking = false;
-        const p = reduce ? 0 : clamp((scrollY - top) / span, 0, 1);
+      function update(p) {
         const it = ease(clamp((p - .025) / .06, 0, 1));                        /* hero text out */
         const e = p < .06 ? 0 : p < S0 ? ease((p - .06) / (S0 - .06)) : p < S1 ? 1 : p < .93 ? 1 - ease((p - S1) / (.93 - S1)) : 0;
         /* Space kept free for the text blocks on phones */
@@ -2971,10 +2972,11 @@
           bb = H - ((1 - it) * introH * .8 + it * (18 + cf * (capH - 8)));
         }
         let vt = VIEW0[0] + (VIEW1[0] - VIEW0[0]) * e, vb = VIEW0[1] + (VIEW1[1] - VIEW0[1]) * e;
-        const fa = clamp((p - S0) / .04, 0, 1) * clamp((S1 - p) / .04, 0, 1);  /* camera glides from part to part */
+        /* camera glides from part to part; zooming in and out overlaps the explode and reassemble phases */
+        const fa = cam(clamp((p - S0 + .04) / .07, 0, 1)) * cam(clamp((S1 + .05 - p) / .07, 0, 1));
         if (fa > 0) {
-          const f = clamp((p - S0) / (S1 - S0) * STEPS.length - .5, 0, STEPS.length - 1), i = Math.floor(f), w = ease(clamp((f - i - .25) / .5, 0, 1));
-          const A = FOCUS[i], B = FOCUS[Math.min(i + 1, STEPS.length - 1)], c = A[0] + (B[0] - A[0]) * w, h = A[1] + (B[1] - A[1]) * w, k = ease(fa);
+          const f = clamp((p - S0) / (S1 - S0) * STEPS.length - .5, 0, STEPS.length - 1), i = Math.floor(f), w = cam(f - i);  /* zoom across the whole step */
+          const A = FOCUS[i], B = FOCUS[Math.min(i + 1, STEPS.length - 1)], c = A[0] + (B[0] - A[0]) * w, h = A[1] + (B[1] - A[1]) * w, k = fa;
           const ct = clamp(c - h / 2, VIEW1[0], VIEW1[1] - h);
           vt += (ct - vt) * k; vb += (ct + h - vb) * k;
         }
@@ -3015,7 +3017,26 @@
         scrollTo({ top: top + sec.offsetHeight - 68, behavior: 'instant' });
       });
       window.xvRefresh = () => { step = chapter = -2; measure(); };
-      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      /* The animation glides after the scroll position instead of jumping with it, so mouse-wheel
+         steps of about 100 px turn into one smooth movement. The page itself scrolls normally. */
+      const fine = matchMedia('(pointer: fine)');
+      let pA = 0, pS = 0, lastT = 0, lastY = 0, running = false;
+      function target() { return reduce ? 0 : clamp((scrollY - top) / span, 0, 1); }
+      function frame(t) {
+        const pT = target(), dt = lastT ? Math.min(64, t - lastT) : 16;
+        lastT = t;
+        if (Math.abs(scrollY - lastY) > innerHeight * 1.5) pA = pS = pT;     /* jumps (links, skip button): no replay */
+        else {
+          /* two easing stages in a row: movement speeds up and slows down gently instead of starting at full speed */
+          const k = 1 - Math.exp(-dt / (fine.matches ? 85 : 40));
+          pA += (pT - pA) * k; pS += (pA - pS) * k;
+        }
+        lastY = scrollY;
+        if (Math.abs(pT - pS) < 2e-4 && Math.abs(pT - pA) < 2e-4) pA = pS = pT;
+        update(pS);
+        if (pS !== pT) requestAnimationFrame(frame); else { running = false; lastT = 0; }
+      }
+      addEventListener('scroll', () => { if (!running) { running = true; requestAnimationFrame(frame); } }, { passive: true });
       addEventListener('resize', measure, { passive: true });
       addEventListener('load', measure);
       if ('ResizeObserver' in window) new ResizeObserver(measure).observe(wrap);
