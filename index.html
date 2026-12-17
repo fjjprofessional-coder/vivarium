@@ -138,39 +138,76 @@
   .mobile-nav .lang-sep { font-size: 16px; color: var(--text-secondary); opacity: 0.35; user-select: none; }
 
   /* ════════════════════ HERO ════════════════════ */
-  .hero {
-    min-height: 100vh;
-    min-height: 100svh;               /* phones: no resize while the address bar hides */
-    position: relative;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 0 100px;
-    overflow: hidden;
+  /* Hero and build-up: the tank is pinned while you scroll, comes apart part by part
+     and goes back together. Layer positions are in units of the 864 x 1152 render. */
+  .xv { position: relative; height: 560vh; background: var(--black); }
+  .xv-anchor { position: absolute; left: 0; top: 115vh; width: 1px; height: 1px; }
+  .xv-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .xv-wrap {
+    position: absolute; left: 0; right: 0; top: 68px; bottom: 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(transparent 0, #000 4%, #000 96%, transparent 100%);
+            mask-image: linear-gradient(transparent 0, #000 4%, #000 96%, transparent 100%);
   }
-  .hero-bg-img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: center center;
+  .xv-stage { position: absolute; left: 0; top: 0; width: 864px; height: 1152px; transform-origin: 0 0; will-change: transform; }
+  .xv-photo { position: absolute; max-width: none; z-index: 5; will-change: opacity; }
+  .xv-l { position: absolute; max-width: none; will-change: transform, opacity; transition: opacity .35s; }
+
+  .xv-intro { position: absolute; left: 0; right: 0; bottom: 30px; padding: 0 24px; z-index: 3; will-change: opacity, transform; }
+  .xv-intro::before {
+    content: ''; position: absolute; left: 0; right: 0; top: -70px; bottom: -30px; z-index: -1;
+    background: linear-gradient(to top, #000 0%, rgba(0,0,0,.9) 55%, rgba(0,0,0,.6) 78%, transparent 100%);
   }
-  @media (max-width: 768px) {
-    .hero-bg-img { object-position: center 20%; }
+  .xv-hint { margin-top: 22px; font-size: 12px; color: var(--text-dim); }
+  @media (max-width: 899px) {
+    .xv-intro .hero-eyebrow { margin-bottom: 16px; }
+    .xv-intro .hero-title { font-size: clamp(42px, 12vw, 60px); margin-bottom: 18px; }
+    .xv-intro .hero-sub { font-size: 14px; margin-bottom: 22px; }
+    .xv-hint { margin-top: 14px; }
   }
-  /* Darkens the photo (replaces the old CSS filter) and keeps the text side readable */
-  .hero-overlay {
-    position: absolute; inset: 0;
-    background:
-      linear-gradient(to right, rgba(11,11,9,0.72) 0%, rgba(11,11,9,0.45) 45%, rgba(11,11,9,0.12) 80%),
-      linear-gradient(to bottom, rgba(11,11,9,0.55) 0%, rgba(11,11,9,0.25) 30%, rgba(11,11,9,0.55) 70%, rgba(19,19,17,1) 100%);
+
+  .xv-svc, .xv-cap { position: absolute; left: 0; right: 0; padding: 0 20px; z-index: 3; opacity: 0; transition: opacity .35s; pointer-events: none; }
+  .xv-svc { top: 68px; padding-top: 14px; padding-bottom: 26px; min-height: 178px; background: linear-gradient(#000 72%, transparent); }
+  .xv-cap { bottom: 22px; padding-top: 26px; min-height: 112px; background: linear-gradient(to top, #000 74%, transparent);
+            display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; align-content: start; align-items: baseline; }
+  .xv.svc-on .xv-svc, .xv.cap-on .xv-cap { opacity: 1; pointer-events: auto; }
+  .xv-swap { animation: xvIn .4s var(--ease); }
+  @keyframes xvIn { from { opacity: 0; transform: translateY(6px); } }
+  .xv-svc-n { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  .xv-svc-t { font-family: var(--font-display); font-size: 24px; font-weight: 300; color: var(--white); letter-spacing: -0.02em; line-height: 1.1; }
+  .xv-svc-d { font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); margin-top: 6px; max-width: 44ch; }
+  .xv .xv-svc-cta { margin-top: 14px; display: none; }
+  .xv.svc-last .xv-svc-cta { display: inline-flex; }
+  .xv-num { font-size: 12px; color: var(--bright-green); font-variant-numeric: tabular-nums; grid-row: span 2; }
+  .xv-cap b { font-weight: 500; font-size: 17px; color: var(--white); }
+  .xv-cap small { font-size: 13.5px; line-height: 1.45; color: var(--text-secondary); }
+  .xv-ai { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 4; text-align: center; font-size: 10.5px; color: var(--text-dim); padding: 0 12px; }
+
+  /* Services as plain text: visually hidden unless motion is reduced */
+  .xv-static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .xv-static-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+
+  @media (min-width: 900px) {
+    .xv-wrap { left: 46%; right: 48px; top: 92px; bottom: 28px; }
+    .xv-intro { left: 72px; right: auto; width: 40%; max-width: 600px; top: 50%; bottom: auto; padding: 0; translate: 0 -50%; }
+    .xv-intro::before { display: none; }
+    .xv-intro .hero-title { font-size: clamp(56px, 6.4vw, 104px); }
+    .xv-svc, .xv-cap { left: 72px; right: auto; width: 36%; max-width: 480px; padding: 0; background: none; min-height: 0; }
+    .xv-svc { top: auto; bottom: 53%; }
+    .xv-cap { top: 53%; bottom: auto; padding-top: 28px; border-top: 1px solid var(--border-mid); }
+    .xv-svc-t { font-size: clamp(30px, 3.2vw, 44px); }
+    .xv-svc-d { font-size: 15px; margin-top: 12px; }
+    .xv-cap b { font-size: 20px; }
+    .xv-cap small { font-size: 15px; }
+    .xv-ai { left: 46%; right: 48px; bottom: 8px; text-align: right; padding: 0; }
   }
-  @media (max-width: 768px) {
-    /* Text runs across the full width on phones: darken from the bottom up */
-    .hero-overlay {
-      background: linear-gradient(to top, rgba(19,19,17,1) 0%, rgba(11,11,9,0.82) 35%, rgba(11,11,9,0.55) 65%, rgba(11,11,9,0.45) 100%);
-    }
+  @media (min-width: 900px) and (max-width: 1100px) {
+    .xv-intro, .xv-svc, .xv-cap { left: 40px; }
   }
-  .hero-content {
-    position: relative; z-index: 2;
-    padding: 0 72px; max-width: 1200px;
+  @media (prefers-reduced-motion: reduce) {
+    .xv { height: auto; }
+    .xv-pin { position: relative; }
+    .xv-svc, .xv-cap { display: none; }
+    .xv-static { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: 72px 24px; }
   }
   .hero-eyebrow {
     font-size: 12px; font-weight: 400; color: rgba(240,237,229,0.72);
@@ -309,24 +346,7 @@
   }
   .section-title em { font-style: normal; color: var(--bright-green); }
 
-  /* ════════════════════ SERVICES ════════════════════ */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    border: 1px solid var(--border);
-    background: var(--border);
-    border-radius: 4px; overflow: hidden;
-  }
-  /* Information only, not clickable: no hover state */
-  .service-card {
-    background: var(--black);
-    padding: 32px 28px;
-    position: relative; overflow: hidden;
-  }
-  .section-alt .service-card { background: var(--off-black); }
-  @media (min-width: 1101px) { .services-grid { grid-template-columns: repeat(4, 1fr); } }
-  .service-icon { width: 28px; height: 28px; color: var(--text-secondary); margin-bottom: 20px; }
+  /* ════════════════════ SERVICES (plain-text copy in the hero) ════════════════════ */
   .service-title {
     font-family: var(--font-display);
     font-size: 20px; font-weight: 400;
@@ -338,37 +358,18 @@
     color: var(--text-secondary); line-height: 1.78;
   }
 
-  /* ════════════════════ ABOUT ════════════════════ */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 72px; align-items: center;
+  /* ════════════════════ ABOUT / STORY ════════════════════ */
+  .story-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 72px; align-items: start; }
+  .story-text { padding-top: 34px; }
+  .story-gallery { columns: 4 220px; column-gap: 12px; margin-top: 48px; }
+  .story-ph { position: relative; margin: 0 0 12px; break-inside: avoid; border-radius: 3px; overflow: hidden; background: #111; }
+  .story-ph img { width: 100%; height: auto; display: block; }
+  .story-ph figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 10px;
+    font-size: 12px; color: var(--off-white);
+    background: linear-gradient(to top, rgba(0,0,0,.72), transparent);
   }
-  .about-visual { position: relative; }
-  .about-img-wrap {
-    position: relative; border-radius: 3px;
-    overflow: hidden; aspect-ratio: 3/4;
-  }
-  .about-img-wrap img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .about-img-wrap::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(19,19,17,0.5) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .about-img-accent {
-    position: absolute;
-    bottom: -28px; right: -28px;
-    width: 46%; aspect-ratio: 2/3;
-    border-radius: 3px; overflow: hidden;
-    border: 3px solid var(--black);
-    box-shadow: 0 20px 48px rgba(0,0,0,0.5);
-    z-index: 1;
-  }
-  .about-img-accent img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .story-credit { margin-top: 16px; font-size: 12px; color: var(--text-dim); }
   .about-title {
     font-family: var(--font-display);
     font-size: clamp(30px, 3.8vw, 48px);
@@ -382,21 +383,6 @@
     color: var(--text-secondary); line-height: 1.82;
     margin-bottom: 18px;
   }
-  .about-pillars { margin-top: 40px; }
-  .about-pillar {
-    display: flex; align-items: flex-start; gap: 16px;
-    padding: 16px 0; border-bottom: 1px solid var(--border);
-  }
-  .about-pillar:first-child { border-top: 1px solid var(--border); }
-  .about-pillar-dot {
-    width: 5px; height: 5px; border-radius: 50%;
-    background: var(--leaf-green); margin-top: 8px; flex-shrink: 0;
-  }
-  .about-pillar-title {
-    font-size: 13px; font-weight: 500;
-    color: var(--white); margin-bottom: 3px;
-  }
-  .about-pillar-body { font-size: 12px; font-weight: 400; color: var(--text-secondary); line-height: 1.65; }
 
   /* ════════════════════ PORTFOLIO ════════════════════ */
   .portfolio-grid {
@@ -614,12 +600,10 @@
   @media (max-width: 1100px) {
     nav { padding: 0 36px; }
     .section { padding: 88px 40px; }
-    .hero-content { padding: 0 40px; }
-    .hero-scroll { right: 40px; }
     .statement { padding: 80px 40px; }
     .cta-section { padding: 100px 40px; }
     footer { padding: 52px 40px 36px; }
-    .about-grid { gap: 48px; }
+    .story-head { gap: 24px 48px; }
     .portfolio-grid { grid-template-columns: 1fr 1fr; }
     .portfolio-grid > *:first-child { grid-column: span 2; }
     .process-grid { grid-template-columns: repeat(2,1fr); }
@@ -633,14 +617,15 @@
     .nav-links, .nav-cta { display: none; }
     .nav-hamburger { display: flex; }
     .section { padding: 72px 24px; }
-    .hero-content { padding: 0 24px; }
-    .hero-scroll { right: 24px; }
-    .hero { padding-bottom: 80px; }
     .statement { padding: 64px 24px; }
-    .about-grid { grid-template-columns: 1fr; gap: 40px; }
-    .about-visual { order: -1; }
-    .about-img-accent { display: none; }
-    .services-grid { grid-template-columns: 1fr; }
+    .story-head { grid-template-columns: 1fr; }
+    .story-text { padding-top: 0; }
+    /* Photos as a swipe row on phones */
+    .story-gallery { columns: auto; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+                     margin: 36px -24px 0; padding: 0 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .story-gallery::-webkit-scrollbar { display: none; }
+    .story-ph { flex: 0 0 auto; height: 300px; margin: 0; scroll-snap-align: center; }
+    .story-ph img { height: 100%; width: auto; }
     .portfolio-grid { grid-template-columns: 1fr; }
     .portfolio-grid > *:first-child { grid-column: span 1; }
     .process-grid { grid-template-columns: 1fr; }
@@ -1083,26 +1068,59 @@
 
 
 <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
-<section class="hero">
-  <img class="hero-bg-img" src="./images/hero-background.jpg" alt="Bioaktives Vivarium von Vivarium Atelier" fetchpriority="high" decoding="async">
-  <div class="hero-overlay"></div>
-
-  <div class="hero-content">
-    <div class="hero-eyebrow" data-i18n="hero-eyebrow">Bioaktive Vivariumgestaltung · Schweiz</div>
-    <h1 class="hero-title" data-i18n-html="hero-title">
-      Natürliche<br>
-      Vivarium-<br>
-      <em>gestaltung</em>
-    </h1>
-    <p class="hero-sub" data-i18n="hero-sub">
-      Bioaktive Terrarien, von Hand gebaut in Basel, mit lebenden Pflanzen und Aufräumtrupp. Für die Region Basel und die ganze Schweiz.
-    </p>
-    <div class="hero-actions">
-      <a href="#portfolio" class="btn-primary" data-i18n="hero-btn-primary">Portfolio ansehen</a>
-      <a href="#preisrechner" class="btn-ghost" data-i18n="hero-btn-price">Vivarium planen</a>
+<section class="xv" id="aufbau">
+  <span class="xv-anchor" id="dienstleistungen" aria-hidden="true"></span>
+  <div class="xv-pin">
+    <div class="xv-wrap" id="xvWrap" aria-hidden="false">
+      <div class="xv-stage" id="xvStage">
+        <img class="xv-photo" id="xvPhoto" src="./images/aufbau/vivarium.webp" alt="KI-generierte Illustration eines bepflanzten Regenwald-Vivariums mit Felsrückwand" data-i18n-alt="xv-photo-alt" fetchpriority="high" decoding="async" style="left:20px;top:30px;width:824px;height:1070px">
+        <img class="xv-l" data-k="rock" data-dx="0" data-dy="-120" data-s="0.82" src="./images/aufbau/rock.webp" alt="" style="left:102px;top:184px;width:661px;height:710px" decoding="async">
+        <img class="xv-l" data-k="plants_back" data-dx="0" data-dy="-90" data-s="0.87" src="./images/aufbau/plants_back.webp" alt="" style="left:123px;top:213px;width:629px;height:713px" decoding="async">
+        <img class="xv-l" data-k="branches" data-dx="0" data-dy="-60" data-s="0.92" src="./images/aufbau/branches.webp" alt="" style="left:105px;top:186px;width:589px;height:676px" decoding="async">
+        <img class="xv-l" data-k="plants_mid" data-dx="0" data-dy="-30" data-s="0.97" src="./images/aufbau/plants_mid.webp" alt="" style="left:120px;top:267px;width:563px;height:523px" decoding="async">
+        <img class="xv-l" data-k="plants_front" data-dx="0" data-dy="0" data-s="1.02" src="./images/aufbau/plants_front.webp" alt="" style="left:151px;top:657px;width:597px;height:233px" decoding="async">
+        <img class="xv-l" data-k="litter" data-dx="0" data-dy="110" data-s="1" src="./images/aufbau/litter.webp" alt="" style="left:95px;top:906px;width:676px;height:34px" decoding="async">
+        <img class="xv-l" data-k="soil" data-dx="0" data-dy="160" data-s="1" src="./images/aufbau/soil.webp" alt="" style="left:95px;top:932px;width:676px;height:74px" decoding="async">
+        <img class="xv-l" data-k="mesh" data-dx="0" data-dy="205" data-s="1" src="./images/aufbau/mesh.webp" alt="" style="left:95px;top:979px;width:676px;height:33px" decoding="async">
+        <img class="xv-l" data-k="leca" data-dx="0" data-dy="250" data-s="1" src="./images/aufbau/leca.webp" alt="" style="left:95px;top:987px;width:676px;height:44px" decoding="async">
+        <img class="xv-l" data-k="lava" data-dx="0" data-dy="300" data-s="1.04" src="./images/aufbau/lava.webp" alt="" style="left:95px;top:985px;width:676px;height:46px" decoding="async">
+        <img class="xv-l" data-k="glass" data-dx="0" data-dy="0" data-s="1.07" src="./images/aufbau/glass.webp" alt="" style="left:71px;top:129px;width:722px;height:946px" decoding="async">
+        <img class="xv-l" data-k="misting" data-dx="0" data-dy="-165" data-s="1" src="./images/aufbau/misting.webp" alt="" style="left:109px;top:152px;width:646px;height:298px" decoding="async">
+        <img class="xv-l" data-k="light" data-dx="0" data-dy="-235" data-s="1" src="./images/aufbau/light.webp" alt="" style="left:99px;top:80px;width:652px;height:53px" decoding="async">
+      </div>
     </div>
+
+    <div class="xv-intro" id="xvIntro">
+      <div class="hero-eyebrow" data-i18n="hero-eyebrow">Bioaktive Vivariumgestaltung · Schweiz</div>
+      <h1 class="hero-title" data-i18n-html="hero-title">Natürliche<br>Vivarium-<br><em>gestaltung</em></h1>
+      <p class="hero-sub" data-i18n="hero-sub">Bioaktive Terrarien, von Hand gebaut in Basel, mit lebenden Pflanzen und Aufräumtrupp. Für die Region Basel und die ganze Schweiz.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn-primary" data-i18n="hero-btn-primary">Portfolio ansehen</a>
+        <a href="#preisrechner" class="btn-ghost" data-i18n="hero-btn-price">Vivarium planen</a>
+      </div>
+      <p class="xv-hint" data-i18n="xv-hint">Scrollen Sie weiter: So ist ein Vivarium aufgebaut.</p>
+    </div>
+
+    <div class="xv-svc" id="xvSvc" aria-hidden="true">
+      <span class="xv-svc-n" id="xvSvcN"></span>
+      <h2 class="xv-svc-t" id="xvSvcT"></h2>
+      <p class="xv-svc-d" id="xvSvcD"></p>
+      <a href="#preisrechner" class="btn-link xv-svc-cta" id="xvSvcCta" tabindex="-1"><span data-i18n="hero-btn-price">Vivarium planen</span> <span class="arr">→</span></a>
+    </div>
+    <div class="xv-cap" id="xvCap" aria-hidden="true"><span class="xv-num" id="xvNum"></span><b id="xvT"></b><small id="xvD"></small></div>
+    <p class="xv-ai" data-i18n="xv-ai">KI-generierte Illustration, kein Foto eines echten Vivariums</p>
   </div>
 
+  <!-- The same services as plain text: read by screen readers and search engines, shown when motion is reduced -->
+  <div class="xv-static">
+    <h2 class="section-title" data-i18n-html="services-title">Was wir <em>anbieten</em></h2>
+    <div class="xv-static-grid">
+      <div><h3 class="service-title" data-i18n="xv-svc1-t">Artenplanung</h3><p class="service-body" data-i18n="xv-svc1-d">Licht, Luftfeuchtigkeit und Wärme werden genau auf Ihr Tier abgestimmt.</p></div>
+      <div><h3 class="service-title" data-i18n="xv-svc2-t">Individuelle Gestaltung</h3><p class="service-body" data-i18n="xv-svc2-d">Das Glasterrarium ist ein Standardmodell. Felsrückwand, Äste und Bepflanzung gestalten wir für jedes Vivarium neu.</p></div>
+      <div><h3 class="service-title" data-i18n="xv-svc3-t">Bioaktive Lebensräume</h3><p class="service-body" data-i18n="xv-svc3-d">Ein Aufräumtrupp aus Springschwänzen und Asseln hält zusammen mit den lebenden Pflanzen das Ökosystem im Gleichgewicht. Das spart Pflegeaufwand.</p></div>
+      <div><h3 class="service-title" data-i18n="xv-svc4-t">Beratung und Übergabe</h3><p class="service-body" data-i18n="xv-svc4-d">Für Einsteiger und erfahrene Halter. Wir übergeben das Vivarium eingelaufen und zeigen Ihnen, wie Sie es pflegen.</p></div>
+    </div>
+  </div>
 </section>
 
 
@@ -1118,102 +1136,30 @@
 </div>
 
 
-<!-- ═══════════════════════════════ SERVICES ═══════════════════════════════ -->
-<section class="section" id="dienstleistungen">
-  <span class="section-label" data-i18n="services-label">Unsere Dienstleistungen</span>
-  <h2 class="section-title" data-i18n-html="services-title">Was wir <em>anbieten</em></h2>
-
-  <div class="services-grid">
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 4C10 6 7 12 9 18S16 28 21 26S28 19 26 13S20 2 16 4Z"/>
-        <path d="M16 4L16 26M16 13C19 11 22 12 23 15M16 17C13 15 10 16 9 19"/>
-      </svg>
-      <h3 class="service-title" data-i18n="service1-title">Massgeschneidertes Design</h3>
-      <p class="service-body" data-i18n="service1-body">Von der ersten Skizze bis zum fertigen Produkt kreieren wir individuelle Terrarien, die sich nahtlos in Ihre Inneneinrichtung einfügen.</p>
-    </div>
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="16" cy="16" r="11"/>
-        <path d="M16 8v8l5 3"/>
-        <circle cx="16" cy="16" r="3" fill="currentColor" stroke="none" opacity="0.3"/>
-      </svg>
-      <h3 class="service-title" data-i18n="service2-title">Artenplanung</h3>
-      <p class="service-body" data-i18n="service2-body">Lebensräume, die genau auf Luftfeuchtigkeit, Licht und Wärme für Ihr Tier abgestimmt sind.</p>
-    </div>
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M5 27L13 15L19 21L23 13L28 4"/>
-        <circle cx="28" cy="4" r="2" fill="currentColor" stroke="none" opacity="0.4"/>
-        <path d="M8 30C8 27 11 24 15 25S20 29 17 31"/>
-        <path d="M20 30C21 27 24 26 27 27"/>
-      </svg>
-      <h3 class="service-title" data-i18n="service3-title">Bioaktive Lebensräume</h3>
-      <p class="service-body" data-i18n="service3-body">Sich selbst erhaltende Ökosysteme mit „Aufräumtrupps" und lebender Flora für einen wartungsarmen, natürlichen Kreislauf.</p>
-    </div>
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="16" cy="16" r="11"/>
-        <path d="M12 14C12 12 14 10 16 10C18 10 20 11 20 13C20 15 18 16 16 17M16 21v1"/>
-      </svg>
-      <h3 class="service-title" data-i18n="service4-title">Expertenberatung</h3>
-      <p class="service-body" data-i18n="service4-body">Professionelle Beratung für Anfänger und fortgeschrittene Tierhalter, um einen langfristigen biologischen Erfolg zu gewährleisten.</p>
-    </div>
-
-  </div>
-</section>
-
-
 <!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
 <section class="section section-alt" id="atelier">
-  <div class="about-grid">
-
-    <div class="about-visual">
-      <div class="about-img-wrap">
-        <img src="./images/vivarium-about.jpg" alt="Bioaktiver Lebensraum von Vivarium Atelier" loading="lazy">
-      </div>
-    </div>
-
+  <div class="story-head">
     <div>
-      <span class="section-label" data-i18n="about-label">Das Atelier</span>
-      <h2 class="about-title" data-i18n-html="about-title">Biologisches Wissen trifft <em>handwerkliche Sorgfalt</em></h2>
-      <p class="about-body" data-i18n="about-body1">
-        Vivarium Atelier ist ein Schweizer Studio für massgeschneiderte, bioaktive Lebensräume. Wir verbinden jahrelange Erfahrung in der Terraristik mit einem hohen Qualitätsanspruch im Handwerk.
-      </p>
-      <p class="about-body" data-i18n="about-body2">
-        Jedes Vivarium wird individuell geplant und von Hand gebaut, mit naturbelassenen Materialien, lebenden Pflanzen und einem Aufräumtrupp, der das Ökosystem langfristig gesund hält.
-      </p>
-
-      <div class="about-pillars">
-        <div class="about-pillar">
-          <div class="about-pillar-dot"></div>
-          <div>
-            <div class="about-pillar-title" data-i18n="pillar1-title">Naturbelassene Materialien</div>
-            <p class="about-pillar-body" data-i18n="pillar1-body">Echtholz, Naturstein, Sphagnum-Moos und tropische Pflanzen werden sorgfältig ausgewählt und professionell aufbereitet.</p>
-          </div>
-        </div>
-        <div class="about-pillar">
-          <div class="about-pillar-dot"></div>
-          <div>
-            <div class="about-pillar-title" data-i18n="pillar2-title">Artgerechte Haltung im Fokus</div>
-            <p class="about-pillar-body" data-i18n="pillar2-body">Die Bedürfnisse Ihrer Tiere stehen immer an erster Stelle. Ästhetik und Funktion gehen dabei Hand in Hand.</p>
-          </div>
-        </div>
-        <div class="about-pillar">
-          <div class="about-pillar-dot"></div>
-          <div>
-            <div class="about-pillar-title" data-i18n="pillar3-title">Übergabe und Begleitung</div>
-            <p class="about-pillar-body" data-i18n="pillar3-body">Wir übergeben das Vivarium stabilisiert und eingerichtet, mit vollständiger Einführung in die Pflege Ihres neuen Lebensraumes.</p>
-          </div>
-        </div>
-      </div>
+      <span class="section-label" data-i18n="about-label">Über mich</span>
+      <h2 class="about-title" data-i18n-html="about-title">Aus Leidenschaft für <em>Reptilien und Amphibien</em></h2>
     </div>
-
+    <div class="story-text">
+      <p class="about-body" data-i18n="about-body1">Die Herpetologie fasziniert mich seit vielen Jahren. Am liebsten bin ich nachts mit der Stirnlampe unterwegs und suche Schlangen, Geckos und Chamäleons in ihrem natürlichen Lebensraum. Was ich dort beobachte, fliesst in jedes Vivarium ein, das ich baue.</p>
+      <p class="about-body" data-i18n="about-body2">Vivarium Atelier ist für mich vor allem ein Hobby, das ich mit der Community teilen möchte. Würde ich es nur des Geldes wegen machen, müssten die Vivarien deutlich mehr kosten. Mir ist wichtiger, dass Tiere ein gutes Zuhause bekommen und mehr Menschen Freude an ihnen haben.</p>
+      <p class="about-body" data-i18n="about-body3">Ich möchte die Natur erhalten, die wir noch haben. Deshalb arbeite ich an Naturschutzreisen: Exkursionen, auf denen Sie selbst Reptilien und Amphibien in freier Wildbahn suchen und mit Ihrer Teilnahme lokale Forschende bei ihrer Arbeit finanziell unterstützen. Mehr dazu bald hier.</p>
+    </div>
   </div>
+  <div class="story-gallery">
+    <figure class="story-ph"><img src="./images/herping/lappenchamaeleon.webp" width="933" height="1400" alt="Lappenchamäleon" loading="lazy" decoding="async" data-i18n-alt="herp-lappenchamaeleon"><figcaption data-i18n="herp-lappenchamaeleon">Lappenchamäleon</figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/tigernatter.webp" width="1400" height="933" alt="Tigernatter" loading="lazy" decoding="async" data-i18n-alt="herp-tigernatter"><figcaption data-i18n="herp-tigernatter">Tigernatter</figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/springspinne.webp" width="1400" height="933" alt="Springspinne" loading="lazy" decoding="async" data-i18n-alt="herp-springspinne"><figcaption data-i18n="herp-springspinne">Springspinne</figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/buschnatter.webp" width="1400" height="927" alt="Gefleckte Buschnatter" loading="lazy" decoding="async" data-i18n-alt="herp-buschnatter"><figcaption data-i18n="herp-buschnatter">Gefleckte Buschnatter</figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/agame.webp" width="800" height="1200" alt="Agame" loading="lazy" decoding="async" data-i18n-alt="herp-agame"><figcaption data-i18n="herp-agame">Agame</figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/gecko.webp" width="1400" height="934" alt="Halbfingergecko" loading="lazy" decoding="async" data-i18n-alt="herp-gecko"><figcaption data-i18n="herp-gecko">Halbfingergecko</figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/natter.webp" width="1400" height="933" alt="Natter im Falllaub" loading="lazy" decoding="async" data-i18n-alt="herp-natter"><figcaption data-i18n="herp-natter">Natter im Falllaub</figcaption></figure>
+    <figure class="story-ph"><img src="./images/herping/stummelschwanzchamaeleon.webp" width="1400" height="934" alt="Stummelschwanzchamäleon" loading="lazy" decoding="async" data-i18n-alt="herp-stummelschwanzchamaeleon"><figcaption data-i18n="herp-stummelschwanzchamaeleon">Stummelschwanzchamäleon</figcaption></figure>
+  </div>
+  <p class="story-credit" data-i18n="story-credit">Alle Fotos: eigene Aufnahmen. Fundorte nenne ich zum Schutz der Tiere nicht.</p>
 </section>
 
 
@@ -1642,26 +1588,6 @@
       'statement-label':     'Das Vivarium Atelier',
       'statement-text':      'Wir gestalten <em>lebendige Lebensräume</em>: bioaktive Ökosysteme, die exakt auf die Bedürfnisse Ihrer Tiere abgestimmt sind und Ihr Zuhause bereichern.',
       'statement-body':      'Jedes Vivarium entsteht aus einer Kombination von biologischem Fachwissen, handwerklicher Sorgfalt und einem Gespür für schönes Design. Das Ergebnis ist ein selbsttragendes Ökosystem, das mit der Zeit immer natürlicher wird.',
-      'services-label':      'Unsere Dienstleistungen',
-      'services-title':      'Was wir <em>anbieten</em>',
-      'service1-title':      'Massgeschneidertes Design',
-      'service1-body':       'Von der ersten Skizze bis zum fertigen Produkt kreieren wir individuelle Terrarien, die sich nahtlos in Ihre Inneneinrichtung einfügen.',
-      'service2-title':      'Artenplanung',
-      'service2-body':       'Lebensräume, die genau auf Luftfeuchtigkeit, Licht und Wärme für Ihr Tier abgestimmt sind.',
-      'service3-title':      'Bioaktive Lebensräume',
-      'service3-body':       'Sich selbst erhaltende Ökosysteme mit „Aufräumtrupps“ und lebender Flora für einen wartungsarmen, natürlichen Kreislauf.',
-      'service4-title':      'Expertenberatung',
-      'service4-body':       'Professionelle Beratung für Anfänger und fortgeschrittene Tierhalter, um einen langfristigen biologischen Erfolg zu gewährleisten.',
-      'about-label':         'Das Atelier',
-      'about-title':         'Biologisches Wissen trifft <em>handwerkliche Sorgfalt</em>',
-      'about-body1':         'Vivarium Atelier ist ein Schweizer Studio für massgeschneiderte, bioaktive Lebensräume. Wir verbinden jahrelange Erfahrung in der Terraristik mit einem hohen Qualitätsanspruch im Handwerk.',
-      'about-body2':         'Jedes Vivarium wird individuell geplant und von Hand gebaut, mit naturbelassenen Materialien, lebenden Pflanzen und einem Aufräumtrupp, der das Ökosystem langfristig gesund hält.',
-      'pillar1-title':       'Naturbelassene Materialien',
-      'pillar1-body':        'Echtholz, Naturstein, Sphagnum-Moos und tropische Pflanzen werden sorgfältig ausgewählt und professionell aufbereitet.',
-      'pillar2-title':       'Artgerechte Haltung im Fokus',
-      'pillar2-body':        'Die Bedürfnisse Ihrer Tiere stehen immer an erster Stelle. Ästhetik und Funktion gehen dabei Hand in Hand.',
-      'pillar3-title':       'Übergabe und Begleitung',
-      'pillar3-body':        'Wir übergeben das Vivarium stabilisiert und eingerichtet, mit vollständiger Einführung in die Pflege Ihres neuen Lebensraumes.',
       'portfolio-label':     'Portfolio',
       'portfolio-title':     'Aktuelle <em>Projekte</em>',
       'portfolio1-tag':      'Bioaktiv · Tropisch',
@@ -1887,6 +1813,55 @@
       'form-thanks-body':    'Wir melden uns so bald wie möglich bei dir.',
       'form-alt':            'Lieber per E-Mail?',
       'form-alt-or':         'oder auf',
+      'services-title':     'Was wir <em>anbieten</em>',
+      'xv-svc-label':       'Dienstleistung',
+      'xv-svc1-t':          'Artenplanung',
+      'xv-svc1-d':          'Licht, Luftfeuchtigkeit und Wärme werden genau auf Ihr Tier abgestimmt.',
+      'xv-svc2-t':          'Individuelle Gestaltung',
+      'xv-svc2-d':          'Das Glasterrarium ist ein Standardmodell. Felsrückwand, Äste und Bepflanzung gestalten wir für jedes Vivarium neu.',
+      'xv-svc3-t':          'Bioaktive Lebensräume',
+      'xv-svc3-d':          'Ein Aufräumtrupp aus Springschwänzen und Asseln hält zusammen mit den lebenden Pflanzen das Ökosystem im Gleichgewicht. Das spart Pflegeaufwand.',
+      'xv-svc4-t':          'Beratung und Übergabe',
+      'xv-svc4-d':          'Für Einsteiger und erfahrene Halter. Wir übergeben das Vivarium eingelaufen und zeigen Ihnen, wie Sie es pflegen.',
+      'xv-hint':            'Scrollen Sie weiter: So ist ein Vivarium aufgebaut.',
+      'xv-ai':              'KI-generierte Illustration, kein Foto eines echten Vivariums',
+      'xv-photo-alt':       'KI-generierte Illustration eines bepflanzten Regenwald-Vivariums mit Felsrückwand',
+      'xv-s1-t':            'LED-Beleuchtung',
+      'xv-s1-d':            'Tageslicht für die Pflanzen, auf Wunsch mit UVB für die Tiere.',
+      'xv-s2-t':            'Beregnungsanlage',
+      'xv-s2-d':            'Düsen sprühen nach Zeitplan und halten die Luftfeuchtigkeit hoch.',
+      'xv-s3-t':            'Glasterrarium',
+      'xv-s3-d':            'Frontöffnung mit zwei Türen und Lüftungsgitter.',
+      'xv-s4-t':            'Felsrückwand',
+      'xv-s4-d':            'Von Hand modellierter Kunstfels auf drei Seiten, mit Pflanztaschen.',
+      'xv-s5-t':            'Äste und Lianen',
+      'xv-s5-d':            'Kletterwege und Verstecke für die Tiere.',
+      'xv-s6-t':            'Lebende Pflanzen',
+      'xv-s6-d':            'Bromelien, Farne, Anthurien und Moose in drei Ebenen.',
+      'xv-s7-t':            'Laub und Moos',
+      'xv-s7-d':            'Deckung für die Tiere und Futter für den Aufräumtrupp.',
+      'xv-s8-t':            'Bioaktiver Bodengrund',
+      'xv-s8-d':            'Springschwänze und Asseln bauen Kot und Pflanzenreste ab.',
+      'xv-s9-t':            'Trennvlies',
+      'xv-s9-d':            'Hält die Erde aus der Drainage heraus.',
+      'xv-s10-t':           'Drainage',
+      'xv-s10-d':           'Blähton fängt überschüssiges Wasser auf.',
+      'xv-s11-t':           'Lavasteine',
+      'xv-s11-d':           'Schwarze Vulkansteine vor der Drainage, für einen sauberen Look von vorne.',
+      'about-label':        'Über mich',
+      'about-title':        'Aus Leidenschaft für <em>Reptilien und Amphibien</em>',
+      'about-body1':        'Die Herpetologie fasziniert mich seit vielen Jahren. Am liebsten bin ich nachts mit der Stirnlampe unterwegs und suche Schlangen, Geckos und Chamäleons in ihrem natürlichen Lebensraum. Was ich dort beobachte, fliesst in jedes Vivarium ein, das ich baue.',
+      'about-body2':        'Vivarium Atelier ist für mich vor allem ein Hobby, das ich mit der Community teilen möchte. Würde ich es nur des Geldes wegen machen, müssten die Vivarien deutlich mehr kosten. Mir ist wichtiger, dass Tiere ein gutes Zuhause bekommen und mehr Menschen Freude an ihnen haben.',
+      'about-body3':        'Ich möchte die Natur erhalten, die wir noch haben. Deshalb arbeite ich an Naturschutzreisen: Exkursionen, auf denen Sie selbst Reptilien und Amphibien in freier Wildbahn suchen und mit Ihrer Teilnahme lokale Forschende bei ihrer Arbeit finanziell unterstützen. Mehr dazu bald hier.',
+      'story-credit':       'Alle Fotos: eigene Aufnahmen. Fundorte nenne ich zum Schutz der Tiere nicht.',
+      'herp-lappenchamaeleon': 'Lappenchamäleon',
+      'herp-tigernatter':   'Tigernatter',
+      'herp-springspinne':  'Springspinne',
+      'herp-buschnatter':   'Gefleckte Buschnatter',
+      'herp-agame':         'Agame',
+      'herp-gecko':         'Halbfingergecko',
+      'herp-natter':        'Natter im Falllaub',
+      'herp-stummelschwanzchamaeleon': 'Stummelschwanzchamäleon',
     },
     en: {
       'nav-services':        'Services',
@@ -1902,26 +1877,6 @@
       'statement-label':     'Vivarium Atelier',
       'statement-text':      'We create <em>living habitats</em>: bioactive ecosystems tailored to the needs of your animals, enriching your home.',
       'statement-body':      'Every vivarium is born from a combination of biological expertise, artisanal care, and a sense for good design. The result is a self-sustaining ecosystem that grows ever more natural with time.',
-      'services-label':      'Our Services',
-      'services-title':      'What we <em>offer</em>',
-      'service1-title':      'Bespoke Design',
-      'service1-body':       'From the initial sketch to the finished piece, we craft individual terrariums that integrate seamlessly into your interior.',
-      'service2-title':      'Species Planning',
-      'service2-body':       'Habitats matched to the humidity, light and temperature your animal needs.',
-      'service3-title':      'Bioactive Habitats',
-      'service3-body':       'Self-sustaining ecosystems with cleanup crews and living flora for a low-maintenance, natural cycle.',
-      'service4-title':      'Expert Consultation',
-      'service4-body':       'Professional guidance for beginners and experienced keepers alike, ensuring long-term biological success.',
-      'about-label':         'The Atelier',
-      'about-title':         'Biological knowledge meets <em>artisanal care</em>',
-      'about-body1':         'Vivarium Atelier is a Swiss studio for bespoke, bioactive living spaces. We combine years of terrarium expertise with a high standard of craftsmanship.',
-      'about-body2':         'Every vivarium is individually planned and hand-built, using natural materials, living plants, and a cleanup crew that keeps the ecosystem healthy for years to come.',
-      'pillar1-title':       'Natural Materials',
-      'pillar1-body':        'Real wood, natural stone, sphagnum moss, and tropical plants are carefully selected and professionally prepared.',
-      'pillar2-title':       'Species Welfare First',
-      'pillar2-body':        'The needs of your animals always come first. Aesthetics and function work hand in hand.',
-      'pillar3-title':       'Handover & Support',
-      'pillar3-body':        'We hand over the vivarium stabilised and fully set up, with a complete introduction to the care of your new living space.',
       'portfolio-label':     'Portfolio',
       'portfolio-title':     'Recent <em>Projects</em>',
       'portfolio1-tag':      'Bioactive · Tropical',
@@ -2147,6 +2102,55 @@
       'form-thanks-body':    'We will get back to you as soon as we can.',
       'form-alt':            'Prefer email?',
       'form-alt-or':         'or on',
+      'services-title':     'What we <em>offer</em>',
+      'xv-svc-label':       'Service',
+      'xv-svc1-t':          'Species planning',
+      'xv-svc1-d':          'Light, humidity and warmth matched exactly to your animal.',
+      'xv-svc2-t':          'Individual design',
+      'xv-svc2-d':          'The glass tank is a standard model. The rock background, branches and planting are designed anew for every vivarium.',
+      'xv-svc3-t':          'Bioactive habitats',
+      'xv-svc3-d':          'A clean-up crew of springtails and isopods works with the living plants to keep the ecosystem in balance, so there is less upkeep.',
+      'xv-svc4-t':          'Advice and handover',
+      'xv-svc4-d':          'For beginners and experienced keepers. We hand over the vivarium fully established and show you how to look after it.',
+      'xv-hint':            'Keep scrolling to see how a vivarium is built.',
+      'xv-ai':              'AI-generated illustration, not a photo of a real vivarium',
+      'xv-photo-alt':       'AI-generated illustration of a planted rainforest vivarium with a rock background',
+      'xv-s1-t':            'LED lighting',
+      'xv-s1-d':            'Daylight for the plants, with UVB for the animals if needed.',
+      'xv-s2-t':            'Misting system',
+      'xv-s2-d':            'Nozzles spray on a timer and keep the humidity high.',
+      'xv-s3-t':            'Glass terrarium',
+      'xv-s3-d':            'Front opening with two doors and a ventilation grille.',
+      'xv-s4-t':            'Rock background',
+      'xv-s4-d':            'Hand-sculpted artificial rock on three sides, with planting pockets.',
+      'xv-s5-t':            'Branches and vines',
+      'xv-s5-d':            'Climbing routes and hiding places for the animals.',
+      'xv-s6-t':            'Living plants',
+      'xv-s6-d':            'Bromeliads, ferns, anthuriums and mosses on three levels.',
+      'xv-s7-t':            'Leaf litter and moss',
+      'xv-s7-d':            'Cover for the animals and food for the clean-up crew.',
+      'xv-s8-t':            'Bioactive substrate',
+      'xv-s8-d':            'Springtails and isopods break down droppings and plant debris.',
+      'xv-s9-t':            'Separation mesh',
+      'xv-s9-d':            'Keeps the soil out of the drainage.',
+      'xv-s10-t':           'Drainage',
+      'xv-s10-d':           'Clay balls collect excess water.',
+      'xv-s11-t':           'Lava stones',
+      'xv-s11-d':           'Black volcanic stones in front of the drainage, for a clean look from the front.',
+      'about-label':        'About me',
+      'about-title':        'Out of passion for <em>reptiles and amphibians</em>',
+      'about-body1':        'Herpetology has fascinated me for many years. My favourite thing is heading out at night with a head torch to look for snakes, geckos and chameleons in their natural habitat. What I see there goes into every vivarium I build.',
+      'about-body2':        'For me, Vivarium Atelier is above all a hobby I want to share with the community. If I did this for the money, the vivariums would have to cost a lot more. What matters more to me is that animals get a good home and more people come to enjoy them.',
+      'about-body3':        'I want to protect the nature we still have. That is why I am working on conservation tours: trips where you search for reptiles and amphibians in the wild yourself, and your place on the trip helps fund local scientists in their research. More on this here soon.',
+      'story-credit':       'All photos are my own. I do not share where they were taken, to protect the animals.',
+      'herp-lappenchamaeleon': 'Flap-necked chameleon',
+      'herp-tigernatter':   'Tiger snake',
+      'herp-springspinne':  'Jumping spider',
+      'herp-buschnatter':   'Spotted bush snake',
+      'herp-agame':         'Agama',
+      'herp-gecko':         'Half-toed gecko',
+      'herp-natter':        'Snake in the leaf litter',
+      'herp-stummelschwanzchamaeleon': 'Pygmy chameleon',
     }
   };
 
@@ -2178,7 +2182,7 @@
           <h3>3. Haftungsübergang &amp; Gewährleistung</h3>
           <ul>
             <li><strong style="color:var(--white);font-weight:500;">Übergabe:</strong> Mit der physischen Übergabe des Vivariums/Paludariums geht die gesamte Verantwortung für den Betrieb auf den Kunden über.</li>
-            <li><strong style="color:var(--white);font-weight:500;">Wasserschäden:</strong> Vivarium Atelier haftet nicht für Wasserschäden oder Folgeschäden an Gebäuden/Möbeln, die nach der Übergabe durch unsachgemäße Wartung oder natürliche Abnutzung entstehen.</li>
+            <li><strong style="color:var(--white);font-weight:500;">Wasserschäden:</strong> Vivarium Atelier haftet nicht für Wasserschäden oder Folgeschäden an Gebäuden/Möbeln, die nach der Übergabe durch unsachgemässe Wartung oder natürliche Abnutzung entstehen.</li>
             <li><strong style="color:var(--white);font-weight:500;">Tierwohl:</strong> Da es sich um biologische Systeme handelt, wird keine Haftung für die Gesundheit oder das Überleben von Tieren und Pflanzen nach der Übergabe übernommen.</li>
           </ul>
           <h3>4. Gerichtsstand</h3>
@@ -2700,7 +2704,12 @@
       const key = el.getAttribute('data-i18n-html');
       if (t[key] !== undefined) el.innerHTML = t[key];
     });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      const key = el.getAttribute('data-i18n-alt');
+      if (t[key] !== undefined) el.alt = t[key];
+    });
     document.documentElement.lang = lang;
+    if (window.xvRefresh) window.xvRefresh();
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
@@ -2842,6 +2851,98 @@
       document.getElementById('qAnimal').value = '';
       document.getElementById('qMessage').focus();
     });
+
+    /* ── Hero: the vivarium comes apart while you scroll, then goes back together ── */
+    (() => {
+      const sec = document.getElementById('aufbau'), wrap = document.getElementById('xvWrap'), stage = document.getElementById('xvStage');
+      const photo = document.getElementById('xvPhoto'), intro = document.getElementById('xvIntro');
+      const svc = document.getElementById('xvSvc'), cap = document.getElementById('xvCap'), anchor = document.getElementById('dienstleistungen');
+      const svcN = document.getElementById('xvSvcN'), svcT = document.getElementById('xvSvcT'), svcD = document.getElementById('xvSvcD');
+      const numEl = document.getElementById('xvNum'), tEl = document.getElementById('xvT'), dEl = document.getElementById('xvD');
+      /* Parts per step (back to front order of the layers lives in the markup) and the service each step belongs to */
+      const STEPS = [['light'], ['misting'], ['glass'], ['rock'], ['branches'], ['plants_back', 'plants_mid', 'plants_front'],
+                     ['litter'], ['soil'], ['mesh'], ['leca'], ['lava']];
+      const CHAPTER = [0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 2];
+      const L = [...stage.querySelectorAll('.xv-l')].map(el => ({ el, k: el.dataset.k, dx: +el.dataset.dx, dy: +el.dataset.dy, s: +el.dataset.s,
+        o: -1, y0: parseFloat(el.style.top), h: parseFloat(el.style.height) }));
+      /* Where each step's parts sit when apart: centre and height to frame, in render units */
+      const FOCUS = STEPS.map(ks => {
+        let a = 1e9, b = -1e9;
+        for (const l of L) if (ks.includes(l.k)) { const c = l.y0 + l.h / 2 + l.dy, hh = l.h * l.s / 2; a = Math.min(a, c - hh); b = Math.max(b, c + hh); }
+        return [(a + b) / 2, Math.max((b - a) * 1.35 + 80, 620)];
+      });
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 899px)');
+      const VIEW0 = [62, 1062], VIEW1 = [-175, 1365];     /* whole tank, and everything apart */
+      const S0 = .22, S1 = .84;                           /* scroll range of the eleven steps */
+      let W = 1, H = 1, top = 0, span = 1, introH = 0, svcH = 0, capH = 0, ticking = false, step = -2, chapter = -2;
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const swap = el => { el.classList.remove('xv-swap'); void el.offsetWidth; el.classList.add('xv-swap'); };
+      function measure() {
+        W = wrap.clientWidth; H = wrap.clientHeight;
+        introH = intro.offsetHeight; svcH = svc.offsetHeight; capH = cap.offsetHeight;
+        top = sec.getBoundingClientRect().top + scrollY; span = Math.max(1, sec.offsetHeight - innerHeight);
+        anchor.style.top = Math.round(span * (S0 + .015)) + 'px';
+        update();
+      }
+      function update() {
+        ticking = false;
+        const p = reduce ? 0 : clamp((scrollY - top) / span, 0, 1);
+        const it = ease(clamp((p - .025) / .06, 0, 1));                        /* hero text out */
+        const e = p < .06 ? 0 : p < S0 ? ease((p - .06) / (S0 - .06)) : p < S1 ? 1 : p < .93 ? 1 - ease((p - S1) / (.93 - S1)) : 0;
+        /* Space kept free for the text blocks on phones */
+        let bt = 0, bb = H;
+        if (phone.matches) {
+          const sf = ease(clamp((p - .12) / .08, 0, 1)), cf = clamp((p - .2) / .04, 0, 1) * clamp((S1 + .02 - p) / .04, 0, 1);
+          bt = sf * (svcH - 22);
+          bb = H - ((1 - it) * introH * .8 + it * (18 + cf * (capH - 8)));
+        }
+        let vt = VIEW0[0] + (VIEW1[0] - VIEW0[0]) * e, vb = VIEW0[1] + (VIEW1[1] - VIEW0[1]) * e;
+        const fa = clamp((p - S0) / .04, 0, 1) * clamp((S1 - p) / .04, 0, 1);  /* camera glides from part to part */
+        if (fa > 0) {
+          const f = clamp((p - S0) / (S1 - S0) * STEPS.length - .5, 0, STEPS.length - 1), i = Math.floor(f), w = ease(clamp((f - i - .25) / .5, 0, 1));
+          const A = FOCUS[i], B = FOCUS[Math.min(i + 1, STEPS.length - 1)], c = A[0] + (B[0] - A[0]) * w, h = A[1] + (B[1] - A[1]) * w, k = ease(fa);
+          const ct = clamp(c - h / 2, VIEW1[0], VIEW1[1] - h);
+          vt += (ct - vt) * k; vb += (ct + h - vb) * k;
+        }
+        const bh = Math.max(80, bb - bt), sc = Math.min(W / 760, bh / (vb - vt));
+        stage.style.transform = `translate3d(${(W / 2 - 432 * sc).toFixed(1)}px, ${(bt + bh / 2 - (vt + vb) / 2 * sc).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+        photo.style.opacity = clamp(1 - e / .12, 0, 1).toFixed(3);
+        intro.style.opacity = (1 - it).toFixed(3);
+        intro.style.transform = `translateY(${(-28 * it).toFixed(1)}px)`;
+        intro.style.visibility = it > .995 ? 'hidden' : '';
+        const idx = e > .98 && !reduce ? clamp(Math.floor((p - S0) / (S1 - S0) * STEPS.length), 0, STEPS.length - 1) : -1;
+        const ks = idx >= 0 ? STEPS[idx] : null;
+        for (const l of L) {
+          const ls = 1 + (l.s - 1) * e;
+          l.el.style.transform = `translate3d(${(l.dx * e).toFixed(1)}px, ${(l.dy * e).toFixed(1)}px, 0) scale(${ls.toFixed(4)})`;
+          const o = ks ? (ks.includes(l.k) ? 1 : l.k === 'glass' ? .06 : .15) : (l.k === 'glass' ? 1 - .55 * e : 1);
+          if (o !== l.o) { l.el.style.opacity = o; l.o = o; }
+        }
+        const ch = reduce ? -1 : idx >= 0 ? CHAPTER[idx] : p > S1 ? 3 : p > .15 ? 0 : -1;
+        if (ch !== chapter) {
+          chapter = ch; sec.classList.toggle('svc-on', ch >= 0); sec.classList.toggle('svc-last', ch === 3);
+          if (ch >= 0) {
+            svcN.textContent = tr('xv-svc-label') + ' ' + (ch + 1) + ' / 4';
+            svcT.textContent = tr('xv-svc' + (ch + 1) + '-t'); svcD.textContent = tr('xv-svc' + (ch + 1) + '-d'); swap(svc);
+          }
+          document.getElementById('xvSvcCta').tabIndex = ch === 3 ? 0 : -1;
+        }
+        if (idx !== step) {
+          step = idx; sec.classList.toggle('cap-on', idx >= 0);
+          if (idx >= 0) {
+            numEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + STEPS.length;
+            tEl.textContent = tr('xv-s' + (idx + 1) + '-t'); dEl.textContent = tr('xv-s' + (idx + 1) + '-d'); swap(cap);
+          }
+        }
+      }
+      window.xvRefresh = () => { step = chapter = -2; measure(); };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', measure, { passive: true });
+      addEventListener('load', measure);
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(wrap);
+      measure();
+    })();
 
     /* ── Init language ── */
     applyLanguage(currentLang);
