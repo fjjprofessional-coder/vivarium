@@ -140,7 +140,7 @@
   /* ════════════════════ HERO ════════════════════ */
   /* Hero and build-up: the tank is pinned while you scroll, comes apart part by part
      and goes back together. Layer positions are in units of the 864 x 1152 render. */
-  .xv { position: relative; height: 440vh; background: var(--black); }
+  .xv { position: relative; height: 360vh; background: var(--black); }
   .xv-anchor { position: absolute; left: 0; top: 115vh; width: 1px; height: 1px; }
   .xv-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .xv-wrap {
@@ -1864,28 +1864,18 @@
       'xv-skip':            'Animation überspringen ↓',
       'xv-ai':              'KI-generierte Illustration, kein Foto eines echten Vivariums',
       'xv-photo-alt':       'KI-generierte Illustration eines bepflanzten Regenwald-Vivariums mit Felsrückwand',
-      'xv-s1-t':            'LED-Beleuchtung',
-      'xv-s1-d':            'Tageslicht für die Pflanzen, auf Wunsch mit UVB für die Tiere.',
-      'xv-s2-t':            'Beregnungsanlage',
-      'xv-s2-d':            'Düsen sprühen nach Zeitplan und halten die Luftfeuchtigkeit hoch.',
-      'xv-s3-t':            'Glasterrarium',
-      'xv-s3-d':            'Frontöffnung mit zwei Türen und Lüftungsgitter.',
-      'xv-s4-t':            'Felsrückwand',
-      'xv-s4-d':            'Von Hand modellierter Kunstfels auf drei Seiten, mit Pflanztaschen.',
-      'xv-s5-t':            'Äste und Lianen',
-      'xv-s5-d':            'Kletterwege und Verstecke für die Tiere.',
-      'xv-s6-t':            'Lebende Pflanzen',
-      'xv-s6-d':            'Bromelien, Farne, Anthurien und Moose in drei Ebenen.',
-      'xv-s7-t':            'Laub und Moos',
-      'xv-s7-d':            'Deckung für die Tiere und Futter für den Aufräumtrupp.',
-      'xv-s8-t':            'Bioaktiver Bodengrund',
-      'xv-s8-d':            'Springschwänze und Asseln bauen Kot und Pflanzenreste ab.',
-      'xv-s9-t':            'Trennvlies',
-      'xv-s9-d':            'Hält die Erde aus der Drainage heraus.',
-      'xv-s10-t':           'Drainage',
-      'xv-s10-d':           'Blähton fängt überschüssiges Wasser auf.',
-      'xv-s11-t':           'Lavasteine',
-      'xv-s11-d':           'Schwarze Vulkansteine vor der Drainage, für einen sauberen Look von vorne.',
+      'xv-s1-t':            'Licht und Beregnung',
+      'xv-s1-d':            'LED-Licht, auf Wunsch mit UVB, und Düsen, die nach Zeitplan sprühen.',
+      'xv-s2-t':            'Glasterrarium',
+      'xv-s2-d':            'Frontöffnung mit zwei Türen und Lüftungsgitter.',
+      'xv-s3-t':            'Felsrückwand',
+      'xv-s3-d':            'Von Hand modellierter Kunstfels auf drei Seiten, mit Pflanztaschen.',
+      'xv-s4-t':            'Äste und Lianen',
+      'xv-s4-d':            'Kletterwege und Verstecke für die Tiere.',
+      'xv-s5-t':            'Lebende Pflanzen',
+      'xv-s5-d':            'Bromelien, Farne, Anthurien und Moose in drei Ebenen.',
+      'xv-s6-t':            'Bioaktiver Bodenaufbau',
+      'xv-s6-d':            'Laub, Erde mit Springschwänzen und Asseln, Trennvlies, Blähton-Drainage und Lavasteine.',
       'about-label':        'Über mich',
       'about-title':        'Aus Leidenschaft für <em>Reptilien und Amphibien</em>',
       'about-body1':        'Die Herpetologie fasziniert mich seit vielen Jahren. Am liebsten bin ich nachts mit der Stirnlampe unterwegs und suche Schlangen, Geckos und Chamäleons in ihrem natürlichen Lebensraum. Was ich dort beobachte, fliesst in jedes Vivarium ein, das ich baue.',
@@ -2164,28 +2154,18 @@
       'xv-skip':            'Skip animation ↓',
       'xv-ai':              'AI-generated illustration, not a photo of a real vivarium',
       'xv-photo-alt':       'AI-generated illustration of a planted rainforest vivarium with a rock background',
-      'xv-s1-t':            'LED lighting',
-      'xv-s1-d':            'Daylight for the plants, with UVB for the animals if needed.',
-      'xv-s2-t':            'Misting system',
-      'xv-s2-d':            'Nozzles spray on a timer and keep the humidity high.',
-      'xv-s3-t':            'Glass terrarium',
-      'xv-s3-d':            'Front opening with two doors and a ventilation grille.',
-      'xv-s4-t':            'Rock background',
-      'xv-s4-d':            'Hand-sculpted artificial rock on three sides, with planting pockets.',
-      'xv-s5-t':            'Branches and vines',
-      'xv-s5-d':            'Climbing routes and hiding places for the animals.',
-      'xv-s6-t':            'Living plants',
-      'xv-s6-d':            'Bromeliads, ferns, anthuriums and mosses on three levels.',
-      'xv-s7-t':            'Leaf litter and moss',
-      'xv-s7-d':            'Cover for the animals and food for the clean-up crew.',
-      'xv-s8-t':            'Bioactive substrate',
-      'xv-s8-d':            'Springtails and isopods break down droppings and plant debris.',
-      'xv-s9-t':            'Separation mesh',
-      'xv-s9-d':            'Keeps the soil out of the drainage.',
-      'xv-s10-t':           'Drainage',
-      'xv-s10-d':           'Clay balls collect excess water.',
-      'xv-s11-t':           'Lava stones',
-      'xv-s11-d':           'Black volcanic stones in front of the drainage, for a clean look from the front.',
+      'xv-s1-t':            'Lighting and misting',
+      'xv-s1-d':            'LED light, with UVB if needed, and nozzles that mist on a timer.',
+      'xv-s2-t':            'Glass terrarium',
+      'xv-s2-d':            'Front opening with two doors and a ventilation grille.',
+      'xv-s3-t':            'Rock background',
+      'xv-s3-d':            'Hand-sculpted artificial rock on three sides, with planting pockets.',
+      'xv-s4-t':            'Branches and vines',
+      'xv-s4-d':            'Climbing routes and hiding places for the animals.',
+      'xv-s5-t':            'Living plants',
+      'xv-s5-d':            'Bromeliads, ferns, anthuriums and mosses on three levels.',
+      'xv-s6-t':            'Bioactive layers',
+      'xv-s6-d':            'Leaf litter, soil with springtails and isopods, separation mesh, clay-ball drainage and lava stones.',
       'about-label':        'About me',
       'about-title':        'Out of passion for <em>reptiles and amphibians</em>',
       'about-body1':        'Herpetology has fascinated me for many years. My favourite thing is heading out at night with a head torch to look for snakes, geckos and chameleons in their natural habitat. What I see there goes into every vivarium I build.',
@@ -2944,9 +2924,9 @@
       const svcN = document.getElementById('xvSvcN'), svcT = document.getElementById('xvSvcT'), svcD = document.getElementById('xvSvcD');
       const numEl = document.getElementById('xvNum'), tEl = document.getElementById('xvT'), dEl = document.getElementById('xvD');
       /* Parts per step (back to front order of the layers lives in the markup) and the service each step belongs to */
-      const STEPS = [['light'], ['misting'], ['glass'], ['rock'], ['branches'], ['plants_back', 'plants_mid', 'plants_front'],
-                     ['litter'], ['soil'], ['mesh'], ['leca'], ['lava']];
-      const CHAPTER = [0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 2];
+      const STEPS = [['light', 'misting'], ['glass'], ['rock'], ['branches'], ['plants_back', 'plants_mid', 'plants_front'],
+                     ['litter', 'soil', 'mesh', 'leca', 'lava']];
+      const CHAPTER = [0, 0, 1, 1, 1, 2];
       const L = [...stage.querySelectorAll('.xv-l')].map(el => ({ el, k: el.dataset.k, dx: +el.dataset.dx, dy: +el.dataset.dy, s: +el.dataset.s,
         o: -1, y0: parseFloat(el.style.top), h: parseFloat(el.style.height) }));
       /* Where each step's parts sit when apart: centre and height to frame, in render units */
@@ -2957,7 +2937,7 @@
       });
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 899px)');
       const VIEW0 = [62, 1062], VIEW1 = [-175, 1365];     /* whole tank, and everything apart */
-      const S0 = .22, S1 = .84;                           /* scroll range of the eleven steps */
+      const S0 = .22, S1 = .84;                           /* scroll range of the six steps */
       let W = 1, H = 1, top = 0, span = 1, introH = 0, svcH = 0, capH = 0, step = -2, chapter = -2;
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
       const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
