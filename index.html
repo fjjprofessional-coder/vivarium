@@ -149,9 +149,14 @@
   .xv-wrap::before, .xv-wrap::after { content: ''; position: absolute; left: 0; right: 0; height: 4%; z-index: 6; pointer-events: none; }
   .xv-wrap::before { top: 0; background: linear-gradient(#000, transparent); }
   .xv-wrap::after { bottom: 0; background: linear-gradient(transparent, #000); }
-  .xv-stage { position: absolute; left: 0; top: 0; width: 864px; height: 1152px; transform-origin: 0 0; will-change: transform; }
-  .xv-photo { position: absolute; max-width: none; z-index: 5; will-change: opacity; }
+  .xv-stage { position: absolute; left: 0; top: 0; width: 864px; height: 1152px; transform-origin: 0 0; }
+  .xv-photo { position: absolute; max-width: none; z-index: 5; }
   .xv-l { position: absolute; max-width: none; will-change: transform; }
+  /* The moving parts are drawn into one canvas: much cheaper on phones than 13 image layers changing size every frame.
+     The image layers above stay as the fallback for browsers where the canvas turns out slow. */
+  .xv-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; }
+  .xv-wrap.cv-on .xv-canvas { display: block; }
+  .xv-wrap.cv-on .xv-stage { display: none; }
 
   /* Part labels, placed on screen by the script: a dot on the part, a thin line, the name */
   .xv-labs { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; visibility: hidden; }
@@ -1123,6 +1128,7 @@
         <img class="xv-l" data-k="misting" data-dx="0" data-dy="-165" data-s="1" src="./images/aufbau/misting.webp" alt="" style="left:109px;top:152px;width:646px;height:298px" decoding="async">
         <img class="xv-l" data-k="light" data-dx="0" data-dy="-235" data-s="1" src="./images/aufbau/light.webp" alt="" style="left:99px;top:80px;width:652px;height:53px" decoding="async">
       </div>
+      <canvas class="xv-canvas" id="xvCanvas" aria-hidden="true"></canvas>
       <div class="xv-labs" id="xvLabs" aria-hidden="true">
       <div class="xv-lab r" data-k="light" data-x="735" data-y="106"><i></i><b></b><span data-i18n="xv-lab-light">LED-Licht, optional UVB</span></div>
       <div class="xv-lab r" data-k="misting" data-x="738" data-y="166"><i></i><b></b><span data-i18n="xv-lab-misting">Beregnungsanlage</span></div>
@@ -2958,7 +2964,8 @@
     (() => {
       const sec = document.getElementById('aufbau'), wrap = document.getElementById('xvWrap'), stage = document.getElementById('xvStage');
       const photo = document.getElementById('xvPhoto'), intro = document.getElementById('xvIntro'), labs = document.getElementById('xvLabs');
-      const mid = document.getElementById('xvMid'), end = document.getElementById('xvEnd');
+      const mid = document.getElementById('xvMid'), end = document.getElementById('xvEnd'), pin = sec.querySelector('.xv-pin');
+      const cv = document.getElementById('xvCanvas'), ctx = cv.getContext('2d');
       const L = [...stage.querySelectorAll('.xv-l')].map(el => ({ el, k: el.dataset.k, dy: +el.dataset.dy, s: +el.dataset.s,
         x0: parseFloat(el.style.left), w: parseFloat(el.style.width), y0: parseFloat(el.style.top), h: parseFloat(el.style.height) }));
       const byK = Object.fromEntries(L.map(l => [l.k, l]));
@@ -2969,14 +2976,19 @@
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 899px)');
       const VIEW0 = [62, 1062], VIEW1 = [-175, 1430];     /* whole tank, and everything apart */
       const LX = 36, RX = 828, IX = 104, IXR = 760;       /* label columns: beside the tank, or on it */
-      let W = 1, H = 1, top = 0, span = 1, introH = 0, midH = 0, endH = 0, out = false, labOn = false;
+      let W = 1, H = 1, top = 0, span = 1, introH = 0, midH = 0, endH = 0, out = false, labOn = false, dpr = 1, ready = false, started = false, cost = 16, draws = 0;
+      const PH = { x: parseFloat(photo.style.left), y: parseFloat(photo.style.top), w: parseFloat(photo.style.width), h: parseFloat(photo.style.height) };
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
       const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       const sm = (a, b, p) => { const t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
       function measure() {
         W = wrap.clientWidth; H = wrap.clientHeight;
         introH = intro.offsetHeight; midH = mid.offsetHeight; endH = end.offsetHeight;
-        top = sec.getBoundingClientRect().top + scrollY; span = Math.max(1, sec.offsetHeight - innerHeight);
+        /* pinned distance = section minus the pinned screen (stable when the phone's toolbar hides) */
+        top = sec.getBoundingClientRect().top + scrollY; span = Math.max(1, sec.offsetHeight - pin.offsetHeight);
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        const cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+        if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
         const sc = Math.min(W / 760, H / (VIEW1[1] - VIEW1[0]));
         out = !phone.matches && W / 2 - (432 - LX) * sc >= 160;
         wrap.classList.toggle('lab-out', out);
@@ -2986,7 +2998,22 @@
           b.len = out ? Math.max(0, b.r ? RX - b.x : b.x - LX) : 0;
           b.tw = b.txt.offsetWidth;
         }
-        labOn = null; pA = pS = target(); lastY = scrollY; update(pS);
+        labOn = null;
+        if (!started) { started = true; pA = pS = target(); lastY = scrollY; }
+        update(pS); kick();
+      }
+      /* One frame of the scene: every part drawn at its place, the finished photo on top while the tank is closed */
+      function draw(tx, ty, sc, e) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * tx, dpr * ty);
+        const po = clamp(1 - e / .12, 0, 1);
+        if (po < 1) for (const l of L) {
+          const ls = 1 + (l.s - 1) * e, w = l.w * ls, h = l.h * ls;
+          ctx.globalAlpha = l === glass ? 1 - .55 * e : 1;
+          ctx.drawImage(l.bm, l.x0 + (l.w - w) / 2, l.y0 + (l.h - h) / 2 + l.dy * e, w, h);
+        }
+        if (po > 0) { ctx.globalAlpha = po; ctx.drawImage(PH.bm, PH.x, PH.y, PH.w, PH.h); }
+        ctx.globalAlpha = 1;
       }
       function update(p) {
         const it = ease(clamp((p - .02) / .1, 0, 1));                 /* hero text out */
@@ -3001,13 +3028,18 @@
         const vt = VIEW0[0] + (VIEW1[0] - VIEW0[0]) * e, vb = VIEW0[1] + (VIEW1[1] - VIEW0[1]) * e;
         const bh = Math.max(80, bb - bt), sc = Math.min(W / 760, bh / (vb - vt));
         const tx = W / 2 - 432 * sc, ty = bt + bh / 2 - (vt + vb) / 2 * sc;
-        stage.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
-        for (const l of L) {
-          const ls = 1 + (l.s - 1) * e;
-          l.el.style.transform = `translate3d(0, ${(l.dy * e).toFixed(1)}px, 0) scale(${ls.toFixed(4)})`;
+        if (ready) {
+          draw(tx, ty, sc, e);
         }
-        glass.el.style.opacity = (1 - .55 * e).toFixed(3);
-        photo.style.opacity = clamp(1 - e / .12, 0, 1).toFixed(3);
+        if (!ready) {
+          stage.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+          for (const l of L) {
+            const ls = 1 + (l.s - 1) * e;
+            l.el.style.transform = `translate3d(0, ${(l.dy * e).toFixed(1)}px, 0) scale(${ls.toFixed(4)})`;
+          }
+          glass.el.style.opacity = (1 - .55 * e).toFixed(3);
+          photo.style.opacity = clamp(1 - e / .12, 0, 1).toFixed(3);
+        }
         intro.style.opacity = (1 - it).toFixed(3);
         intro.style.transform = `translateY(${(-28 * it).toFixed(1)}px)`;
         intro.style.visibility = it > .995 ? 'hidden' : '';
@@ -3040,16 +3072,17 @@
       window.xvRefresh = () => measure();
       /* The animation glides after the scroll position instead of jumping with it, so mouse-wheel
          steps of about 100 px turn into one smooth movement. The page itself scrolls normally. */
-      const fine = matchMedia('(pointer: fine)');
       let pA = 0, pS = 0, lastT = 0, lastY = 0, running = false;
       function target() { return reduce ? 0 : clamp((scrollY - top) / span, 0, 1); }
       function frame(t) {
         const pT = target(), dt = lastT ? Math.min(64, t - lastT) : 16;
+        /* the canvas is drawn without graphics acceleration on some devices: if frames come slowly, use the image layers instead */
+        if (ready && lastT) { cost = cost * .92 + (t - lastT) * .08; if (++draws > 20 && cost > 27) { ready = false; wrap.classList.remove('cv-on'); } }
         lastT = t;
         if (Math.abs(scrollY - lastY) > innerHeight * 1.5) pA = pS = pT;     /* jumps (links, skip button): no replay */
         else {
           /* two easing stages in a row: movement speeds up and slows down gently instead of starting at full speed */
-          const k = 1 - Math.exp(-dt / (fine.matches ? 70 : 40));
+          const k = 1 - Math.exp(-dt / 40);
           pA += (pT - pA) * k; pS += (pA - pS) * k;
         }
         lastY = scrollY;
@@ -3057,11 +3090,55 @@
         update(pS);
         if (pS !== pT) requestAnimationFrame(frame); else { running = false; lastT = 0; }
       }
-      addEventListener('scroll', () => { if (!running) { running = true; requestAnimationFrame(frame); } }, { passive: true });
+      function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+      addEventListener('scroll', kick, { passive: true });
+      /* Decode every part once, then switch from the photo to the canvas */
+      if (!reduce) {
+        const prep = im => (im.decode ? im.decode() : Promise.resolve()).catch(() => {})
+          .then(() => im.naturalWidth ? ('createImageBitmap' in window ? createImageBitmap(im).catch(() => im) : im) : null);
+        Promise.all([...L.map(l => prep(l.el)), prep(photo)]).then(bms => {
+          if (bms.some(b => !b)) return;                  /* a part failed to load: stay with the photo */
+          L.forEach((l, i) => { l.bm = bms[i]; }); PH.bm = bms[L.length];
+          ready = true; wrap.classList.add('cv-on'); update(pS);
+        });
+      }
       addEventListener('resize', measure, { passive: true });
       addEventListener('load', measure);
       if ('ResizeObserver' in window) new ResizeObserver(measure).observe(wrap);
       measure();
+    })();
+
+    /* ── Smooth mouse-wheel scrolling (desktop): each wheel notch glides instead of jumping 100 px.
+       Touch, keyboard, scrollbar and links keep the browser's own scrolling. ── */
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
+      let y = 0, to = 0, run = false, last = 0;
+      const ownScroll = el => {
+        for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+          const o = getComputedStyle(el).overflowY;
+          if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true;
+        }
+        return false;
+      };
+      addEventListener('wheel', ev => {
+        if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || document.body.style.overflow === 'hidden' || ownScroll(ev.target)) return;
+        ev.preventDefault();
+        if (!run) y = to = scrollY;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        to = Math.min(max, Math.max(0, to + ev.deltaY * (ev.deltaMode === 1 ? 40 : ev.deltaMode === 2 ? innerHeight : 1)));
+        if (!run) { run = true; last = 0; requestAnimationFrame(step); }
+      }, { passive: false });
+      function step(t) {
+        if (!run) return;
+        const dt = last ? Math.min(50, t - last) : 16; last = t;
+        y += (to - y) * (1 - Math.exp(-dt / 150));
+        if (Math.abs(to - y) < .5) { y = to; run = false; }
+        scrollTo({ top: y, behavior: 'instant' });
+        if (run) requestAnimationFrame(step);
+      }
+      /* any other way of scrolling takes over at once */
+      for (const ev of ['keydown', 'mousedown', 'touchstart']) addEventListener(ev, () => { run = false; }, { passive: true });
+      document.addEventListener('click', ev => { if (ev.target.closest('a[href^="#"], button')) run = false; }, true);
     })();
 
     /* ── Init language ── */
