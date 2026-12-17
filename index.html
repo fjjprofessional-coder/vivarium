@@ -1589,20 +1589,19 @@
       { key: 'desert',     price: 150 },   // SUGGESTION: heat spot, thermostat, sand-loam substrate
     ],
     /* foam / cement = full base build with that background.
-       tank = what the glass tank alone costs in Swiss shops; taken off when the customer brings their own.
        habitats = where this size is offered. The paludarium sizes match the Exo Terra Pro Paludarium range.
        All prices are SUGGESTIONS still to be confirmed. */
     sizes: [
-      { key: '30x30x45', label: '30 × 30 × 45 cm', foam: 750,  cement: 950,  tank: 90,  habitats: ['tropical', 'desert'] },
-      { key: '30x30x60', label: '30 × 30 × 60 cm', foam: 850,  cement: 1050, tank: 120 },
-      { key: '45x45x60', label: '45 × 45 × 60 cm', foam: 1050, cement: 1350, tank: 240, habitats: ['tropical', 'desert'] },
-      { key: '45x45x90', label: '45 × 45 × 90 cm', foam: 1300, cement: 1650, tank: 330 },
-      { key: '60x45x45', label: '60 × 45 × 45 cm', foam: 1000, cement: 1250, tank: 200, habitats: ['tropical', 'desert'] },
-      { key: '60x45x60', label: '60 × 45 × 60 cm', foam: 1100, cement: 1400, tank: 260, habitats: ['tropical', 'desert'] },
-      { key: '60x45x90', label: '60 × 45 × 90 cm', foam: 1450, cement: 1800, tank: 340 },
-      { key: '90x45x45', label: '90 × 45 × 45 cm', foam: 1300, cement: 1650, tank: 320, habitats: ['tropical', 'desert'] },
-      { key: '90x45x60', label: '90 × 45 × 60 cm', foam: 1550, cement: 1950, tank: 380, habitats: ['tropical', 'desert'] },
-      { key: '90x45x90', label: '90 × 45 × 90 cm', foam: 1950, cement: 2450, tank: 520 },
+      { key: '30x30x45', label: '30 × 30 × 45 cm', foam: 750,  cement: 950,  habitats: ['tropical', 'desert'] },
+      { key: '30x30x60', label: '30 × 30 × 60 cm', foam: 850,  cement: 1050 },
+      { key: '45x45x60', label: '45 × 45 × 60 cm', foam: 1050, cement: 1350, habitats: ['tropical', 'desert'] },
+      { key: '45x45x90', label: '45 × 45 × 90 cm', foam: 1300, cement: 1650 },
+      { key: '60x45x45', label: '60 × 45 × 45 cm', foam: 1000, cement: 1250, habitats: ['tropical', 'desert'] },
+      { key: '60x45x60', label: '60 × 45 × 60 cm', foam: 1100, cement: 1400, habitats: ['tropical', 'desert'] },
+      { key: '60x45x90', label: '60 × 45 × 90 cm', foam: 1450, cement: 1800 },
+      { key: '90x45x45', label: '90 × 45 × 45 cm', foam: 1300, cement: 1650, habitats: ['tropical', 'desert'] },
+      { key: '90x45x60', label: '90 × 45 × 60 cm', foam: 1550, cement: 1950, habitats: ['tropical', 'desert'] },
+      { key: '90x45x90', label: '90 × 45 × 90 cm', foam: 1950, cement: 2450 },
     ],
     /* Each background builds on the foam or cement price of the chosen size, plus a surcharge.
        No foam near desert heat lamps, so foam-based looks are rainforest and paludarium only. */
@@ -1856,13 +1855,6 @@
       'calc-line-delivery':  'Lieferung, {km} km',
       'calc-note':           'Unverbindliche Schätzung inkl. Terrarium, Rückwand, bioaktivem Bodengrund, Aufräumtrupp, Pflanzen, Ästen, Verstecken sowie LED- und UVB-Beleuchtung. Den genauen Preis erfährst du nach einer kostenlosen Beratung. Dabei prüfen wir auch die Mindestmasse nach Tierschutzverordnung und ob es für dein Tier eine Bewilligung braucht.',
       'calc-size-palu':      'Paludarien bauen wir in die Exo Terra Pro Paludarium-Becken mit wasserdichtem Unterteil und Ablauf.',
-      'calc-tank-legend':    'Terrarium',
-      'calc-tank-new':       'Neues Terrarium',
-      'calc-tank-new-sub':   'Exo Terra oder gleichwertig, wird mitgeliefert',
-      'calc-tank-own':       'Mein bestehendes Terrarium einrichten',
-      'calc-tank-own-sub':   'Glasterrarium in gutem Zustand, mit Frontöffnung',
-      'calc-tank-new-short': 'neu',
-      'calc-tank-own-short': 'eigenes Terrarium',
       'calc-plant-biotope':  'Biotop-Bepflanzung',
       'calc-plant-biotope-sub': 'Pflanzen aus der Herkunftsregion des Tieres, je nach Verfügbarkeit',
       'calc-addon-sides':    'Seitenwände mitgestaltet',
@@ -1870,7 +1862,6 @@
       'calc-k-animal':       'Tier',
       'calc-k-habitat':      'Art',
       'calc-k-size':         'Grösse',
-      'calc-k-tank':         'Terrarium',
       'calc-k-bg':           'Rückwand',
       'calc-k-plant':        'Bepflanzung',
       'calc-k-addons':       'Extras',
@@ -2124,13 +2115,6 @@
       'calc-line-delivery':  'Delivery, {km} km',
       'calc-note':           'A non-binding estimate including the tank, background, bioactive substrate, clean-up crew, plants, branches, hides and LED and UVB lighting. You get the exact price after a free consultation, where we also check the minimum sizes under Swiss animal welfare law and whether your animal needs a permit.',
       'calc-size-palu':      'We build paludariums in Exo Terra Pro Paludarium tanks, which have a watertight lower section and a drain.',
-      'calc-tank-legend':    'Tank',
-      'calc-tank-new':       'New tank',
-      'calc-tank-new-sub':   'Exo Terra or equivalent, supplied by us',
-      'calc-tank-own':       'Fit out my existing tank',
-      'calc-tank-own-sub':   'Glass tank in good condition, with front opening',
-      'calc-tank-new-short': 'new',
-      'calc-tank-own-short': 'own tank',
       'calc-plant-biotope':  'Biotope planting',
       'calc-plant-biotope-sub': 'Plants from the animal’s home region, as available',
       'calc-addon-sides':    'Decorated side walls',
@@ -2138,7 +2122,6 @@
       'calc-k-animal':       'Animal',
       'calc-k-habitat':      'Type',
       'calc-k-size':         'Size',
-      'calc-k-tank':         'Tank',
       'calc-k-bg':           'Background',
       'calc-k-plant':        'Planting',
       'calc-k-addons':       'Add-ons',
@@ -2400,7 +2383,6 @@
     bg: PRICING.animals[0].bg,
     planting: PRICING.animals[0].planting,
     addons: PRICING.animals[0].addons.slice(),
-    tank: 'new',
     delivery: 'pickup',
     km: '',
     withGecko: false,
@@ -2488,13 +2470,7 @@
         </div>
         ${st.habitat === 'paludarium' ? `<p class="calc-hint calc-hint-after">${esc(tr('calc-size-palu'))}</p>` : ''}
       </fieldset>
-      <fieldset class="calc-fieldset">
-        <legend class="calc-legend">${esc(tr('calc-tank-legend'))}</legend>
-        <div class="calc-opts">
-          ${['new', 'own'].map(k => calcOption('radio', 'calc-tank', k, st.tank === k,
-            tr('calc-tank-' + k), tr('calc-tank-' + k + '-sub'), '')).join('')}
-        </div>
-      </fieldset>
+
       <fieldset class="calc-fieldset">
         <legend class="calc-legend">${esc(tr('calc-bg-legend'))}</legend>
         <div class="calc-opts">
@@ -2561,7 +2537,6 @@
     }
     calcState.habitat = val('calc-habitat') || calcState.habitat;
     calcState.size = val('calc-size') || calcState.size;
-    calcState.tank = val('calc-tank') || calcState.tank;
     calcState.bg = val('calc-bg') || calcState.bg;
     calcState.planting = val('calc-planting') || calcState.planting;
     calcState.addons = [...f.querySelectorAll('input[name="calc-addon"]:checked')].map(i => i.value);
@@ -2599,7 +2574,6 @@
 
     let total = size[bg.base] + bg.add + habitat.price + plant.price;
     total += addons.reduce((sum, a) => sum + a.price, 0);
-    if (st.tank === 'own') total -= size.tank;
     total += st.delivery === 'delivery' ? deliveryFee(km) : PRICING.delivery.pickup;
     if (gecko) total += gecko.price - (PRICING.geckoBundleDiscount || 0);
 
@@ -2607,7 +2581,6 @@
       [tr('calc-k-animal'), animalName(st)],
       [tr('calc-k-habitat'), tr('calc-habitat-' + habitat.key)],
       [tr('calc-k-size'), sizeLabel(size)],
-      [tr('calc-k-tank'), tr('calc-tank-' + st.tank + '-short')],
       [tr('calc-k-bg'), tr('calc-bg-' + bg.key + '-short')],
       [tr('calc-k-plant'), tr('calc-plant-' + plant.key)],
       [tr('calc-k-addons'), addons.length ? addons.map(a => tr('calc-addon-' + a.key)).join(', ') : tr('calc-none')],
