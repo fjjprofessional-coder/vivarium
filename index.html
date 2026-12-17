@@ -1364,13 +1364,9 @@
               <label class="form-label" for="qEmail"><span data-i18n="form-email">E-Mail</span> <span class="req" aria-hidden="true">*</span></label>
               <input class="field-input" type="email" id="qEmail" name="email" autocomplete="email" required>
             </div>
-            <div class="form-field">
+            <div class="form-field full">
               <label class="form-label" for="qPhone"><span data-i18n="form-phone">Telefon</span> <span class="opt" data-i18n="form-optional">(optional)</span></label>
               <input class="field-input" type="tel" id="qPhone" name="telefon" autocomplete="tel">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="qPlace"><span data-i18n="form-place">PLZ / Ort</span> <span class="req" aria-hidden="true">*</span></label>
-              <input class="field-input" type="text" id="qPlace" name="plz-ort" required>
             </div>
             <div class="form-field full">
               <label class="form-label" for="qTopic" data-i18n="form-topic">Anliegen</label>
@@ -1529,7 +1525,9 @@
        Picking an animal pre-selects a sensible setup; visitors can change everything afterwards.
        habitat / size / bg / planting / addons refer to the keys below. */
     animals: [
-      /* allow: what this animal can have. habitats and sizes list what is offered; noAddons removes add-ons
+      /* Every size list includes the one or two sizes below the recommendation: young animals are easier
+         to keep an eye on in a smaller tank. Those sizes are marked "Für Jungtiere".
+         allow: what this animal can have. habitats and sizes list what is offered; noAddons removes add-ons
          that would harm or not help it. Anything not listed stays open. "other" has no limits. */
       { key: 'crested',   habitat: 'tropical',   size: '60x45x90', bg: 'foam',   planting: 'standard',  addons: [], gecko: true,
         allow: { habitats: ['tropical'], sizes: TALL, noAddons: ['heat', 'uvbstrong'] } },          // climbs, overheats above about 28 °C
@@ -1540,10 +1538,10 @@
       { key: 'treefrog',  habitat: 'tropical',   size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: ['misting'],
         allow: { habitats: ['tropical', 'paludarium'], sizes: TALL, noAddons: ['uvbstrong'] } },
       { key: 'chameleon', habitat: 'tropical',   size: '45x45x60', bg: 'jungle', planting: 'lush',      addons: ['misting', 'fan'],
-        allow: { habitats: ['tropical'], sizes: ['30x30x60', '45x45x60', '45x45x90', '60x45x45', '60x45x60', '60x45x90'],
+        allow: { habitats: ['tropical'], sizes: ['30x30x45', '30x30x60', '45x45x60', '45x45x90', '60x45x45', '60x45x60', '60x45x90'],
                  noAddons: ['heat', 'uvbstrong', 'waterfall'] } },                                   // pygmy chameleons: cool forest floor
       { key: 'leopard',   habitat: 'desert',     size: '90x45x45', bg: 'stone',  planting: 'desert',    addons: [],
-        allow: { habitats: ['desert'], sizes: ['90x45x45', '90x45x60'], noAddons: ['uvbstrong'] } }, // ground dweller: wide, dry, warm
+        allow: { habitats: ['desert'], sizes: ['60x45x45', '60x45x60', '90x45x45', '90x45x60'], noAddons: ['uvbstrong'] } }, // ground dweller: wide, dry, warm
       { key: 'snake',     habitat: 'tropical',   size: '90x45x60', bg: 'half',   planting: 'standard',  addons: ['heat'],
         allow: { habitats: ['tropical', 'desert'], sizes: ['60x45x45', '60x45x60', '90x45x45', '90x45x60', '90x45x90'] } },
       { key: 'invert',    habitat: 'tropical',   size: '30x30x45', bg: 'cork',   planting: 'standard',  addons: [],
@@ -1774,6 +1772,8 @@
       'calc-size-legend':    'Grösse des Terrariums',
       'calc-size-hint':      'Breite × Tiefe × Höhe',
       'calc-recommended':    'Empfehlung',
+      'calc-young':          'Für Jungtiere',
+      'calc-size-young':     'Ein bis zwei Grössen kleiner als empfohlen eignen sich für Jungtiere: Sie finden ihr Futter leichter, und du siehst besser, ob es ihnen gut geht.',
       'calc-bg-legend':      'Rückwand',
       'calc-bg-foam':        'Schaumstoff-Rückwand',
       'calc-bg-foam-sub':    'Schneller und günstiger, hält in der Regel 3 bis 5 Jahre',
@@ -1829,7 +1829,6 @@
       'form-email':          'E-Mail',
       'form-phone':          'Telefon',
       'form-optional':       '(optional)',
-      'form-place':          'PLZ / Ort',
       'form-topic':          'Anliegen',
       'form-topic-vivarium': 'Vivarium',
       'form-topic-gecko':    'Gecko',
@@ -2073,6 +2072,8 @@
       'calc-size-legend':    'Tank size',
       'calc-size-hint':      'Width × depth × height',
       'calc-recommended':    'Recommended',
+      'calc-young':          'For young animals',
+      'calc-size-young':     'One or two sizes below the recommendation suit young animals: they find their food more easily, and you can keep a closer eye on their health.',
       'calc-bg-legend':      'Background',
       'calc-bg-foam':        'Spray-foam background',
       'calc-bg-foam-sub':    'Faster and cheaper, usually lasts 3 to 5 years',
@@ -2128,7 +2129,6 @@
       'form-email':          'Email',
       'form-phone':          'Phone',
       'form-optional':       '(optional)',
-      'form-place':          'Postcode / town',
       'form-topic':          'Topic',
       'form-topic-vivarium': 'Vivarium',
       'form-topic-gecko':    'Gecko',
@@ -2256,7 +2256,7 @@
           <h3>2. Hosting und Server-Logs</h3>
           <p>Diese Website wird bei Netlify, Inc. (San Francisco, USA) gehostet. Beim Aufruf der Website verarbeitet Netlify technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browsertyp. Diese Daten dienen dem sicheren und stabilen Betrieb der Website und werden nicht zur Erstellung von Profilen verwendet.</p>
           <h3>3. Anfrageformular</h3>
-          <p>Wenn Sie das Anfrageformular nutzen, bearbeiten wir die Angaben, die Sie dort machen: Name, E-Mail-Adresse, Telefonnummer (freiwillig), PLZ und Ort, Ihr Anliegen, Ihre Nachricht, Ihre Auswahl aus dem Konfigurator und ein allenfalls hochgeladenes Foto. Wir verwenden diese Daten ausschliesslich, um Ihre Anfrage zu beantworten und eine Offerte zu erstellen.</p>
+          <p>Wenn Sie das Anfrageformular nutzen, bearbeiten wir die Angaben, die Sie dort machen: Name, E-Mail-Adresse, Telefonnummer (freiwillig), Ihr Anliegen, Ihre Nachricht, Ihre Auswahl aus dem Konfigurator und ein allenfalls hochgeladenes Foto. Wir verwenden diese Daten ausschliesslich, um Ihre Anfrage zu beantworten und eine Offerte zu erstellen.</p>
           <ul>
             <li><strong style="color:var(--white);font-weight:500;">Speicherung:</strong> Die Formulardaten und Fotos werden bei Netlify (Netlify Forms) gespeichert.</li>
             <li><strong style="color:var(--white);font-weight:500;">Spamschutz:</strong> Netlify prüft jede Einsendung automatisch mit dem Dienst Akismet (Automattic Inc., USA) auf Spam.</li>
@@ -2318,7 +2318,7 @@
           <h3>2. Hosting and server logs</h3>
           <p>This website is hosted by Netlify, Inc. (San Francisco, USA). When you visit the site, Netlify processes technically necessary data such as your IP address, date and time, the page requested and your browser type. This data is used to run the website securely and reliably and is not used to build profiles.</p>
           <h3>3. Enquiry form</h3>
-          <p>When you use the enquiry form, we process the details you enter: name, email address, phone number (optional), postcode and town, your topic, your message, your selection from the configurator and any photo you upload. We use this data only to answer your enquiry and prepare a quote.</p>
+          <p>When you use the enquiry form, we process the details you enter: name, email address, phone number (optional), your topic, your message, your selection from the configurator and any photo you upload. We use this data only to answer your enquiry and prepare a quote.</p>
           <ul>
             <li><strong style="color:var(--white);font-weight:500;">Storage:</strong> Form data and photos are stored by Netlify (Netlify Forms).</li>
             <li><strong style="color:var(--white);font-weight:500;">Spam protection:</strong> Netlify automatically checks every submission for spam using Akismet (Automattic Inc., USA).</li>
@@ -2490,6 +2490,13 @@
     return tr('calc-animal-' + st.animal);
   }
 
+  /* The one or two sizes just below the recommended one, for young animals */
+  function youngSizes(animal) {
+    if (!animal.allow || !animal.size || animal.key === 'plants') return [];
+    const vol = k => k.split('x').reduce((a, b) => a * b, 1), rec = vol(animal.size);
+    return calcOptions('sizes').map(x => x.key).filter(k => vol(k) < rec).sort((a, b) => vol(b) - vol(a)).slice(0, 2);
+  }
+
   function animalHint() {
     const a = byKey(PRICING.animals, calcState.animal) || {};
     return tr('calc-hint-' + calcState.animal) + (a.allow ? ' ' + tr('calc-filtered') : '');
@@ -2503,6 +2510,7 @@
     const d = PRICING.delivery;
     const animal = byKey(PRICING.animals, st.animal) || {};
     const geckos = animal.gecko ? availableGeckos() : [];
+    const young = youngSizes(animal);
     if (!geckos.some(g => g.id === st.geckoId)) st.geckoId = geckos.length ? geckos[0].id : '';
     if (!geckos.length) st.withGecko = false;
 
@@ -2532,8 +2540,9 @@
         <div class="calc-opts calc-opts-compact">
           ${calcOptions('sizes').map(s => calcOption('radio', 'calc-size', s.key, st.size === s.key, sizeLabel(s),
             '', '',
-            { badge: animal.size === s.key ? tr('calc-recommended') : '' })).join('')}
+            { badge: animal.size === s.key ? tr('calc-recommended') : young.includes(s.key) ? tr('calc-young') : '' })).join('')}
         </div>
+        ${young.length ? `<p class="calc-hint calc-hint-after">${esc(tr('calc-size-young'))}</p>` : ''}
         ${st.habitat === 'paludarium' ? `<p class="calc-hint calc-hint-after">${esc(tr('calc-size-palu'))}</p>` : ''}
       </fieldset>
 
