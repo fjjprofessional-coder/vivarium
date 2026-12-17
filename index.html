@@ -636,12 +636,14 @@
     .statement { padding: 64px 24px; }
     .story-head { grid-template-columns: 1fr; }
     .story-text { padding-top: 0; }
-    /* Photos as a swipe row on phones */
-    .story-gallery { columns: auto; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
-                     margin: 36px -24px 0; padding: 0 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .story-gallery::-webkit-scrollbar { display: none; }
-    .story-ph { flex: 0 0 auto; height: 300px; margin: 0; scroll-snap-align: center; }
-    .story-ph img { height: 100%; width: auto; }
+    /* Phones: a plain grid of the five strongest photos, no sideways scrolling */
+    .story-gallery { columns: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 32px; }
+    .story-ph { margin: 0; aspect-ratio: 1; }
+    .story-ph img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); }
+    .story-feat { grid-column: 1 / -1; aspect-ratio: 3 / 2; order: -1; }
+    .story-extra { display: none; }
+    .story-ph figcaption { padding: 22px 10px 8px; font-size: 11.5px; line-height: 1.3; }
+    .story-ph figcaption i { font-size: 10.5px; }
     .portfolio-grid { grid-template-columns: 1fr; }
     .portfolio-grid > *:first-child { grid-column: span 1; }
     .process-grid { grid-template-columns: 1fr; }
@@ -1167,14 +1169,14 @@
     </div>
   </div>
   <div class="story-gallery">
-    <figure class="story-ph"><img src="./images/herping/lappenchamaeleon.webp" width="933" height="1400" alt="Lappenchamäleon (Chamaeleo dilepis)" loading="lazy" decoding="async" data-i18n-alt="herp-lappenchamaeleon"><figcaption data-i18n-html="herpc-lappenchamaeleon">Lappenchamäleon <i>Chamaeleo dilepis</i></figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/tigernatter.webp" width="1400" height="933" alt="Östliche Tigernatter (Telescopus semiannulatus)" loading="lazy" decoding="async" data-i18n-alt="herp-tigernatter"><figcaption data-i18n-html="herpc-tigernatter">Östliche Tigernatter <i>Telescopus semiannulatus</i></figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/springspinne.webp" width="1400" height="933" alt="Springspinne (Salticidae)" loading="lazy" decoding="async" data-i18n-alt="herp-springspinne"><figcaption data-i18n-html="herpc-springspinne">Springspinne <i>Salticidae</i></figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/buschnatter.webp" width="1400" height="927" alt="Gefleckte Buschnatter (Philothamnus semivariegatus)" loading="lazy" decoding="async" data-i18n-alt="herp-buschnatter"><figcaption data-i18n-html="herpc-buschnatter">Gefleckte Buschnatter <i>Philothamnus semivariegatus</i></figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/agame.webp" width="800" height="1200" alt="Kirks Felsagame (Agama kirkii)" loading="lazy" decoding="async" data-i18n-alt="herp-agame"><figcaption data-i18n-html="herpc-agame">Kirks Felsagame <i>Agama kirkii</i></figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/gecko.webp" width="1400" height="934" alt="Halbfingergecko (Hemidactylus sp.)" loading="lazy" decoding="async" data-i18n-alt="herp-gecko"><figcaption data-i18n-html="herpc-gecko">Halbfingergecko <i>Hemidactylus sp.</i></figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/natter.webp" width="1400" height="933" alt="Olivfarbene Sumpfnatter (Natriciteres olivacea)" loading="lazy" decoding="async" data-i18n-alt="herp-natter"><figcaption data-i18n-html="herpc-natter">Olivfarbene Sumpfnatter <i>Natriciteres olivacea</i></figcaption></figure>
-    <figure class="story-ph"><img src="./images/herping/stummelschwanzchamaeleon.webp" width="1400" height="934" alt="Stummelschwanzchamäleon (Rhampholeon sp.)" loading="lazy" decoding="async" data-i18n-alt="herp-stummelschwanzchamaeleon"><figcaption data-i18n-html="herpc-stummelschwanzchamaeleon">Stummelschwanzchamäleon <i>Rhampholeon sp.</i></figcaption></figure>
+    <figure class="story-ph" style="--pos:50% 28%"><img src="./images/herping/lappenchamaeleon.webp" width="933" height="1400" alt="Lappenchamäleon (Chamaeleo dilepis)" loading="lazy" decoding="async" data-i18n-alt="herp-lappenchamaeleon"><figcaption data-i18n-html="herpc-lappenchamaeleon">Lappenchamäleon <i>Chamaeleo dilepis</i></figcaption></figure>
+    <figure class="story-ph" style="--pos:82% 50%"><img src="./images/herping/tigernatter.webp" width="1400" height="933" alt="Östliche Tigernatter (Telescopus semiannulatus)" loading="lazy" decoding="async" data-i18n-alt="herp-tigernatter"><figcaption data-i18n-html="herpc-tigernatter">Östliche Tigernatter <i>Telescopus semiannulatus</i></figcaption></figure>
+    <figure class="story-ph story-extra"><img src="./images/herping/springspinne.webp" width="1400" height="933" alt="Springspinne (Salticidae)" loading="lazy" decoding="async" data-i18n-alt="herp-springspinne"><figcaption data-i18n-html="herpc-springspinne">Springspinne <i>Salticidae</i></figcaption></figure>
+    <figure class="story-ph story-feat"><img src="./images/herping/buschnatter.webp" width="1400" height="927" alt="Gefleckte Buschnatter (Philothamnus semivariegatus)" loading="lazy" decoding="async" data-i18n-alt="herp-buschnatter"><figcaption data-i18n-html="herpc-buschnatter">Gefleckte Buschnatter <i>Philothamnus semivariegatus</i></figcaption></figure>
+    <figure class="story-ph story-extra"><img src="./images/herping/agame.webp" width="800" height="1200" alt="Kirks Felsagame (Agama kirkii)" loading="lazy" decoding="async" data-i18n-alt="herp-agame"><figcaption data-i18n-html="herpc-agame">Kirks Felsagame <i>Agama kirkii</i></figcaption></figure>
+    <figure class="story-ph" style="--pos:42% 50%"><img src="./images/herping/gecko.webp" width="1400" height="934" alt="Halbfingergecko (Hemidactylus sp.)" loading="lazy" decoding="async" data-i18n-alt="herp-gecko"><figcaption data-i18n-html="herpc-gecko">Halbfingergecko <i>Hemidactylus sp.</i></figcaption></figure>
+    <figure class="story-ph story-extra"><img src="./images/herping/natter.webp" width="1400" height="933" alt="Olivfarbene Sumpfnatter (Natriciteres olivacea)" loading="lazy" decoding="async" data-i18n-alt="herp-natter"><figcaption data-i18n-html="herpc-natter">Olivfarbene Sumpfnatter <i>Natriciteres olivacea</i></figcaption></figure>
+    <figure class="story-ph" style="--pos:50% 50%"><img src="./images/herping/stummelschwanzchamaeleon.webp" width="1400" height="934" alt="Stummelschwanzchamäleon (Rhampholeon sp.)" loading="lazy" decoding="async" data-i18n-alt="herp-stummelschwanzchamaeleon"><figcaption data-i18n-html="herpc-stummelschwanzchamaeleon">Stummelschwanzchamäleon <i>Rhampholeon sp.</i></figcaption></figure>
   </div>
   <p class="story-credit" data-i18n="story-credit">Alle Fotos: eigene Aufnahmen. Fundorte nenne ich zum Schutz der Tiere nicht.</p>
 </section>
@@ -1515,6 +1517,9 @@
   /* ════════════════════════════════════════════════════════════════
      PRICE CALCULATOR: all prices in CHF live here.
      ════════════════════════════════════════════════════════════════ */
+  /* Size groups for the animal rules below */
+  const TALL = ['45x45x60', '45x45x90', '60x45x90', '90x45x90'];           // climbers
+  const NOT_TINY = ['45x45x60', '45x45x90', '60x45x45', '60x45x60', '60x45x90', '90x45x45', '90x45x60', '90x45x90'];
   const PRICING = {
     currency: 'CHF',
     /* Only standard glass tanks up to 90 × 45 × 90 cm, no made-to-measure builds.
@@ -1522,16 +1527,29 @@
        Picking an animal pre-selects a sensible setup; visitors can change everything afterwards.
        habitat / size / bg / planting / addons refer to the keys below. */
     animals: [
-      { key: 'crested',      habitat: 'tropical',   size: '60x45x90', bg: 'foam',   planting: 'standard',  addons: [], gecko: true },
-      { key: 'daygecko',     habitat: 'tropical',   size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: ['misting'] },
-      { key: 'dartfrog',     habitat: 'tropical',   size: '60x45x60', bg: 'jungle', planting: 'bromeliad', addons: ['misting', 'fan'] },
-      { key: 'treefrog',     habitat: 'tropical',   size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: ['misting'] },
-      { key: 'chameleon',    habitat: 'tropical',   size: '45x45x60', bg: 'jungle', planting: 'lush',      addons: ['misting', 'fan'] },
-      { key: 'leopard',      habitat: 'desert',     size: '90x45x45', bg: 'stone',  planting: 'desert',    addons: [] },
-      { key: 'snake',        habitat: 'tropical',   size: '90x45x60', bg: 'half',   planting: 'standard',  addons: ['heat'] },
-      { key: 'invert',       habitat: 'tropical',   size: '30x30x45', bg: 'cork',   planting: 'standard',  addons: [] },
-      { key: 'amphibian',    habitat: 'paludarium', size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: [] },
-      { key: 'plants',       habitat: 'tropical',   size: '45x45x60', bg: 'jungle', planting: 'lush',      addons: ['misting'] },
+      /* allow: what this animal can have. habitats and sizes list what is offered; noAddons removes add-ons
+         that would harm or not help it. Anything not listed stays open. "other" has no limits. */
+      { key: 'crested',   habitat: 'tropical',   size: '60x45x90', bg: 'foam',   planting: 'standard',  addons: [], gecko: true,
+        allow: { habitats: ['tropical'], sizes: TALL, noAddons: ['heat', 'uvbstrong'] } },          // climbs, overheats above about 28 °C
+      { key: 'daygecko',  habitat: 'tropical',   size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: ['misting', 'uvbstrong', 'heat'],
+        allow: { habitats: ['tropical'], sizes: TALL } },                                            // active by day: strong UVB and a basking spot
+      { key: 'dartfrog',  habitat: 'tropical',   size: '60x45x60', bg: 'jungle', planting: 'bromeliad', addons: ['misting', 'fan'],
+        allow: { habitats: ['tropical'], sizes: NOT_TINY, noAddons: ['heat', 'uvbstrong'] } },     // humid rainforest only, no heat
+      { key: 'treefrog',  habitat: 'tropical',   size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: ['misting'],
+        allow: { habitats: ['tropical', 'paludarium'], sizes: TALL, noAddons: ['uvbstrong'] } },
+      { key: 'chameleon', habitat: 'tropical',   size: '45x45x60', bg: 'jungle', planting: 'lush',      addons: ['misting', 'fan'],
+        allow: { habitats: ['tropical'], sizes: ['30x30x60', '45x45x60', '45x45x90', '60x45x45', '60x45x60', '60x45x90'],
+                 noAddons: ['heat', 'uvbstrong', 'waterfall'] } },                                   // pygmy chameleons: cool forest floor
+      { key: 'leopard',   habitat: 'desert',     size: '90x45x45', bg: 'stone',  planting: 'desert',    addons: [],
+        allow: { habitats: ['desert'], sizes: ['90x45x45', '90x45x60'], noAddons: ['uvbstrong'] } }, // ground dweller: wide, dry, warm
+      { key: 'snake',     habitat: 'tropical',   size: '90x45x60', bg: 'half',   planting: 'standard',  addons: ['heat'],
+        allow: { habitats: ['tropical', 'desert'], sizes: ['60x45x45', '60x45x60', '90x45x45', '90x45x60', '90x45x90'] } },
+      { key: 'invert',    habitat: 'tropical',   size: '30x30x45', bg: 'cork',   planting: 'standard',  addons: [],
+        allow: { habitats: ['tropical', 'desert'] } },
+      { key: 'amphibian', habitat: 'paludarium', size: '60x45x90', bg: 'jungle', planting: 'lush',      addons: [],
+        allow: { habitats: ['paludarium'], noAddons: ['heat'] } },                                   // needs land and water
+      { key: 'plants',    habitat: 'tropical',   size: '45x45x60', bg: 'jungle', planting: 'lush',      addons: ['misting'],
+        allow: { habitats: ['tropical', 'paludarium'], noAddons: ['heat', 'uvbstrong'] } },
       { key: 'other' },                                                   // shows a free text field
     ],
     habitats: [
@@ -1702,8 +1720,9 @@
       'calc-animal-other': 'Anderes Tier',
       'calc-animal-other-sub': 'Kurz beschreiben',
       'calc-hint-crested':   'Kronen- und Gargoylegeckos klettern gern. Ein hohes Terrarium mit dichter Bepflanzung passt am besten.',
-      'calc-hint-daygecko':  'Taggeckos brauchen viel Licht, hohe Luftfeuchtigkeit und Platz zum Klettern.',
-      'calc-hint-dartfrog':  'Pfeilgiftfrösche leben am Boden und in Bromelien. Konstante Feuchtigkeit ist wichtig, darum mit Beregnung und Lüfter.',
+      'calc-hint-daygecko':  'Taggeckos brauchen viel Licht mit UVB, einen Wärmeplatz, hohe Luftfeuchtigkeit und Platz zum Klettern.',
+      'calc-hint-dartfrog':  'Pfeilgiftfrösche leben am Boden und in Bromelien. Konstante Feuchtigkeit ist wichtig, darum mit Beregnung und Lüfter. Hitze vertragen sie schlecht, darum gibt es keinen Wärmespot.',
+      'calc-filtered':       'Unten siehst du nur Optionen, die zu diesem Tier passen.',
       'calc-hint-treefrog':  'Laubfrösche brauchen Höhe, Kletteräste und grossblättrige Pflanzen.',
       'calc-hint-chameleon': 'Stummelschwanzchamäleons leben in Laubstreu und Unterholz. Ein dicht bepflanztes 45 × 45 × 60 cm Terrarium reicht für ein Paar. Grosse Arten wie Jemen- oder Pantherchamäleons brauchen mehr Platz und viel Gaze, dafür bauen wir nicht.',
       'calc-hint-leopard':   'Leopardgeckos leben am Boden: lieber breit als hoch, mit Wärmeplatz und trockenem Boden.',
@@ -2000,8 +2019,9 @@
       'calc-animal-other': 'Another animal',
       'calc-animal-other-sub': 'Describe it briefly',
       'calc-hint-crested':   'Crested and gargoyle geckos love to climb. A tall tank with dense planting suits them best.',
-      'calc-hint-daygecko':  'Day geckos need plenty of light, high humidity and room to climb.',
-      'calc-hint-dartfrog':  'Dart frogs live on the ground and in bromeliads. Steady humidity matters, so misting and a fan are included.',
+      'calc-hint-daygecko':  'Day geckos need bright light with UVB, a basking spot, high humidity and room to climb.',
+      'calc-hint-dartfrog':  'Dart frogs live on the ground and in bromeliads. Steady humidity matters, so misting and a fan are included. They do not cope well with heat, so there is no basking spot.',
+      'calc-filtered':       'Below you only see options that suit this animal.',
       'calc-hint-treefrog':  'Tree frogs need height, climbing branches and large-leaved plants.',
       'calc-hint-chameleon': 'Pygmy chameleons live in leaf litter and undergrowth. A densely planted 45 × 45 × 60 cm tank is enough for a pair. Large species such as veiled or panther chameleons need more space and lots of mesh; we do not build for them.',
       'calc-hint-leopard':   'Leopard geckos live on the ground: wide rather than tall, with a basking spot and dry substrate.',
@@ -2418,17 +2438,29 @@
   const byKey = (list, key) => list.find(x => x.key === key);
   const forHabitat = (list, h) => list.filter(x => !x.habitats || x.habitats.includes(h));
 
-  /* Keep planting and add-ons valid for the chosen habitat */
+  /* The options on offer: what suits the chosen habitat and the chosen animal */
+  function calcOptions(kind) {
+    const st = calcState, a = byKey(PRICING.animals, st.animal) || {}, r = a.allow || {};
+    if (kind === 'habitats') return PRICING.habitats.filter(h => !r.habitats || r.habitats.includes(h.key));
+    const all = forHabitat(PRICING[kind], st.habitat);
+    let list = all;
+    if (kind === 'sizes' && r.sizes) list = all.filter(x => r.sizes.includes(x.key));
+    if (kind === 'addons' && r.noAddons) list = all.filter(x => !r.noAddons.includes(x.key));
+    return list.length ? list : all;
+  }
+
+  /* Keep every choice valid for the chosen animal and habitat */
   function normaliseCalc() {
-    const st = calcState;
-    if (!byKey(PRICING.habitats, st.habitat)) st.habitat = PRICING.habitats[0].key;
-    const plants = forHabitat(PRICING.planting, st.habitat);
+    const st = calcState, a = byKey(PRICING.animals, st.animal) || {};
+    const habitats = calcOptions('habitats');
+    if (!habitats.some(h => h.key === st.habitat)) st.habitat = (habitats.find(h => h.key === a.habitat) || habitats[0]).key;
+    const plants = calcOptions('planting');
     if (!plants.some(p => p.key === st.planting)) st.planting = plants[0].key;
-    const addons = forHabitat(PRICING.addons, st.habitat).map(a => a.key);
+    const addons = calcOptions('addons').map(x => x.key);
     st.addons = st.addons.filter(k => addons.includes(k));
-    const sizes = forHabitat(PRICING.sizes, st.habitat);
-    if (!sizes.some(x => x.key === st.size)) st.size = (sizes.find(x => x.key === '60x45x90') || sizes[0]).key;
-    const bgs = forHabitat(PRICING.backgrounds, st.habitat);
+    const sizes = calcOptions('sizes');
+    if (!sizes.some(x => x.key === st.size)) st.size = (sizes.find(x => x.key === a.size) || sizes.find(x => x.key === '60x45x90') || sizes[0]).key;
+    const bgs = calcOptions('backgrounds');
     if (!bgs.some(x => x.key === st.bg)) st.bg = bgs.find(x => x.key === 'stone') ? 'stone' : bgs[0].key;
   }
   function applyAnimalDefaults() {
@@ -2456,6 +2488,11 @@
     return tr('calc-animal-' + st.animal);
   }
 
+  function animalHint() {
+    const a = byKey(PRICING.animals, calcState.animal) || {};
+    return tr('calc-hint-' + calcState.animal) + (a.allow ? ' ' + tr('calc-filtered') : '');
+  }
+
   function renderCalcFields() {
     const box = document.getElementById('calcFields');
     if (!box) return;
@@ -2478,12 +2515,12 @@
           <label for="calcOther">${esc(tr('calc-other-label'))}</label>
           <input class="field-input" type="text" id="calcOther" name="calc-other" maxlength="80" autocomplete="off" value="${esc(st.other)}" placeholder="${esc(tr('calc-other-ph'))}">
         </div>
-        <p class="calc-animal-hint" id="calcAnimalHint">${esc(tr('calc-hint-' + st.animal))}</p>
+        <p class="calc-animal-hint" id="calcAnimalHint">${esc(animalHint())}</p>
       </fieldset>
       <fieldset class="calc-fieldset">
         <legend class="calc-legend">${esc(tr('calc-habitat-legend'))}</legend>
         <div class="calc-opts">
-          ${PRICING.habitats.map(h => calcOption('radio', 'calc-habitat', h.key, st.habitat === h.key,
+          ${calcOptions('habitats').map(h => calcOption('radio', 'calc-habitat', h.key, st.habitat === h.key,
             tr('calc-habitat-' + h.key), tr('calc-habitat-' + h.key + '-sub'), '')).join('')}
         </div>
       </fieldset>
@@ -2491,7 +2528,7 @@
         <legend class="calc-legend">${esc(tr('calc-size-legend'))}</legend>
         <p class="calc-hint">${esc(tr('calc-size-hint'))}</p>
         <div class="calc-opts calc-opts-compact">
-          ${forHabitat(PRICING.sizes, st.habitat).map(s => calcOption('radio', 'calc-size', s.key, st.size === s.key, sizeLabel(s),
+          ${calcOptions('sizes').map(s => calcOption('radio', 'calc-size', s.key, st.size === s.key, sizeLabel(s),
             '', '',
             { badge: animal.size === s.key ? tr('calc-recommended') : '' })).join('')}
         </div>
@@ -2501,22 +2538,23 @@
       <fieldset class="calc-fieldset">
         <legend class="calc-legend">${esc(tr('calc-bg-legend'))}</legend>
         <div class="calc-opts">
-          ${forHabitat(PRICING.backgrounds, st.habitat).map(b => calcOption('radio', 'calc-bg', b.key, st.bg === b.key,
+          ${calcOptions('backgrounds').map(b => calcOption('radio', 'calc-bg', b.key, st.bg === b.key,
             tr('calc-bg-' + b.key), tr('calc-bg-' + b.key + '-sub'), '')).join('')}
         </div>
       </fieldset>
       <fieldset class="calc-fieldset">
         <legend class="calc-legend">${esc(tr('calc-plant-legend'))}</legend>
         <div class="calc-opts">
-          ${forHabitat(PRICING.planting, st.habitat).map(p => calcOption('radio', 'calc-planting', p.key, st.planting === p.key,
+          ${calcOptions('planting').map(p => calcOption('radio', 'calc-planting', p.key, st.planting === p.key,
             tr('calc-plant-' + p.key), tr('calc-plant-' + p.key + '-sub'), '')).join('')}
         </div>
       </fieldset>
       <fieldset class="calc-fieldset">
         <legend class="calc-legend">${esc(tr('calc-addons-legend'))} <span class="opt">${esc(tr('calc-optional'))}</span></legend>
         <div class="calc-opts">
-          ${forHabitat(PRICING.addons, st.habitat).map(a => calcOption('checkbox', 'calc-addon', a.key, st.addons.includes(a.key),
-            tr('calc-addon-' + a.key), tr('calc-addon-' + a.key + '-sub'), '')).join('')}
+          ${calcOptions('addons').map(x => calcOption('checkbox', 'calc-addon', x.key, st.addons.includes(x.key),
+            tr('calc-addon-' + x.key), tr('calc-addon-' + x.key + '-sub'), '',
+            { badge: (animal.addons || []).includes(x.key) ? tr('calc-recommended') : '' })).join('')}
         </div>
       </fieldset>
       <fieldset class="calc-fieldset">
@@ -2595,7 +2633,7 @@
     const bg = byKey(PRICING.backgrounds, st.bg) || PRICING.backgrounds[0];
     const habitat = byKey(PRICING.habitats, st.habitat) || PRICING.habitats[0];
     const plant = byKey(PRICING.planting, st.planting) || PRICING.planting[0];
-    const addons = forHabitat(PRICING.addons, st.habitat).filter(a => st.addons.includes(a.key));
+    const addons = calcOptions('addons').filter(a => st.addons.includes(a.key));
     const km = deliveryKm();
     const gecko = st.withGecko ? GECKOS.find(g => g.id === st.geckoId && g.status === 'available') : null;
 
@@ -2634,7 +2672,7 @@
     const text = rangeText(q);
     if (range.textContent !== text) range.textContent = text;
     const hint = document.getElementById('calcAnimalHint');
-    if (hint) hint.textContent = tr('calc-hint-' + calcState.animal);
+    if (hint) hint.textContent = animalHint();
     const otherRow = document.getElementById('calcOtherRow');
     if (otherRow) otherRow.hidden = calcState.animal !== 'other';
   }
