@@ -141,14 +141,18 @@
   /* Hero: the tank is pinned while you scroll, comes apart in one movement with every part
      labelled, then goes back together. Layer positions are in units of the 864 x 1152 render. */
   .xv { position: relative; height: 200vh; background: var(--black); view-timeline: --xv block; }
-  .xv-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  /* A green glow from the left edge that turns black by about 28% of the width.
+     The text panels on phones reuse it, so their dark backing does not cut it off. */
+  .xv { --xv-bg: linear-gradient(90deg, rgba(30,50,31,.95) 0%, rgba(30,50,31,.62) 9%, rgba(30,50,31,.26) 18%, rgba(30,50,31,0) 28%) #000; }
+  .xv-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--xv-bg); }
   .xv-wrap {
     position: absolute; left: 0; right: 0; top: 68px; bottom: 0; overflow: hidden; contain: strict;
   }
   /* Soft top and bottom edges: two fixed gradients, much cheaper than a mask over moving layers */
   .xv-wrap::before, .xv-wrap::after { content: ''; position: absolute; left: 0; right: 0; height: 4%; z-index: 6; pointer-events: none; }
-  .xv-wrap::before { top: 0; background: linear-gradient(#000, transparent); }
-  .xv-wrap::after { bottom: 0; background: linear-gradient(transparent, #000); }
+  .xv-wrap { --xv-edge: var(--xv-bg); }
+  .xv-wrap::before { top: 0; background: var(--xv-edge); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+  .xv-wrap::after { bottom: 0; background: var(--xv-edge); -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
   /* The stage holds still at one size: the parts only slide up and down, and only the photo changes size.
      That keeps every frame cheap for the graphics chip, also on phones. */
   .xv-stage { position: absolute; left: 0; top: 0; width: 864px; height: 1152px; transform-origin: 0 0; }
@@ -170,7 +174,9 @@
   .xv-intro { position: absolute; left: 0; right: 0; bottom: 30px; padding: 0 24px; z-index: 3; will-change: opacity, transform; }
   .xv-intro::before {
     content: ''; position: absolute; left: 0; right: 0; top: -70px; bottom: -30px; z-index: -1;
-    background: linear-gradient(to top, #000 0%, rgba(0,0,0,.9) 55%, rgba(0,0,0,.6) 78%, transparent 100%);
+    background: var(--xv-bg);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.9) 55%, rgba(0,0,0,.6) 78%, transparent 100%);
+            mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.9) 55%, rgba(0,0,0,.6) 78%, transparent 100%);
   }
   .xv-hint { margin-top: 22px; font-size: 12px; color: var(--text-dim); }
   @media (max-width: 899px) {
@@ -182,7 +188,9 @@
 
   /* Text once the tank is apart */
   .xv-txt { position: absolute; left: 0; right: 0; top: 68px; padding: 16px 20px 24px; z-index: 3;
-            background: linear-gradient(#000 74%, transparent); will-change: opacity, transform; }
+            will-change: opacity, transform; }
+  .xv-txt::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--xv-bg);
+                    -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
   .xv-txt-l { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
   .xv-txt-t { font-family: var(--font-display); font-size: 26px; font-weight: 300; color: var(--white); letter-spacing: -0.02em; line-height: 1.1; }
   .xv-txt-d { font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); margin-top: 8px; max-width: 44ch; }
@@ -202,11 +210,12 @@
     #xvMid .xv-txt-d { display: none; }     /* more room for the labelled parts */
   }
   @media (min-width: 900px) {
-    .xv-wrap { left: 40%; right: 48px; top: 92px; bottom: 28px; }
+    .xv-wrap { left: 40%; right: 48px; top: 92px; bottom: 28px; --xv-edge: #000; }
     .xv-intro { left: 72px; right: auto; width: 40%; max-width: 600px; top: 50%; bottom: auto; padding: 0; translate: 0 -50%; }
     .xv-intro::before { display: none; }
     .xv-intro .hero-title { font-size: clamp(56px, 6.4vw, 104px); }
-    .xv-txt { left: 72px; right: auto; width: 30%; max-width: 440px; top: 50%; padding: 0; translate: 0 -50%; background: none; }
+    .xv-txt { left: 72px; right: auto; width: 30%; max-width: 440px; top: 50%; padding: 0; translate: 0 -50%; }
+    .xv-txt::before { display: none; }
     .xv-txt-l { margin-bottom: 14px; }
     .xv-txt-t { font-size: clamp(34px, 3.6vw, 52px); }
     .xv-txt-d { font-size: 15px; margin-top: 16px; }
