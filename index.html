@@ -139,7 +139,7 @@
 
   /* ════════════════════ HERO ════════════════════ */
   /* Hero: the tank is pinned while you scroll, comes apart in one movement with every part
-     labelled, then goes back together. Layer positions are in units of the 864 x 1152 render. */
+     labelled, and stays apart. Layer positions are in units of the 864 x 1152 render. */
   .xv { position: relative; height: 200vh; background: var(--black); view-timeline: --xv block; }
   /* A green glow from the left edge that turns black by about 28% of the width.
      The text panels on phones reuse it, so their dark backing does not cut it off. */
@@ -163,13 +163,13 @@
   /* Part labels, placed on screen by the script: a dot on the part, a thin line, the name */
   .xv-labs { position: absolute; inset: 0; z-index: 7; pointer-events: none; will-change: opacity; }
   .xv-lab { position: absolute; left: 0; top: 0; width: 0; height: 0; }
-  .xv-lab i { position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 3px rgba(0,0,0,.45); }
-  .xv-lab b { position: absolute; top: -.5px; left: 0; width: 100px; height: 1px; background: rgba(240,237,229,.5); transform-origin: 0 0; }
+  .xv-lab i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 3px rgba(0,0,0,.55), 0 0 10px rgba(106,175,74,.45); }
+  .xv-lab b { position: absolute; top: -.5px; left: 0; width: 100px; height: 1px; background: rgba(240,237,229,.78); transform-origin: 0 0; }
   .xv-lab.l b { left: auto; right: 0; transform-origin: 100% 0; }
-  .xv-lab span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12.5px; font-style: italic; color: var(--text-primary); line-height: 1.3; }
+  .xv-lab span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 13px; font-style: italic; color: var(--text-primary); line-height: 1.3; text-shadow: 0 1px 4px rgba(0,0,0,.85); }
   /* Narrow screens: no room beside the tank, so the names sit on it as small tags */
   .xv-wrap:not(.lab-out) .xv-lab i, .xv-wrap:not(.lab-out) .xv-lab b { display: none; }
-  .xv-wrap:not(.lab-out) .xv-lab span { font-style: normal; font-size: 11px; background: rgba(0,0,0,.66); border-radius: 3px; padding: 2px 6px; }
+  .xv-wrap:not(.lab-out) .xv-lab span { font-style: normal; font-size: 11px; background: rgba(0,0,0,.72); border-radius: 3px; padding: 2px 6px; text-shadow: none; }
 
   .xv-intro { position: absolute; left: 0; right: 0; bottom: 30px; padding: 0 24px; z-index: 3; will-change: opacity, transform; }
   .xv-intro::before {
@@ -202,12 +202,14 @@
     padding: 6px 11px; cursor: pointer; transition: border-color .2s;
   }
   .xv-skip:hover { border-color: rgba(255,255,255,.3); }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .xv-ai { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 8; text-align: center; font-size: 10.5px; color: var(--text-dim); padding: 0 12px; }
   @media (max-width: 899px) {
     .xv-skip { top: auto; bottom: 8px; right: 14px; }
     .xv .xv-ai { left: 20px; right: 196px; bottom: 9px; text-align: left; padding: 0; line-height: 1.35; }
     .xv-intro { bottom: 52px; }
     #xvMid .xv-txt-d { display: none; }     /* more room for the labelled parts */
+    .xv { height: 165vh; height: 165svh; }  /* less thumb work on phones */
   }
   @media (min-width: 900px) {
     .xv-wrap { left: 40%; right: 48px; top: 92px; bottom: 28px; --xv-edge: #000; }
@@ -240,7 +242,6 @@
   .xv-parts.xv-a { animation-name: xvParts; }
   .xv-l.xv-a { animation-name: xvPart; }
   .xv-l.xv-a[data-k="glass"] { animation-name: xvPart, xvGlass; }
-  .xv-labs.xv-a { animation-name: xvLabs; }
   .xv-txt.xv-a { animation-name: xvTxt; }
   .xv-skip.xv-a { animation-name: xvSkip; }
   @keyframes xvIntro { 0% { opacity: 1; transform: translateY(0); visibility: visible; }
@@ -252,8 +253,15 @@
   @keyframes xvParts { 0%, 19% { opacity: 0; } 22%, 100% { opacity: 1; } }
   @keyframes xvPart { 0%, 24% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
                       76%, 100% { transform: translate3d(0, var(--dy, 0px), 0); } }
-  @keyframes xvGlass { 0%, 24% { opacity: 1; } 76%, 100% { opacity: .45; } }
-  @keyframes xvLabs { 0%, 62% { opacity: 0; visibility: hidden; } 80%, 100% { opacity: 1; visibility: visible; } }
+  @keyframes xvGlass { 0%, 24% { opacity: 1; } 76%, 100% { opacity: .6; } }
+  /* Labels come in one after another, top to bottom: label --i fades in from 58% + i * 2% over 8% of the scroll */
+  .xv-lab { will-change: opacity; animation: xvLab 1s linear both paused;
+            animation-delay: calc(clamp(0, (var(--p, 0) - .58 - var(--i, 0) * .02) / .08, 1) * -1s); }
+  @supports (animation-timeline: view()) {
+    .xv-lab { animation-play-state: running; animation-delay: 0s; animation-duration: auto; animation-timeline: --xv;
+              animation-range: contain calc(58% + var(--i, 0) * 2%) contain calc(66% + var(--i, 0) * 2%); }
+  }
+  @keyframes xvLab { 0% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
   @keyframes xvTxt { 0%, 30% { opacity: 0; transform: translateY(10px); visibility: hidden; }
                      48%, 100% { opacity: 1; transform: translateY(0); visibility: visible; } }
   @keyframes xvSkip { 0% { opacity: 0; visibility: hidden; } 4%, 100% { opacity: 1; visibility: visible; } }
@@ -1169,18 +1177,18 @@
           <img class="xv-l xv-a" data-k="light" data-dy="-235" src="./images/aufbau/light.webp" alt="" style="--dy:-235px;left:99px;top:80px;width:652px;height:53px" decoding="async">
         </div>
       </div>
-      <div class="xv-labs xv-a" id="xvLabs" aria-hidden="true">
-      <div class="xv-lab r" data-k="light" data-x="735" data-y="106"><i></i><b></b><span data-i18n="xv-lab-light">LED-Licht, optional UVB</span></div>
-      <div class="xv-lab r" data-k="misting" data-x="738" data-y="166"><i></i><b></b><span data-i18n="xv-lab-misting">Beregnungsanlage</span></div>
-      <div class="xv-lab l" data-k="rock" data-x="160" data-y="300"><i></i><b></b><span data-i18n="xv-lab-rock">Felsrückwand</span></div>
-      <div class="xv-lab r" data-k="branches" data-x="640" data-y="400"><i></i><b></b><span data-i18n="xv-lab-branches">Äste und Lianen</span></div>
-      <div class="xv-lab l" data-k="glass" data-x="72" data-y="470"><i></i><b></b><span data-i18n="xv-lab-glass">Glasterrarium</span></div>
-      <div class="xv-lab r" data-k="plants_mid" data-x="650" data-y="640"><i></i><b></b><span data-i18n="xv-lab-plants">Lebende Pflanzen</span></div>
-      <div class="xv-lab l" data-k="litter" data-x="110" data-y="923"><i></i><b></b><span data-i18n="xv-lab-litter">Laub und Moos</span></div>
-      <div class="xv-lab r" data-k="soil" data-x="756" data-y="969"><i></i><b></b><span data-i18n="xv-lab-soil">Bioaktive Erde</span></div>
-      <div class="xv-lab l" data-k="mesh" data-x="110" data-y="995"><i></i><b></b><span data-i18n="xv-lab-mesh">Trennvlies</span></div>
-      <div class="xv-lab r" data-k="leca" data-x="756" data-y="1009"><i></i><b></b><span data-i18n="xv-lab-leca">Blähton-Drainage</span></div>
-      <div class="xv-lab l" data-k="lava" data-x="110" data-y="1008"><i></i><b></b><span data-i18n="xv-lab-lava">Lavasteine</span></div>
+      <div class="xv-labs" id="xvLabs" aria-hidden="true">
+      <div style="--i:0" class="xv-lab r" data-k="light" data-x="735" data-y="106"><i></i><b></b><span data-i18n="xv-lab-light">LED-Licht, optional UVB</span></div>
+      <div style="--i:1" class="xv-lab r" data-k="misting" data-x="738" data-y="166"><i></i><b></b><span data-i18n="xv-lab-misting">Beregnungsanlage</span></div>
+      <div style="--i:2" class="xv-lab l" data-k="rock" data-x="160" data-y="300"><i></i><b></b><span data-i18n="xv-lab-rock">Felsrückwand</span></div>
+      <div style="--i:3" class="xv-lab r" data-k="branches" data-x="640" data-y="400"><i></i><b></b><span data-i18n="xv-lab-branches">Äste und Lianen</span></div>
+      <div style="--i:4" class="xv-lab l" data-k="glass" data-x="72" data-y="470"><i></i><b></b><span data-i18n="xv-lab-glass">Glasterrarium</span></div>
+      <div style="--i:5" class="xv-lab r" data-k="plants_mid" data-x="650" data-y="640"><i></i><b></b><span data-i18n="xv-lab-plants">Lebende Pflanzen</span></div>
+      <div style="--i:6" class="xv-lab l" data-k="litter" data-x="110" data-y="923"><i></i><b></b><span data-i18n="xv-lab-litter">Laub und Moos</span></div>
+      <div style="--i:7" class="xv-lab r" data-k="soil" data-x="756" data-y="969"><i></i><b></b><span data-i18n="xv-lab-soil">Bioaktive Erde</span></div>
+      <div style="--i:8" class="xv-lab l" data-k="mesh" data-x="110" data-y="995"><i></i><b></b><span data-i18n="xv-lab-mesh">Trennvlies</span></div>
+      <div style="--i:9" class="xv-lab r" data-k="leca" data-x="756" data-y="1009"><i></i><b></b><span data-i18n="xv-lab-leca">Blähton-Drainage</span></div>
+      <div style="--i:10" class="xv-lab l" data-k="lava" data-x="110" data-y="1008"><i></i><b></b><span data-i18n="xv-lab-lava">Lavasteine</span></div>
       </div>
     </div>
 
@@ -1202,6 +1210,7 @@
       <a href="#preisrechner" class="btn-link"><span data-i18n="hero-btn-price">Vivarium planen</span> <span class="arr">→</span></a>
     </div>
     <button type="button" class="xv-skip xv-a" id="xvSkip" data-i18n="xv-skip">Animation überspringen ↓</button>
+    <div class="sr-only"><p data-i18n="xv-sr">Die Schichten des Vivariums, von oben nach unten:</p><ul><li data-i18n="xv-lab-light">LED-Licht, optional UVB</li><li data-i18n="xv-lab-misting">Beregnungsanlage</li><li data-i18n="xv-lab-rock">Felsrückwand</li><li data-i18n="xv-lab-branches">Äste und Lianen</li><li data-i18n="xv-lab-glass">Glasterrarium</li><li data-i18n="xv-lab-plants">Lebende Pflanzen</li><li data-i18n="xv-lab-litter">Laub und Moos</li><li data-i18n="xv-lab-soil">Bioaktive Erde</li><li data-i18n="xv-lab-mesh">Trennvlies</li><li data-i18n="xv-lab-leca">Blähton-Drainage</li><li data-i18n="xv-lab-lava">Lavasteine</li></ul></div>
     <p class="xv-ai" data-i18n="xv-ai">KI-generierte Illustration, kein Foto eines echten Vivariums</p>
   </div>
 </section>
@@ -1934,6 +1943,7 @@
       'xv-skip':            'Animation überspringen ↓',
       'xv-ai':              'KI-generierte Illustration, kein Foto eines echten Vivariums',
       'xv-photo-alt':       'KI-generierte Illustration eines bepflanzten Regenwald-Vivariums mit Felsrückwand',
+      'xv-sr':              'Die Schichten des Vivariums, von oben nach unten:',
       'xv-lab-light':       'LED-Licht, optional UVB',
       'xv-lab-misting':     'Beregnungsanlage',
       'xv-lab-rock':        'Felsrückwand',
@@ -2225,6 +2235,7 @@
       'xv-skip':            'Skip animation ↓',
       'xv-ai':              'AI-generated illustration, not a photo of a real vivarium',
       'xv-photo-alt':       'AI-generated illustration of a planted rainforest vivarium with a rock background',
+      'xv-sr':              'The layers of the vivarium, from top to bottom:',
       'xv-lab-light':       'LED light, optional UVB',
       'xv-lab-misting':     'Misting system',
       'xv-lab-rock':        'Rock background',
